@@ -174,6 +174,7 @@ export function walkthrough(host,slug,horn,custom){
  wide.onclick=()=>expand(!host.classList.contains('theater'));
  function manual(e){
   if(e.type==='click'&&(!e.isTrusted||!e.target.closest('button,input')))return;
+  clearTimeout(autoStart);
   if(index<0)return;
   const h=$('.guide [aria-live] p');
   if(h)h.textContent=h.dataset.manual||h.textContent;
@@ -188,9 +189,14 @@ export function walkthrough(host,slug,horn,custom){
  const hide=()=>{if(document.hidden)pause()};
  document.addEventListener('visibilitychange',hide);
  document.addEventListener('keydown',escape);
+ // Start the visual explanation automatically. Sound still requires the
+ // learner to turn it on, and any step/diagram interaction takes manual control.
+ const autoStart=setTimeout(()=>{
+  if(host.isConnected&&index<0&&!playing)play.click();
+ },700);
  const observer=new MutationObserver(()=>{
   if(host.isConnected)return;
-  smallWide.removeEventListener('change',turn);pause();stepObserver.disconnect();observer.disconnect();synth?.removeEventListener('voiceschanged',voices);
+  clearTimeout(autoStart);smallWide.removeEventListener('change',turn);pause();stepObserver.disconnect();observer.disconnect();synth?.removeEventListener('voiceschanged',voices);
   document.removeEventListener('visibilitychange',hide);document.removeEventListener('keydown',escape);
  });
  observer.observe(host.parentNode,{childList:true});label();
