@@ -1,3 +1,4 @@
+import {levelPool} from './variant_levels.js';
 // The teacher sheet repeats the student's request. Select from the same ordered
 // pool by seed and source, independently of the order in which files arrive.
 function pick(rows,seed,id){
@@ -9,9 +10,9 @@ function pick(rows,seed,id){
 const validRef=ref=>typeof ref==='string'&&/^[0-9a-f]{24}$/.test(ref);
 const validList=list=>Array.isArray(list)&&list.length<=900&&list.every(validRef);
 
-export async function variants(body,load){
-  const {ids,seed,skip=[],avoid=[],refs,progress}=body||{};
-  if(!Array.isArray(ids)||!ids.length||ids.length>20||new Set(ids).size!==ids.length||
+export async function variants(body,load,loadSource){
+  const {ids,seed,skip=[],avoid=[],refs,progress,level}=body||{};
+  if((level!==undefined&&!['easy','same','hard'].includes(level))||!Array.isArray(ids)||!ids.length||ids.length>20||new Set(ids).size!==ids.length||
      !ids.every(id=>typeof id==='string'&&/^[0-9a-f]{18}$/.test(id))||
      !validList(skip)||!validList(avoid)||
      (refs===undefined ? typeof seed!=='string'||!/^[0-9a-f]{16}$/.test(seed)
@@ -25,14 +26,16 @@ export async function variants(body,load){
     if(!Array.isArray(rows)||!rows.length||rows.some(row=>row?.source!==id||!validRef(row.ref))){
       throw Error('유사문제 자료를 확인할 수 없어요. 다시 골라 주세요.');
     }
+    const result=level?levelPool(rows,await loadSource(id),level):{pool:rows,preferred:rows.length};
     progress?.(++loaded,ids.length);
-    return rows;
+    return result;
   }));
 
   const used=new Set([...skip,...avoid]);
-  return pools.map((rows,i)=>{
+  return pools.map(({pool:rows,preferred},i)=>{
     const available=rows.filter(row=>!used.has(row.ref));
-    const item=refs ? available.find(row=>row.ref===refs[i]) : pick(available,seed,ids[i]);
+    const first=rows.slice(0,preferred).filter(row=>!used.has(row.ref));
+    const item=refs ? available.find(row=>row.ref===refs[i]) : pick(first.length?first:available,seed,ids[i]);
     if(!item){
       if(refs)throw Error('문제와 답지 버전이 달라요. 다시 만들어 주세요.');
       // batch.js retries with visible refs only when recent variants run out.
