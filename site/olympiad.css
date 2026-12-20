@@ -127,3 +127,126 @@
 .gmap-watch{display:inline-flex;align-items:center;justify-content:center;margin:0 0 16px;padding:10px 17px;min-height:42px;border-radius:24px;border:none;background:#132945;color:white;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
 .gmap-watch:hover,.gmap-watch:focus-visible{background:#08695a}
 @media(max-width:700px){.gmap-watch{padding:7px 10px;font-size:12px;min-height:38px;white-space:nowrap}}
+
+/* Landscape home. Keep the 16:9 film beside the book and bank, even on rotation. */
+@media screen and (orientation:landscape) and (min-width:480px){
+  body:has(.gmap-home){
+    --gap:clamp(8px,1.8dvh,20px);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto 1fr auto;
+  }
+  body:has(.gmap-home) .toolbar{
+    grid-column:1/-1;
+    height:clamp(44px,8dvh,72px);
+    padding:0 4vw;
+    justify-content:space-between;
+    flex-wrap:nowrap;
+  }
+  body:has(.gmap-home) .brand{width:auto}
+  body:has(#app > .gmap-home) #app{
+    display:grid;
+    grid-column:1/-1;
+    place-items:center;
+    padding:var(--gap) 0;
+  }
+  body:has(.gmap-home) .selection-dock{
+    position:static;
+    grid-column:1/-1;
+    padding-block:4px;
+  }
+  body.batch-active:has(.gmap-home):has(.selection-dock:not(.batch-dock,[hidden])){
+    grid-template-columns:auto 1fr;
+  }
+  body.batch-active:has(.gmap-home):has(.selection-dock:not(.batch-dock,[hidden])) .selection-dock{
+    grid-column:auto;
+    gap:6px;
+    padding-inline:6px;
+    font-size:12px;
+  }
+  .gmap-home.page{
+    width:min(94vw,1260px, max(650px,164dvh));
+    max-width:94vw;
+    display:grid;
+    grid-template-columns:minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas:"hero film" "choices film";
+    gap:var(--gap) calc(1.5 * var(--gap));
+    margin:0;
+    padding:calc(1.5 * var(--gap));
+  }
+  .gmap-home .gmap-home-hero{grid-area:hero;min-height:0;padding:var(--gap) 0 0 5%;border-radius:16px}
+  .gmap-home .gmap-home-hero h1{font-size:clamp(21px,min(3vw,4.7dvh),44px)}
+  .gmap-home-hero p{font-size:clamp(13px,1.15vw,16px);margin:1.3dvh 0;line-height:1.45}
+  .gmap-trace{width:31%}
+  .gmap-trace img{height:126%;max-width:152%;object-fit:contain;object-position:center bottom;top:auto;bottom:-24%}
+  .gmap-watch{margin-bottom:var(--gap);padding:7px 14px;font-size:clamp(12px,1.05vw,15px);min-height:36px}
+  .gmap-home .gmap-home-actions{grid-area:choices;margin:0;grid-template-columns:1fr;gap:var(--gap)}
+  .gmap-home-actions>a{
+    min-height:0;
+    padding:var(--gap) 5%;
+    border-radius:16px;
+    display:grid;
+    grid-template-columns:1fr auto;
+    align-content:center;
+    align-items:center;
+    gap:4px 8px;
+  }
+  .gmap-home-actions small{display:none}
+  .gmap-home-actions strong{font-size:clamp(17px,min(1.95vw,3.3dvh),27px)}
+  .gmap-home-actions span{font-size:clamp(12px,1vw,15px);grid-column:1}
+  .gmap-home-actions b{grid-area:1/2/3;white-space:nowrap;font-size:clamp(12px,1vw,15px)}
+  .gmap-home-actions i{margin-left:2px}
+  .gmap-tour{
+    grid-area:film;
+    display:flex;
+    flex-direction:column-reverse;
+    align-items:stretch;
+    justify-content:center;
+    gap:var(--gap);
+    margin:0;
+    border:0;
+    padding:0;
+  }
+  .gmap-tour>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
+  .gmap-tour h2{font-size:clamp(18px,1.85vw,28px)}
+  .gmap-tour p{grid-row:2;grid-column:1/-1;margin:0;font-size:clamp(13px,1.1vw,16px);line-height:1.4}
+  .gmap-tour a{font-size:clamp(13px,1.1vw,16px)}
+  .gmap-home .gmap-resume{grid-column:1/-1;margin:0;padding:9px 14px;font-size:14px;text-align:center}
+}
+@media screen and (orientation:landscape) and (min-width:480px) and (max-width:900px){
+  body:has(.gmap-home) .brand span,.gmap-home-actions span{display:none}
+  .gmap-home-actions b{grid-row:1;font-size:0}
+  .gmap-home-actions i{font-size:20px}
+  .gmap-home-actions .gmap-bank strong{display:none}
+  .gmap-home-actions .gmap-bank small{display:block;font-size:clamp(17px,min(1.95vw,3.3dvh),27px);letter-spacing:-.04em}
+  .gmap-home-hero p{display:none}
+  .gmap-watch{margin-top:10px}
+  .gmap-tour p{display:none}
+}
+@media screen and (orientation:landscape) and (min-width:480px) and (max-height:600px){
+  .gmap-home.page{padding:var(--gap);gap:var(--gap);width:min(96vw,195dvh)}
+  .gmap-home .gmap-home-hero{padding-top:5px}
+  .gmap-home-hero p,.gmap-tour p,.gmap-home-actions span{display:none}
+  .gmap-watch{min-height:32px;margin-block:6px;padding:5px 9px;font-size:12px}
+  .gmap-home-actions>a{padding-block:6px;border-radius:10px}
+  .gmap-tour video{max-width:calc((100dvh - 171px) * 16 / 9);align-self:center}
+  .gmap-tour h2{font-size:16px}
+  .gmap-home .gmap-resume{padding:5px 8px;font-size:12px}
+  body:has(.gmap-home) .selection-dock{padding:2px 6px;gap:8px;font-size:12px}
+  body:has(.gmap-home) .selection-dock :is(button,a){padding:6px 10px;font-size:13px;min-height:32px}
+  body:has(.selection-dock:not([hidden])) .gmap-home{--gap:5px}
+  body:has(.selection-dock:not([hidden])) .gmap-tour video{max-width:calc((100dvh - 191px) * 16 / 9)}
+}
+@media screen and (orientation:landscape) and (min-width:480px) and (max-height:350px){
+  .gmap-home .gmap-home-hero h1{font-size:18px}
+  .gmap-home-actions strong{font-size:15px}
+  .gmap-home .gmap-home-actions a{padding-block:4px}
+  .gmap-home .gmap-trace{width:24%}
+  .gmap-home .gmap-trace img{height:100%;bottom:0}
+  .gmap-home .gmap-watch{padding-inline:6px}
+}
+@media screen and (orientation:landscape) and (min-width:480px) and (max-width:610px){
+  .gmap-home .gmap-trace{display:none}
+  .gmap-home .gmap-home-hero{justify-content:center;text-align:center;padding-inline:3px}
+  .gmap-home-actions strong,.gmap-home-actions .gmap-bank small{font-size:15px}
+}
