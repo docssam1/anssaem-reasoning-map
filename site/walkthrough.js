@@ -61,6 +61,9 @@ const scenes={
  ]]
 };
 
+const voiceManifestPromise=fetch(new URL('./voice/manifest.json',import.meta.url))
+ .then(r=>r.ok?r.json():null).catch(()=>null);
+
 export function walkthrough(host,slug,horn,custom){
  const scene=custom||scenes[slug];if(!scene)return;
  const [question,cues]=scene,$=s=>host.querySelector(s);
@@ -83,28 +86,43 @@ export function walkthrough(host,slug,horn,custom){
  const stepObserver=new MutationObserver(nameSteps);
  if(rail)stepObserver.observe(rail,{childList:true});
  const bar=document.createElement('div');bar.className='playbar';
- bar.innerHTML='<button class="play">▶ 자동 설명</button><progress value="0" max="1" aria-label="설명 진행률"></progress><span></span><button class="voice" aria-pressed="false">소리 켜기</button><button class="wide" aria-pressed="false">크게 보기</button>';
+ bar.innerHTML='<button class="play">▶ 자동 설명</button><progress value="0" max="1" aria-label="설명 진행률"></progress><span></span><button class="voice" aria-pressed="false">독쌤 음성 켜기</button><button class="wide" aria-pressed="false">크게 보기</button>';
  $('.lab-stage').before(bar);
  const prompt=document.createElement('div');prompt.className='scene-question';prompt.textContent=question;
  $('.guide').prepend(prompt);
  const play=$('.play'),voice=$('.voice'),wide=$('.wide'),progress=$('.playbar progress');
  const synth=window.speechSynthesis;
- let localVoice,utter,frame,index=-1,playing=false,ended=false,started=0,duration=0,elapsed=0,read=false,stage=-1;
+ let localVoice,utter,voiceAudio,voiceClips={},frame,index=-1,playing=false,ended=false,started=0,duration=0,elapsed=0,read=false,stage=-1;
  function voices(){
   localVoice=synth?.getVoices().find(v=>v.localService&&v.lang.startsWith('ko'));
-  voice.hidden=!localVoice;
+  voice.hidden=!localVoice&&!Object.keys(voiceClips).length;
  }
+ voiceManifestPromise.then(m=>{voiceClips=m?.clips||{};voices()});
  voices();synth?.addEventListener('voiceschanged',voices);
  function silence(){
+  if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio=null}
   if(utter){utter=null;synth.cancel()}
  }
- function speak(){
-  silence();
-  if(!localVoice||!read||!playing)return;
-  const speech=new SpeechSynthesisUtterance(cues[index][2].replaceAll('win수','윈수'));
+ function speakFallback(copy){
+  if(!localVoice)return;
+  const speech=new SpeechSynthesisUtterance(copy);
   speech.voice=localVoice;speech.lang='ko-KR';speech.rate=.98;utter=speech;
   speech.onend=speech.onerror=()=>{if(speech===utter)utter=null};
   synth.speak(speech);
+ }
+ function speak(){
+  silence();
+  if(!read||!playing)return;
+  const copy=cues[index][2].replaceAll('win수','윈수'),file=voiceClips[copy];
+  if(file){
+   const audio=new Audio(new URL('./voice/'+file,import.meta.url));voiceAudio=audio;audio.preload='auto';
+   audio.onloadedmetadata=()=>{if(audio===voiceAudio&&Number.isFinite(audio.duration))duration=Math.max(4800,audio.duration*1000)};
+   audio.onended=()=>{if(audio===voiceAudio)voiceAudio=null};
+   audio.onerror=()=>{if(audio===voiceAudio){voiceAudio=null;speakFallback(copy)}};
+   audio.play().catch(()=>{if(audio===voiceAudio){voiceAudio=null;speakFallback(copy)}});
+   return;
+  }
+  speakFallback(copy);
  }
  function label(){
   play.textContent=playing?'Ⅱ 일시정지':ended?'↻ 다시 듣기':index<0?'▶ 자동 설명':'▶ 이어 보기';
@@ -133,7 +151,7 @@ export function walkthrough(host,slug,horn,custom){
    const x=Math.max(0,Math.min(1,(t-.12)/.64));
    slider(Math.round(from+(target-from)*x*x*(3-2*x)));
   }
-  if(t===1&&(!utter||elapsed>duration+5000)){
+  if(t===1&&!utter&&!voiceAudio){
    if(index+1<cues.length)return cue(index+1);
    ended=true;pause();return;
   }
@@ -164,7 +182,7 @@ export function walkthrough(host,slug,horn,custom){
   else{started=performance.now()-(read?0:elapsed);speak();label();frame=requestAnimationFrame(tick)}
   if($('.lab-stage').getBoundingClientRect().bottom>innerHeight)bar.scrollIntoView({block:'start'});
  };
- voice.onclick=()=>{read=!read;voice.textContent=read?'소리 끄기':'소리 켜기';voice.setAttribute('aria-pressed',read);speak()};
+ voice.onclick=()=>{read=!read;voice.textContent=read?'독쌤 음성 끄기':'독쌤 음성 켜기';voice.setAttribute('aria-pressed',read);speak()};
  function expand(flag){
   host.classList.toggle('theater',flag);wide.textContent=flag?'작게 보기':'크게 보기';wide.setAttribute('aria-pressed',flag);
  }
