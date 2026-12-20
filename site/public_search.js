@@ -14,6 +14,7 @@ function indexFor(rows) {
   const weights = new Map();
   const entries = rows.map(row => {
     const fields = [
+      ['교재명', compact(row.book)],
       ['단원명', compact(row.unit)],
       ...Array.from(row.types || row.typeNames || [], type => ['유형명', compact(type)]),
       ['문항 제목', compact(row.caption)],

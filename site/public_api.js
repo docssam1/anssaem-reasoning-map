@@ -18,11 +18,13 @@ async function read(path,body){
   const url=new URL(path,location.origin), params=url.searchParams;
   const id=params.get('id'), route=url.pathname;
   if(route==='/api/shelf')return (await load('home')).shelf;
+  if(route==='/api/library')return load('library');
   if(route==='/api/illustrations')return load('illustrations');
   if(route==='/api/photo')return {query:await recognize(body)};
   if(route==='/api/find')return search(body.query,await load('search'));
   if(route==='/api/variants')return variants(body,k=>load('variants/'+k));
   if(!identifier.test(id))return missing();
+  if(route==='/api/book')return load('book/'+id);
   if(route==='/api/units'){
     const {shelf,units}=await load('home');
     return id===shelf.books[0].id?units:missing();
