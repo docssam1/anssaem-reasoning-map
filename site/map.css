@@ -217,3 +217,6 @@
  .flowmap__curriculum-card{flex:auto}
 }
 @media(prefers-reduced-motion:reduce){.flowmap.is-playing .flowmap__path{stroke-dasharray:none}.flowmap__dot{display:none}}
+
+.flowmap__source{color:#225971;font-size:12px;line-height:1.46;word-break:keep-all;font-weight:700}
+.flowmap__type--center .flowmap__source{color:#ffe28b}

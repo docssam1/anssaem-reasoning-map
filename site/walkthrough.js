@@ -61,7 +61,7 @@ const scenes={
  ]]
 };
 
-const voiceManifestPromise=fetch(new URL('./voice/manifest.json',import.meta.url))
+const voiceManifestPromise=fetch(new URL('./voice/manifest.json?v=docssam3',import.meta.url))
  .then(r=>r.ok?r.json():null).catch(()=>null);
 
 export function walkthrough(host,slug,horn,custom){
