@@ -6,6 +6,18 @@ const textAnswer=value=>Array.isArray(value)?value.join(' · '):value&&typeof va
   :value==null?'':String(value);
 const modeQuery=(id,mode,endpoint='item')=>'/api/'+endpoint+'?'+new URLSearchParams({id,...(mode==='similar'?{similar:'1'}:mode==='example'?{example:'1'}:mode&&mode!=='main'?{practice:mode}:{})});
 const printPrompt=text=>{const prompt=String(text||'');return prompt.startsWith('오른쪽 그림')&&!prompt.includes('왼쪽 그림')&&((prompt.match(/그림/g)||[]).length===1)?prompt.replace(/^오른쪽 그림/,'아래 그림'):prompt};
+// The learning path can revisit a book. Related problems always come from another book.
+export function otherBooks(graph, row) {
+  const title = entry => String(entry?.book || '').normalize('NFC').replace(/\s/g, '');
+  const source = title(row);
+  const different = entry => {
+    if (!entry || (row?.bid && row.bid === entry.bid) || (row?.id && row.id === entry.id)) return false;
+    return source && title(entry) && source !== title(entry);
+  };
+  return { ...graph, peers: (graph?.peers || []).filter(different),
+    bookRoutes: (graph?.bookRoutes || []).filter(different) };
+}
+
 export function linkedBookLabel(row, fallback = '연계 문항') {
   if (row?.ocrVerified) return '교재 원문';
   if (!row?.linkedBook) return '';

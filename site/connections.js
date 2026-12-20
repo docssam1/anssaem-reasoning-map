@@ -1,4 +1,4 @@
-import { linkedBookLabel } from './worksheet.js';
+import { linkedBookLabel, otherBooks } from './worksheet.js';
 import { drawVisual } from './visual.js';
 
 const make = (tag, cls, text) => {
@@ -58,7 +58,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
   async function loadGraph() {
     if (graph) return;
     if (!graphPromise) graphPromise = Promise.resolve(api?.('/api/map?id=' + encodeURIComponent(row.id)))
-      .then(value => { graph = value || {}; return graph; })
+      .then(value => { graph = otherBooks(value, row); return graph; })
       .catch(() => { graph = {}; return graph; });
     await graphPromise;
   }
@@ -93,7 +93,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
     body.append(full);
   }
 
-  function hasConnections() { return Boolean(graph?.center || graph?.left?.length || graph?.right?.length || graph?.compare?.length || graph?.curricula?.length || graph?.peers?.length || graph?.siblings?.length); }
+  function hasConnections() { return Boolean(graph?.center || graph?.left?.length || graph?.right?.length || graph?.compare?.length || graph?.curricula?.length || graph?.peers?.length); }
 
   function renderThinking(content) {
     const trail = bookTrail?.(graph?.bookRoutes,graph?.peers);
@@ -185,10 +185,10 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
 
   function renderSimilar(body) {
     body.replaceChildren();
-    const rows = [...new Map([...listOf(graph?.peers), ...listOf(graph?.siblings)].filter(candidate => candidate?.id).map(candidate => [candidate.id, candidate])).values()];
+    const rows = [...new Map(listOf(graph?.peers).filter(candidate => candidate?.id).map(candidate => [candidate.id, candidate])).values()];
     const hasPractice = practiceItems.length > 0;
     const tabs = make('div', 'connections-tabs');
-    const choices = hasPractice ? [['books', '교재 문제'], ['practice', '난이도별 연습']] : [['books', '교재 문제']];
+    const choices = hasPractice ? [['books', '다른 교재 문제'], ['practice', '난이도별 연습']] : [['books', '다른 교재 문제']];
     if (!hasPractice) similarArea = 'books';
     choices.forEach(([key, label]) => {
       const tab = make('button', `connections-tab${similarArea === key ? ' is-active' : ''}`, label);
@@ -204,7 +204,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
         body.append(trail);
         if (rows.length) textbook.append(make('h3', '', '바로 볼 수 있는 문제'));
       }
-      if (!rows.length && !trail) textbook.append(make('p', 'connections-empty', '연결된 교재 문항이 아직 없어요.'));
+      if (!rows.length && !trail) textbook.append(make('p', 'connections-empty', '다른 교재에서 연결된 문제가 아직 없어요.'));
       const appendCard = (parent, candidate) => {
         const card = pointCard(candidate, candidate.bookRef || candidate.relatedSkill ? candidate.linkLabel || '연결 연습' : candidate.fc ? '유형 예시' : bookTrail ? '관련 문제' : '같은 유형', candidate);
         if (card) parent.append(card);
@@ -218,17 +218,6 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
         rows.slice(8).forEach(candidate => appendCard(rest, candidate));
         more.append(rest);
         body.append(more);
-      }
-      if (row.similar) {
-        const variant = make('article', 'connections-card connections-variant');
-        variant.append(make('span', 'connections-relation', item.similar ? '기본 문항' : '같은 출처의 변형 문항'));
-        variant.append(make('strong', 'connections-card-title', [row.book, row.chapter && `${row.chapter}단원`, row.unit, row.page && `${row.page}쪽`, row.number].filter(Boolean).join(' · ') || '유사문항'));
-        const actions = make('div', 'connections-card-actions');
-        const alternateMode = item.similar ? 'main' : 'similar';
-        const openVariant = make('button', 'connections-open-button', item.similar ? '기본 문항 열기' : '유사문항 열기'); openVariant.type = 'button';
-        openVariant.addEventListener('click', () => openQuestion?.(row, alternateMode));
-        const addVariant = make('button', 'connections-add-button', item.similar ? '기본 문항 담기' : '유사문항 담기'); addVariant.type = 'button'; add?.(addVariant, row, alternateMode);
-        actions.append(openVariant, addVariant); variant.append(actions); body.append(variant);
       }
       return;
     }

@@ -8,7 +8,7 @@ const identifier = /^[0-9a-f]{18}$/;
 const missing=()=>{throw Error('이 자료를 찾을 수 없어요. 단원에서 다시 골라 주세요.')};
 function load(name){
   if(memo.has(name))return memo.get(name);
-  const p=fetch(new URL('./data/'+name+'.json?v=ocr429-1',import.meta.url)).then(r=>r.ok?r.json():missing())
+  const p=fetch(new URL('./data/'+name+'.json?v=ocr661-1',import.meta.url)).then(r=>r.ok?r.json():missing())
     .catch(e=>{memo.delete(name);throw e});
   if(memo.size>=55)memo.delete(memo.keys().next().value);
   memo.set(name,p);

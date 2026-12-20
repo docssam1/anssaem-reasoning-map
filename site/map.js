@@ -1,4 +1,4 @@
-import { linkedBookLabel } from './worksheet.js';
+import { linkedBookLabel, otherBooks } from './worksheet.js';
 const $ = (tag, cls, text) => {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
@@ -22,6 +22,7 @@ const relationLabel = (value, position) => {
 
 export function mountMap(container, { graph, row, diagnosis, preview, openQuestion, focusType, close, bookTrail } = {}) {
   if (!container) throw new TypeError('mountMap에는 표시할 container가 필요합니다.');
+  graph = otherBooks(graph, row);
   let disposed = false;
   let chosen = null;
   let requestNo = 0;
