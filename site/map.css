@@ -180,3 +180,40 @@
 .flowmap__alternatives {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-block:10px}
 .flowmap__alternatives .flowmap__focus:disabled {text-decoration:none;font-weight:700;opacity:1;color:#174033}
 .flowmap__type.is-candidate .flowmap__relation:after {content:' · 후보'}
+.flowmap__viewport{min-width:0;overflow:auto;border-radius:18px;overscroll-behavior-x:contain}
+.flowmap__canvas{background:radial-gradient(#d2e5e3 1px,transparent 1px) 0 0/16px 16px,#f5faf9;overflow:hidden}
+.flowmap .flowmap__toolbar{flex-flow:row wrap;align-items:center;gap:8px}
+.flowmap__zoom{margin-left:auto;display:flex;border:1px solid #c6d8d7;border-radius:11px;overflow:hidden}
+.flowmap__zoom button{border:0;background:white;font-weight:700;min-height:36px;min-width:35px;font-size:16px}
+.flowmap__zoom button:nth-child(2){font-size:13px;min-width:54px}
+.flowmap__zoom button:hover{background:#ecf8f7}
+.flowmap__zoom button:focus-visible{outline-offset:-3px}
+.flowmap__type--left{border-color:#8dccc0;border-left-color:#128375}
+.flowmap__type--right{border-color:#edc7a6;border-left-color:#d46129}
+.flowmap__type--left .flowmap__relation{color:#07675b}
+.flowmap__type--right .flowmap__relation{color:#a44110}
+.flowmap__type .flowmap__relation{font-size:12px}
+.flowmap__type.selected{box-shadow:0 0 0 3px #ffd351}
+.flowmap__type:is(:hover,:focus-within){transform:none}
+.flowmap__lane .flowmap__type,.flowmap.is-playing .flowmap__lane .flowmap__type{animation:gm-reveal .42s both}
+.flowmap.is-playing .flowmap__lane--center .flowmap__type{animation-delay:.65s}
+.flowmap.is-playing .flowmap__lane--right .flowmap__type{animation-delay:1.25s}
+.flowmap__dot{opacity:0;pointer-events:none}
+.flowmap.is-playing .flowmap__dot{animation:gm-travel .9s ease both}
+.flowmap.is-playing .flowmap__path{stroke-dasharray:1;animation:gm-line .75s ease both;stroke-linejoin:round}
+.flowmap.is-playing .flowmap__path--right{animation-delay:.85s}
+.flowmap.is-playing .flowmap__path.selected{stroke-width:7px}
+@keyframes gm-line{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+@keyframes gm-travel{0%{offset-distance:0}10%,90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes gm-reveal{from{opacity:0}to{opacity:1}}
+.flowmap__curriculum-list{flex-wrap:nowrap;overflow:auto;padding:4px 0 10px;scroll-snap-type:x proximity}
+.flowmap__curriculum-card{flex:1 0 166px;scroll-snap-align:start}
+.flowmap__curriculum-card b{color:#174f87;font-size:13px}
+@media(max-width:650px){
+ .flowmap .flowmap__canvas{padding:17px 28px}
+ .flowmap__lane:not(:empty){display:flex;flex-direction:column}
+ .flowmap__type{width:100%}
+ .flowmap__curriculum-list{overflow:visible}
+ .flowmap__curriculum-card{flex:auto}
+}
+@media(prefers-reduced-motion:reduce){.flowmap.is-playing .flowmap__path{stroke-dasharray:none}.flowmap__dot{display:none}}

@@ -58,12 +58,27 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
   makeToggle('types', '사고력 유형'); makeToggle('curriculum', '교과 연결');
   const replay = $('button', 'flowmap__replay', '흐름 다시 보기'); replay.type = 'button'; replay.addEventListener('click', () => {
     panel.classList.remove('is-playing');
-    for(const item of panel.querySelectorAll('.flowmap__type'))item.style.animation='none';
+    drawConnections();
     void panel.offsetWidth;
     for(const item of panel.querySelectorAll('.flowmap__type'))item.style.removeProperty('animation');
     panel.classList.add('is-playing');
   });
-  actions.append(togglesWrap, replay);
+  const zoom=$('div','flowmap__zoom');
+  let scale=100;
+  const resize=value=>{
+    scale=Math.max(75,Math.min(175,value));
+    canvas.style.zoom=String(scale/100);
+    canvas.style.width=Math.max(100,10000/scale)+'%';
+    reset.textContent=scale+'%'; minus.disabled=scale<=75; plus.disabled=scale>=175;
+    requestAnimationFrame(drawConnections);
+  };
+  const control=(text,desc,fn)=>{
+    const b=$('button','',text); b.type='button'; b.setAttribute('aria-label',desc); b.onclick=fn;return b;
+  };
+  const minus=control('−','지도 축소',()=>resize(scale-25)), plus=control('+','지도 확대',()=>resize(scale+25));
+  const reset=control('100%','지도 크기 초기화',()=>resize(100));
+  zoom.append(minus,reset,plus);
+  actions.append(togglesWrap, zoom,replay);
 
   const canvas = $('div', 'flowmap__canvas');
   const mapSvg = svgEl('svg', { class: 'flowmap__connectors', viewBox: '0 0 1000 350', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
@@ -102,9 +117,11 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     if(row.basis)suggested.append($('p','',row.basis));
   }
   const trail = bookTrail?.(graph.bookRoutes,graph.peers);
-  body.append(canvas,suggested);
+  const viewport=$('div','flowmap__viewport');
+  viewport.append(canvas);
+  body.append(viewport,curriculumSection,suggested);
   if (trail) body.append(trail);
-  body.append(curriculumSection,peerSection);
+  body.append(peerSection);
   workspace.append(body,detail);
   panel.append(header, intro, diagnosisBox, actions, workspace);
   container.append(panel);
@@ -112,7 +129,7 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
   function typeNode(point, position) {
     const box = $('article', `flowmap__type flowmap__type--${position}`);
     const button = $('button', 'flowmap__type-button'); button.type = 'button';
-    button.append($('span', 'flowmap__relation', relationLabel(point.relation, position)), $('strong', '', point.name || '유형'));
+    button.append($('span', 'flowmap__relation', point.school ? '교과 · '+point.when : ({left:'어디에서 막혔을까요?',center:'지금 살펴볼 유형',right:'다음에 쓰이는 곳'})[position]), $('strong', '', point.name || '유형'));
     if(point.candidate)box.classList.add('is-candidate');
     if (!point.example && position!=='center') button.append($('span','flowmap__why','예시 준비 중'));
     if (point.skill && position==='center') button.append($('span', 'flowmap__skill', point.skill));
@@ -120,7 +137,7 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     button.addEventListener('mouseenter', () => { if (!compact()) showDetail(point); });
     button.addEventListener('focus', () => { if (!compact()) showDetail(point); });
     button.addEventListener('click', () => showDetail(point, true));
-    if (position !== 'center') {
+    if (position !== 'center' && !point.school) {
       const focus = $('button', 'flowmap__focus', '이 유형 중심으로 보기'); focus.type = 'button';
       focus.addEventListener('click', event => { event.stopPropagation(); focusType?.(point.type); });
       box.append(button, focus);
@@ -133,12 +150,19 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     if(!toggles.types&&!toggles.curriculum){
       toggles.curriculum=true;togglesWrap.children[1].setAttribute('aria-pressed','true');
     }
-    canvas.hidden=!toggles.types; replay.hidden=!toggles.types;
+    zoom.hidden=viewport.hidden=replay.hidden=suggested.hidden=!toggles.types;
     workspace.classList.toggle('show-types',toggles.types);
     leftLane.replaceChildren(); centerLane.replaceChildren(); rightLane.replaceChildren(); mapSvg.replaceChildren();
     leftLane.hidden = !toggles.types; rightLane.hidden = !toggles.types;
-    const left = toggles.types ? (graph?.left || []) : [];
-    const right = toggles.types ? (graph?.right || []) : [];
+    function side(key,role) {
+      if(!toggles.types)return [];
+      if(graph[key]?.length)return graph[key];
+      if(!toggles.curriculum)return [];
+      return (graph.curricula||[]).filter(c=>c.role===role).slice(0,1)
+        .map(c=>({...c,school:true,candidate:/후보/.test(c.basis),why:c.basis}));
+    }
+    const left=side('left','base'),right=side('right','later');
+    canvas.points={left,right};
     left.forEach(p => leftLane.append(typeNode(p, 'left')));
     if (graph?.center) centerLane.append(typeNode(graph.center, 'center'));
     right.forEach(p => rightLane.append(typeNode(p, 'right')));
@@ -174,12 +198,23 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
       const x2 = side === 'left' ? mid.left : p.left, y2 = side === 'left' ? mid.y : p.y;
       const span = Math.max(22, Math.abs(x2 - x1) * .48);
       const [a,b]=side==='left'?[p,mid]:[mid,p];
-      const d = vertical ? 'M '+a.x+' '+a.bottom+' C '+a.x+' '+(a.bottom+20)+' '+b.x+' '+(b.top-20)+' '+b.x+' '+(b.top-6)
+      const rail=side==='left'?8:width-8;
+      const multi=vertical && lane.children.length>1;
+      const d = multi ? (side==='left'
+        ? 'M '+a.left+' '+a.y+' H '+rail+' V '+(b.top-19)+' H '+b.x+' V '+(b.top-5)
+        : 'M '+a.x+' '+a.bottom+' V '+(a.bottom+19)+' H '+rail+' V '+b.y+' H '+(b.right+5))
+        : vertical ? 'M '+a.x+' '+a.bottom+' C '+a.x+' '+(a.bottom+20)+' '+b.x+' '+(b.top-20)+' '+b.x+' '+(b.top-6)
         : 'M '+x1+' '+y1+' C '+(x1+span)+' '+y1+' '+(x2-span)+' '+y2+' '+(x2-6)+' '+y2;
-      mapSvg.append(svgEl('path',{d,class:'flowmap__path flowmap__path--'+side,'marker-end':'url(#flow-'+side+')'}));
-      mapSvg.append(svgEl('path',{d,class:'flowmap__pulse'}));
+      const path=svgEl('path',{d,pathLength:1,class:'flowmap__path flowmap__path--'+side,'marker-end':'url(#flow-'+side+')'});
+      const dot=svgEl('circle',{r:5,fill:'#ffd351',stroke:'#173d3c','stroke-width':1.4,class:'flowmap__dot'});
+      dot.style.offsetPath='path("'+d+'")';
+      dot.style.animationDelay=side==='left'?'.1s':'.95s';
+      mapSvg.append(path,dot);
+      const highlight=on=>{path.classList.toggle('selected',on);node.classList.toggle('selected',on)};
+      node.onmouseenter=node.onfocusin=()=>highlight(true);
+      node.onmouseleave=node.onfocusout=()=>highlight(false);
       const target=svgEl('path',{d,stroke:'transparent','stroke-width':18,fill:'none',class:'flowmap__hit'});
-      target.addEventListener('click',()=>showDetail(graph[side][index],true));
+      target.addEventListener('click',()=>showDetail(canvas.points[side][index],true));
       mapSvg.append(target);
     });
     connect(leftLane, 'left'); connect(rightLane, 'right');
@@ -222,12 +257,14 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
   function renderCurricula() {
     curriculumSection.replaceChildren(); curriculumSection.hidden = !toggles.curriculum;
     curriculumSection.append($('h3', '', '학교 교과와 연결'), $('p', 'flowmap__section-note', '같은 생각이 쓰이는 단원 후보예요. 이 학년까지 배워야 한다는 뜻은 아니에요.'));
-    const items = graph?.curricula || [];
+    const order=({when=''})=> (/고등/.test(when)?200:/중학/.test(when)?100:0)+10*Number(when.match(/(\d)학년/)?.[1]||0)+Number(when.match(/(\d)학기/)?.[1]||0);
+    const items = [...(graph?.curricula || [])].sort((a,b)=>order(a)-order(b));
     if (!items.length) curriculumSection.append($('p', 'flowmap__empty', '연결된 교과 단원이 없습니다.'));
     else {
       const list = $('div', 'flowmap__curriculum-list');
       items.forEach(item => {
         const card = $('div', 'flowmap__curriculum-card');
+        if(item.role)card.append($('b','', item.role==='base'?'먼저 익힐 개념':'이어 배울 개념'));
         card.append($('span', 'flowmap__semester', item.when || '교과'), $('strong', '', item.name || '단원명 확인 중'), $('small', '', item.basis || '참고 연결'));
         list.append(card);
       }); curriculumSection.append(list);
@@ -292,7 +329,7 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     const controls = $('div', 'flowmap__detail-actions');
     const open = $('button', 'flowmap__open-question', '이 문제 열기'); open.type = 'button'; open.addEventListener('click', () => openQuestion?.(ex.id));
     controls.append(open);
-    if (point.type && point.type !== graph?.center?.type) {
+    if (!point.school && point.type && point.type !== graph?.center?.type) {
       const recenter = $('button', 'flowmap__recenter', '이 유형 중심으로 보기'); recenter.type = 'button'; recenter.addEventListener('click', () => focusType?.(point.type)); controls.append(recenter);
     }
     detail.append(controls);

@@ -97,7 +97,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
 
   function renderThinking(content) {
     const trail = bookTrail?.(graph?.bookRoutes,graph?.peers);
-    if (trail) content.append(trail);
+
     const before = tidy(item?.before) || tidy(graph?.before?.prompt) || tidy(graph?.before?.name) || '';
     const left = listOf(graph?.left || graph?.before?.items || graph?.before?.examples);
     const right = listOf(graph?.right || graph?.after?.items || graph?.after?.examples);
@@ -115,7 +115,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
       if (card) prior.append(card);
     });
     const current = make('div', 'connections-current');
-    current.append(make('span', 'connections-current-kicker', '지금 보고 있는 문제'), make('strong', '', locator(row) || row.caption || '현재 문항'));
+    current.append(make('span', 'connections-current-kicker', '지금 보고 있는 문제'), make('strong','',graph.center?.name||row.caption||'현재 문항'),make('small','',[row.page+'쪽',row.number].join(' · ')));
     const next = make('div', 'connections-stage is-after');
     next.append(make('p', 'connections-stage-label', '다음에는 어디에 쓰일까요?')); if (nextAfter) next.append(make('p', 'connections-guidance', nextAfter));
     right.forEach(point => {
@@ -123,8 +123,11 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
       const card = pointCard(point.example || point.row, point.why || point.relation || '다음에 만나는 유형', point);
       if (card) next.append(card);
     });
+    if(!left.length&&!before) prior.append(make('p','connections-guidance',row.need?.join(' · ')||'연결된 기초 유형을 아직 찾지 못했어요.'));
+    if(!right.length&&!nextAfter) next.append(make('p','connections-guidance','아직 연결된 후속 유형이 없어요.'));
     track.append(prior, make('span', 'connections-flow-arrow'), current, make('span', 'connections-flow-arrow'), next);
     content.append(track);
+    if(trail) content.append(trail);
     const compare = listOf(graph?.compare);
     if (compare.length) {
       const group = make('div', 'connections-compare');

@@ -2,13 +2,13 @@ import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
 import {materials,videoTab,hasMaterials} from './materials.js';
-import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js';
+import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=graded2';
 import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
 import {mountLesson} from './lesson.js';
-import {mountConnections} from './connections.js';
+import {mountConnections} from './connections.js?v=graded2';
 import {mountSelection} from './selection.js';
-import {mountMap} from './map.js';
+import {mountMap} from './map.js?v=graded2';
 import {batchPicker} from './batch.js';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
@@ -35,7 +35,7 @@ function api(path,body){
   return navigation.get(path);
 }
 async function request(path,body){
-  if(document.documentElement.dataset.public)return (await import('./public_api.js')).request(path,body);
+  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=graded2')).request(path,body);
   const headers={'X-Study':'1'};
   const args={headers};
   if(body!==undefined){
