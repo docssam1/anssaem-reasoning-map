@@ -12,7 +12,7 @@ const notebook='<svg viewBox="0 0 220 170" aria-hidden="true"><g stroke="#283450
 export function landing(host,course,units,last,review){
   const chapterCount=units.filter(u=>u.chapter).length;
   const card=(href,tone,meta,title,art,action)=>`<a href="#${href}" class="o-book ${tone}"><small>${meta}</small><strong>${title}</strong>${art}<span>${action}<b aria-hidden="true">↗</b></span></a>`;
-  host.innerHTML=`<section class="oly"><header><b>사고력 map</b><h1>3% 올림피아드 <em>1과정</em></h1></header>
+  host.innerHTML=`<section class="oly"><header><b>GMap</b><h1>3%_1</h1></header>
   <div class="o-shelf">
   ${card('chapters','rose',chapterCount+'개 단원','단원별 문제',cover(2),'문제 고르고 유사문제 만들기')}
   ${review?card('solutions','honey',course.play+'문항','손글씨 풀이',notebook,'문제 번호로 찾기'):''}
@@ -24,7 +24,7 @@ export function landing(host,course,units,last,review){
 }
 export function chapters(host,course,units,solve,esc){
   const ordered=units.slice().sort((a,b)=>(+a.chapter||99)-(+b.chapter||99));
-  host.innerHTML=`<section class="page o-chapters"><a href="#home">← 3% 올림피아드 1과정</a>
+  host.innerHTML=`<section class="page o-chapters"><a href="#home">← 3%_1</a>
   <h1>${solve?'손글씨 풀이':'단원별 문제'}</h1><input type="search" aria-label="단원 검색" placeholder="단원 번호나 이름을 입력하세요">
   <div class="toc">${ordered.map(u=>`<a href="#unit/${course.id}/${u.id}${solve?'/solve':''}"><em>${u.chapter?esc(u.chapter)+'단원':'활동'}</em><strong>${esc(u.unit)}</strong><small>${u.play}문항</small><b>›</b></a>`).join('')}</div>
   <p hidden>일치하는 단원이 없어요.</p></section>`;
