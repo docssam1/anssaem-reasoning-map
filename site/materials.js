@@ -224,7 +224,7 @@ function viewer(ch,clip,kind,launch,strategy,rows=[]){
  const d=document.createElement('dialog');d.className='course-dialog';
  d.setAttribute('aria-label',ch+'단원 '+(clip.label||'개념'));
  const bar=document.createElement('header'),body=document.createElement('div');
- const title=document.createElement('strong');title.textContent=ch+'단원 · '+(clip.label||examples.get(ch)?.name||{1:'우기기(가정하기)',2:'숫자 개수에 관한 문제 ①',3:'차가 같은 수열(등차수열)',4:'정삼각형의 성질을 이용하여 풀기',6:'분수 기본 문제',7:'차를 이용하여 풀기 ①',8:'길 찾기 ①',9:'그림 그려 해결하기',10:'차가 같은 수열(등차수열)의 응용',11:'요일에 관한 문제',12:'규칙 찾기',13:'거꾸로 생각하기',14:'숫자 개수에 관한 문제 ②',15:'식을 이용한 각 구하기',16:'대책 문제 ①'}[ch]);
+ const title=document.createElement('strong');title.textContent=ch+'단원 · '+(clip.label||examples.get(ch)?.name||{1:'우기기(가정하기)',2:'숫자 개수에 관한 문제 ①',3:'늘어난 수와 줄어든 수 찾기',4:'정삼각형의 성질을 이용하여 풀기',6:'분수 기본 문제',7:'차를 이용하여 풀기 ①',8:'길 찾기 ①',9:'그림 그려 해결하기',10:'늘어난 수로 몇 번째인지 찾기',11:'요일에 관한 문제',12:'규칙 찾기',13:'거꾸로 생각하기',14:'숫자 개수에 관한 문제 ②',15:'식을 이용한 각 구하기',16:'대책 문제 ①'}[ch]);
  bar.append(title,button('닫기 ×',()=>d.close()));
  d.append(bar,body);document.body.append(d);
  let dispose=()=>{};

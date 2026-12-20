@@ -39,8 +39,8 @@ jobs:
           echo "$SHA  lessons.enc" | sha256sum --check
           openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:BUNDLE_KEY -in lessons.enc | tar -xzf - -C site
           test -s site/data/home.json
-          test "$(find site/data/variants -name '*.json' | wc -l)" -eq 580
-          test "$(find site/data/q -name '*.json' | wc -l)" -eq 1241
+          test "$(find site/data/variants -name '*.json' | wc -l)" -eq 579
+          test "$(find site/data/q -name '*.json' | wc -l)" -eq 1238
           test -z "$(find site/data -type f ! -name '*.json' -print -quit)"
       - uses: actions/upload-pages-artifact@v3
         with:
