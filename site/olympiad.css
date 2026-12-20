@@ -1,0 +1,96 @@
+@media screen {
+.toolbar nav [hidden],.o-chapters [hidden],.control[hidden]{display:none}
+.oly,.lab{width:min(1100px,92vw);margin:0 auto;padding:clamp(35px,6vh,76px) 0 100px}
+.oly{text-align:center;max-width:990px}
+.oly header b{color:#c82762;font-size:15px}
+.oly h1,.lab h1{margin:12px 0 0;font-size:clamp(32px,4.4vw,56px);line-height:1.2;letter-spacing:-.065em}
+.oly em{font-style:normal;color:#df2867;background:linear-gradient(transparent 76%,#ffeb94 76% 93%,transparent 93%)}
+.o-shelf{display:flex;gap:3.4%;justify-content:center;margin-top:clamp(38px,7vh,80px);padding:0 3% 16px;position:relative}
+.o-shelf:after{content:'';height:15px;position:absolute;bottom:0;width:100%;background:linear-gradient(#eed1b1,#ffe9ce 42%,#d79769 45%,#ffdfc6 53%,#f3bf9b);border-radius:6px;box-shadow:0 8px 14px #894f2424}
+.rose{--paper:#ffc2d6;--deep:#cb3474}.honey{--paper:#ffe69f;--deep:#bb6507}.mint{--paper:#a0ecd9;--deep:#087767}
+.o-book{width:31%;aspect-ratio:4/5;display:flex;flex-direction:column;position:relative;align-items:flex-start;padding:3.1% 2% 2.3% 3.2%;text-align:left;border-radius:5px 20px 20px 5px;border-bottom:5px double white;box-shadow:0 3px var(--deep),-6px 5px 14px #27365e22,inset 6px 0 6px #0001;background:radial-gradient(#ffffff80 1px,transparent 1.6px) 0 0/15px 15px,linear-gradient(145deg,#fff3,transparent),var(--paper);transition:transform .16s}
+.o-book:before{content:'';position:absolute;left:4%;inset-block:0;width:3px;background:#fff5;border-left:1px solid #0001}
+.o-book:hover,.o-book:focus-visible{transform:translateY(-9px)}
+.o-book strong{font-size:clamp(21px,2.65vw,34px);letter-spacing:-.055em;line-height:1.2;margin-top:15px}
+.o-book small,.o-book span{font-weight:700;font-size:clamp(12px,1.2vw,16px)}
+.o-book svg{width:85%;align-self:center;margin:auto;filter:drop-shadow(0 7px 4px #6239231c)}
+.o-book span{display:flex;align-items:center;justify-content:space-between;width:100%}
+.o-book b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:white;color:var(--deep)}
+.oly nav,.lab-links,.lab-head,.lab-head div,.tools,.lab-actions,.rotate,.control,.lab-progress{display:flex;align-items:center;gap:12px}
+.oly nav{justify-content:center;margin:34px 0;gap:0;font-weight:650;color:#434367}
+.oly nav a{padding:0 22px;border-right:1px solid #ddd}
+.oly nav a:last-child{border:none}
+.oly nav a:hover,.lab-links a:hover,.o-chapters>a:hover{color:var(--pink)}
+.o-last{display:inline-block;padding:14px 22px;background:white;border-radius:14px;border:1px solid var(--line);color:var(--green)}
+.o-chapters h1{margin:25px 0 15px}
+.o-chapters input{padding:12px 14px;border:1px solid #c1ccdc;border-radius:12px;width:min(100%,420px);margin-bottom:26px}
+.o-chapters .toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.o-chapters .toc a{gap:9px;padding:14px 8px}
+.o-chapters .toc strong{font-size:16px}
+.lab-head,.lab-links,.tools,.lab-actions{justify-content:space-between}
+.lab-head{flex-wrap:wrap;margin-bottom:24px}
+.lab h1{font-size:clamp(26px,3vw,40px);margin:0}
+.lab button,.lab-head a,.lab-entry{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #dce2eb;border-radius:12px;background:white;color:#253654;font-weight:650;font-size:15px}
+.lab-head [aria-current],.lab-entry{background:#ffebf3;border-color:#f4b9ce;color:#b21653}
+.lab-entry{margin:4px 0 12px}
+.lesson-identity .lab-entry{margin:0;font-size:14px}
+.lab-stage{border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1.48fr 1fr;box-shadow:0 12px 34px #172f4612;border:1px solid #d8e2e2}
+.model{padding:20px;background:radial-gradient(#dae1e4 .85px,transparent 1px) 0 0/17px 17px,#fffdf5;min-width:0}
+.model canvas{width:100%;display:block;touch-action:none;cursor:grab}
+.model canvas:active{cursor:grabbing}
+.model-data{text-align:center;font-size:16px;font-weight:700;color:#125555}
+.control,.rotate{justify-content:center;gap:12px;margin-top:16px;font-size:14px}
+.control input{width:48%;accent-color:#cb2561}
+.rotate button{padding:7px 11px}
+.guide{display:flex;flex-direction:column;justify-content:space-between;padding:clamp(20px,3vw,40px);background:#113f40;color:white;gap:22px}
+.lab-progress button{color:#e6fff7;background:none;border-color:#7ca6a2;border-radius:50%;width:39px;height:39px;padding:0}
+.lab-progress [aria-pressed=true]{color:#123f40;background:#ffde78;border-color:#ffde78}
+.guide h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.045em;margin:0}
+.guide p{line-height:1.8;color:#e2fff8;font-size:18px}
+.formula{color:#ffdf81;font:700 clamp(21px,2vw,28px)/1.4 GaeguLesson,sans-serif}
+.lab-actions button:last-child{background:#fff5cd;flex:1}
+.lab button:disabled{opacity:.45}
+.lab-links{margin:20px 5px;font-weight:650;color:#0e6863;flex-wrap:wrap}
+.lab button:hover:not(:disabled),.lab-entry:hover{box-shadow:0 0 0 2px #fa8fad}
+}
+@media screen and (max-width:900px){
+ .toolbar .brand span,#mode{display:none}
+ .toolbar nav{font-size:14px;gap:12px}
+ .lab-stage,.o-chapters .toc{grid-template-columns:1fr}
+ .model canvas{max-height:350px;object-fit:contain}
+ .lab{max-width:660px;padding-top:20px}
+ .lab-head a{padding:9px;font-size:14px}
+ .guide{gap:14px}
+ .guide p{font-size:16px;line-height:1.5;margin:10px 0}
+}
+@media screen and (max-width:700px){
+ .toolbar,.studying:has(.lesson) .toolbar{flex-wrap:wrap;height:auto;justify-content:center;padding:7px 2vw 0;gap:0}
+ .toolbar .brand{width:100%;justify-content:center}.toolbar .brand span{display:inline}
+ .toolbar nav{font-size:clamp(11px,3.3vw,14px);gap:3vw}
+ .toolbar nav a{min-height:38px}
+ .oly{padding-top:22px}
+ .oly h1{font-size:clamp(23px,6.65vw,34px)}
+ .o-shelf{display:grid;gap:15px;margin-top:24px;grid-template-columns:1fr;padding:0 0 18px}
+ .o-book{width:100%;aspect-ratio:auto;min-height:124px;padding:15px 14px 13px 8%;border-radius:5px 15px 15px 5px}
+ .o-book strong{margin:5px 0;font-size:22px}
+ .o-book svg{position:absolute;width:28%;height:95px;right:10%;top:10px}
+ .o-book span{margin-top:auto}
+ .o-book b{width:22px;height:22px}
+ .oly nav{font-size:13px;margin:24px 0}
+ .oly nav a{padding:0 9px}
+ .lab-head{gap:11px;margin-bottom:12px}
+ .lab-head div{gap:6px}
+ .lab-head a,.rotate,.control,.lab-links,.model-data{font-size:13px}
+ .model{padding:11px}
+ .model canvas{max-height:235px}
+ .tools button,.rotate button{font-size:13px;padding:6px}
+ .rotate,.control{gap:6px;margin-top:8px}
+ .guide{padding:16px}
+ .lab-progress button{width:32px;height:32px}
+}
+.lab-table:empty{display:none}
+.lab-table table{width:100%;text-align:center;font-size:15px;border-collapse:collapse}
+.lab-table :is(th,td){border-bottom:1px solid #ffffff40;padding:5px}
+.lab-table tr:last-child{color:#ffdf81}
+.lab-head div{flex-wrap:wrap}
+@media(max-width:700px){.lab-head div a{font-size:12px;padding:7px}.lab-head div{gap:4px}}

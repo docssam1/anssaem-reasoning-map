@@ -1,0 +1,51 @@
+name: Publish learning site
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Staged content tag
+        required: true
+      digest:
+        description: SHA-256 of the staged package
+        required: true
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare content for this deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.package }}
+          SHA: ${{ inputs.digest }}
+          BUNDLE_KEY: ${{ secrets.MAP_BUNDLE_KEY }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^stage-[0-9a-f]+$ && "$SHA" =~ ^[a-f0-9]{64}$ && -n "$BUNDLE_KEY" ]]
+          gh release download "$TAG" --pattern lessons.enc
+          echo "$SHA  lessons.enc" | sha256sum --check
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 -pass env:BUNDLE_KEY -in lessons.enc | tar -xzf - -C site
+          test -s site/data/home.json
+          test "$(find site/data/variants -name '*.json' | wc -l)" -eq 580
+          test "$(find site/data/q -name '*.json' | wc -l)" -eq 1237
+          test -z "$(find site/data -type f ! -name '*.json' -print -quit)"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

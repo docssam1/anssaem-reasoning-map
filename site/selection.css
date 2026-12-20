@@ -1,0 +1,38 @@
+.selection-dock{position:fixed;z-index:20;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #d6e6dd;background:#ffffffed;backdrop-filter:blur(12px);box-shadow:0 -6px 22px #14372a13;color:#142d36}
+.selection-dock[hidden]{display:none}
+.selection-dock-count{font-size:13px;font-weight:750}
+.selection-dock-link{display:inline-flex;align-items:center;min-height:38px;padding:7px 15px;border-radius:10px;background:#07675b;color:#fff;text-decoration:none;font-size:13px;font-weight:750}
+.selection-page{max-width:1000px;padding-bottom:56px;color:#142d36}
+.selection-header{margin-bottom:18px}
+.selection-back{padding:7px 0;border:0;background:transparent;color:#3e675a;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.selection-eyebrow{margin:20px 0 4px;color:#07675b;font-size:12px;font-weight:750}
+.selection-header h1{margin:0;font-size:clamp(25px,4vw,36px);letter-spacing:-.04em}
+.selection-description{margin:8px 0 0;color:#63766d;font-size:14px}
+.selection-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.selection-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px;border:1px solid #dce9e3;border-radius:14px;background:#fff}
+.selection-item-info{min-width:0}
+.selection-item-number{display:inline-block;margin-right:8px;color:#07675b;font-size:12px;font-weight:800}
+.selection-item-title{font-size:14px;line-height:1.5}
+.selection-item-source{display:block;margin:6px 0;color:#58736a;font-size:11px;font-weight:700}
+.selection-item-prompt{margin:8px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap}
+.selection-item-visual{margin-top:10px;overflow:auto}
+.selection-item-visual>*{max-width:100%}
+.selection-item-controls{display:flex;gap:6px;align-self:start}
+.selection-item-controls button{min-height:32px;padding:6px 9px;border:1px solid #d8e6de;border-radius:8px;background:white;color:#345a4e;font:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.selection-item-controls button:hover{background:#f2f8f4}
+.selection-item-controls button:disabled{opacity:.4;cursor:default}
+.selection-item-controls .is-remove{border-color:#e6d5ca;color:#8a543f}
+.selection-empty{padding:25px;border-radius:14px;background:#f1f7f3;color:#58736a;text-align:center}
+.selection-actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+.selection-actions button{min-height:42px;padding:9px 16px;border:1px solid #b9d5c8;border-radius:10px;background:white;color:#07675b;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.selection-actions .selection-primary{background:#07675b;border-color:#07675b;color:#fff}
+.selection-status{min-height:1.5em;color:#58736a;font-size:12px}
+.selection-sheet-output{margin-top:16px}
+@media(max-width:680px){.selection-item{grid-template-columns:minmax(0,1fr)}.selection-item-controls{justify-content:flex-end}.selection-dock{justify-content:space-between}.selection-dock-count,.selection-dock-link{font-size:12px}}
+
+@media print{.selection-dock{display:none!important}}
+
+.worksheet-source{margin-left:auto;color:#527064;font-size:10px;font-weight:700}
+#worksheet-output{scroll-margin-top:16px}
+
+@media screen{body:has(.selection-dock:not([hidden])) #app{padding-bottom:100px}html:has(.selection-dock:not([hidden])){scroll-padding-bottom:100px}}

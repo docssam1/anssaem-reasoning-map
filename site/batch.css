@@ -1,0 +1,73 @@
+.batch-dock button,.batch-actions button,.batch-page .swap,.search-pick{font:inherit;font-weight:700;font-size:14px;border:0;cursor:pointer;background:none;color:#00665a;padding:10px 12px;border-radius:10px}
+.batch-dock button.batch-main,.batch-actions button.batch-main{background:#006d5f;color:white;padding:13px 20px}
+.batch-dock button:hover,.batch-actions button:hover,.swap:hover{box-shadow:0 0 0 2px #92beb2}
+.batch-dock button:disabled,.batch-actions button:disabled,[data-pick]:disabled{opacity:.55;cursor:default}
+.batch-dock{z-index:26}
+.batch-warning{font-size:13px}
+.batch-warning:empty,.batch-note:empty{display:none}
+body.batch-active .selection-dock:not(.batch-dock){bottom:72px}
+body.batch-active #app{padding-bottom:170px}
+button.course-question-link[data-pick]{display:grid;grid-template-columns:28px 160px 1fr;font:inherit;text-align:left;background:none;cursor:pointer;border:0}
+.course-question-row:has([aria-pressed=true]){background:#e6f9f2;border-color:#008572}
+.pick-order{width:25px;height:25px;border-radius:50%;border:2px solid #c1d3d6;display:inline-grid;place-items:center;background:white;font-size:14px;flex:none}
+[aria-pressed=true] .pick-order{background:#007764;border-color:#007764;color:white}
+.course-question-preview{pointer-events:none}
+.course-question-row .course-question-add{align-self:center;font-size:14px;white-space:nowrap}
+.batch-page{max-width:875px;padding-bottom:70px}
+.batch-actions{display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#fff;z-index:3;padding:8px 0;border-bottom:1px solid #d6e6dd}
+.batch-actions button:first-child{margin-right:auto}
+.batch-page .swap{margin-left:auto;white-space:nowrap;background:#e8f6f0;padding:6px 10px}
+.batch-page .batch-note{position:sticky;top:65px;background:#fff5cf;padding:12px;border-radius:8px;z-index:2}
+.batch-page .worksheet-question{scroll-margin-top:110px}
+.batch-page .worksheet-visual{max-width:510px;margin-inline:auto}
+.batch-search{display:flex;align-items:center;border-bottom:1px solid #d8e3df}
+.batch-search a{flex:1;min-width:0}
+.search-pick{display:flex;gap:7px;align-items:center;flex:none}
+@media(max-width:650px){
+ button.course-question-link[data-pick]{grid-template-columns:25px 1fr;gap:4px 9px;padding:4px}
+ button.course-question-link[data-pick] strong{grid-column:2}
+ .pick-order{grid-row:span 2}
+ .course-question-row .course-question-add{font-size:12px}
+ .batch-dock,.batch-actions{gap:2px;flex-wrap:wrap}
+ .batch-dock{padding-inline:10px}
+ .batch-warning{order:4;width:100%;text-align:center}
+ .batch-dock button,.batch-actions button,.batch-actions button.batch-main,.batch-dock button.batch-main,.search-pick{font-size:13px;padding:10px 7px}
+ .batch-page .worksheet-paper{padding:16px}
+ .batch-dock strong{font-size:13px}
+ .batch-search .flag{display:none}
+ .search-pick{flex-direction:column}
+}
+@media print{
+ body:has(.batch-page){background:white}
+ body:has(.batch-page)>:not(#app),.batch-page .batch-actions,.batch-page .batch-note,.batch-page .swap{display:none!important}
+ .batch-page.page,.batch-page .worksheet-output,.batch-page .worksheet-paper{max-width:none;width:auto;box-shadow:none;padding:0;margin:0}
+ .batch-page .worksheet-prompt{font-size:12pt}
+ .batch-page .worksheet-visual{overflow:visible;max-height:none}
+ .batch-page .worksheet-question{break-inside:avoid;margin-bottom:7mm;padding-bottom:4mm}
+ .batch-page .worksheet-head{break-after:avoid}
+ .batch-page .worksheet-workspace{min-height:35mm}
+ .batch-page .worksheet-key{font-size:10pt}
+}
+.batch-page .worksheet-prompt,.batch-page .worksheet-solution,.batch-page .worksheet-answer{overflow-wrap:anywhere;word-break:keep-all}
+.batch-page .worksheet-visual,.batch-page .worksheet-visual .visual-content{max-height:none;overflow:visible}
+.batch-page .worksheet-visual svg{max-height:74mm}
+@media print{
+ .batch-page .worksheet-visual svg{max-height:65mm}
+ .batch-page .worksheet-key{background:white}
+ .batch-page .worksheet-workspace{background:none}
+ .batch-page .worksheet-paper{color:#111}
+}
+
+@media print{
+ .batch-page .is-student .angle-question{margin-bottom:3mm;padding-bottom:2mm}
+ .batch-page .is-student .angle-question .worksheet-qhead{margin-bottom:1mm}
+ .batch-page .is-student .angle-question .worksheet-visual{margin-block:1mm}
+ .batch-page .is-student .angle-question .worksheet-workspace{margin-top:0;min-height:26mm}
+}
+
+.level-review{margin:4px 0 14px;color:#245d5a;font-size:14px;line-height:1.6;word-break:keep-all}
+.level-review summary{cursor:pointer;font-weight:700}
+.level-review p{margin:6px 0}
+@media print{.level-review{display:none}}
+
+.worksheet-key .worksheet-solution{white-space:pre-line}

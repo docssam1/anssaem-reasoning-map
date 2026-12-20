@@ -1,0 +1,57 @@
+// Public, read-only snapshot. A linked exercise can be previewed and printed,
+// but it cannot become a course, a search result or a generation source.
+import {variants} from './public_variants.js';
+import {search, recognize} from './public_search.js';
+
+const memo = new Map();
+const identifier = /^[0-9a-f]{18}$/;
+const missing=()=>{throw Error('이 자료를 찾을 수 없어요. 단원에서 다시 골라 주세요.')};
+function load(name){
+  if(memo.has(name))return memo.get(name);
+  const p=fetch(new URL('./data/'+name+'.json',import.meta.url)).then(r=>r.ok?r.json():missing())
+    .catch(e=>{memo.delete(name);throw e});
+  if(memo.size>=55)memo.delete(memo.keys().next().value);
+  memo.set(name,p);
+  return p;
+}
+async function read(path,body){
+  const url=new URL(path,location.origin), params=url.searchParams;
+  const id=params.get('id'), route=url.pathname;
+  if(route==='/api/shelf')return (await load('home')).shelf;
+  if(route==='/api/illustrations')return load('illustrations');
+  if(route==='/api/photo')return {query:await recognize(body)};
+  if(route==='/api/find')return search(body.query,await load('search'));
+  if(route==='/api/variants')return variants(body,k=>load('variants/'+k));
+  if(!identifier.test(id))return missing();
+  if(route==='/api/units'){
+    const {shelf,units}=await load('home');
+    return id===shelf.books[0].id?units:missing();
+  }
+  if(route==='/api/rows'||route==='/api/course-clips'){
+    const unit=await load('unit/'+id);
+    return route==='/api/rows'?unit.rows:unit.clips;
+  }
+  const doc=await load('q/'+id);
+  if(route==='/api/map' && doc.maps){
+    const type=params.get('type')||doc.focus;
+    if(Object.hasOwn(doc.maps,type))return doc.maps[type];
+    const index=(await load('types'))[type];
+    if(!Number.isInteger(index))return missing();
+    return load('type/'+index);
+  }
+  if(route==='/api/practice' && doc.maps){
+    const level=params.get('level');
+    return {items:/^(easy|same|hard)$/.test(level)?doc.practice?.[level]||[]:[]};
+  }
+  const mode=params.get('practice')||(params.get('similar')==='1'?'similar':'main');
+  if(!Object.hasOwn(doc.modes,mode)||params.has('example'))return missing();
+  const data=doc.modes[mode];
+  if(route==='/api/item')return {...data.item,row:doc.row};
+  if(route==='/api/teacher-key')return data.key;
+  if(route==='/api/lesson'&&data.lesson)return data.lesson;
+  return missing();
+}
+export async function request(path,body){
+  const data=await read(path,body);
+  return typeof data==='string'?data:structuredClone(data);
+}
