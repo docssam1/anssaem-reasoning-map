@@ -51,7 +51,7 @@ async function request(path,body){
 import {drawVisual} from './visual.js';
 window.drawVisual=drawVisual;
 function crumbs(parts){
-  return '<nav class="crumbs">'+[tag('사고력 map','home'),...parts].join('<span aria-hidden="true">›</span>')+'</nav>';
+  return '<nav class="crumbs">'+[tag('GMap','home'),...parts].join('<span aria-hidden="true">›</span>')+'</nav>';
 }
 const unitName=r=>[r.chapter && r.chapter+'단원',r.unit].filter(Boolean).join(' ');
 const position=r=>[r.page&&r.page+'쪽',r.number,r.level&&r.level+'단계'].filter(Boolean).join(' · ');
@@ -308,7 +308,7 @@ async function render(){
     if(rev!==epoch)return;
     if(path==='variants'){await batch.show(app);return}
     const course=shelf.books.find(x=>x.name===activeCourse);
-    if(!course)throw Error('3% 올림피아드 1과정 자료를 불러오지 못했어요.');
+    if(!course)throw Error('3%_1 자료를 불러오지 못했어요.');
     document.querySelector('#course-link').classList.toggle('active',['chapters','solutions','unit'].includes(path));
     document.querySelector('#lab-link').classList.toggle('active',path==='lab');
     document.querySelector('#lab-link').hidden=!shelf.review||!course;
