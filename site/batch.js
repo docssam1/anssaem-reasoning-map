@@ -87,7 +87,7 @@ export function batchPicker(api,course){
     };
   }
   async function draw(entries,skip=[],page){
-    const request={ids:entries.map(e=>e.row.id),seed:seed(),skip,level};
+    const request={ids:entries.map(e=>e.row.id),seed:seed(),skip,level,generate:true};
     const results=await api('/api/variants',request);
     if(!page.isConnected)return [];
     results.forEach((data,i)=>{
