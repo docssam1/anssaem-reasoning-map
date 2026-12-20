@@ -1,6 +1,6 @@
 // Public, read-only snapshot. A linked exercise can be previewed and printed,
 // but it cannot become a course, a search result or a generation source.
-import {variants} from './public_variants.js?v=graded2';
+import {variants} from './public_variants.js?v=number1';
 import {search, recognize} from './public_search.js';
 
 const memo = new Map();
