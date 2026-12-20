@@ -18,7 +18,49 @@ export function batchPicker(api,course){
   const dock=el('aside','selection-dock batch-dock');
   const count=el('strong',''),status=el('span','batch-warning');
   status.setAttribute('role','status');
-  const open=btn('유사문제 만들기',()=>{location.hash='variants'},'batch-main');
+  const levels={easy:'더 쉽게',same:'같은 난이도',hard:'더 어렵게'};
+  let level='same',copies=1;
+  const settings=el('dialog','batch-settings');
+  settings.setAttribute('aria-labelledby','batch-title');
+  const form=el('form'),heading=el('h2','','유사문제 만들기');
+  heading.id='batch-title';
+  const summary=el('p','batch-total');
+  summary.setAttribute('aria-live','polite');
+  const submit=el('button','batch-main');
+  submit.type='submit';
+  function choices(name,title,options,value){
+    const field=el('fieldset');
+    field.append(el('legend','',title));
+    for(const [key,label] of Object.entries(options)){
+      const wrap=el('label'),input=el('input');
+      input.type='radio';input.name=name;input.value=key;input.checked=key===String(value);
+      wrap.append(input,el('span','',label));field.append(wrap);
+    }
+    return field;
+  }
+  const footer=el('div','batch-confirm');
+  footer.append(btn('취소',()=>settings.close()),submit);
+  form.append(heading,choices('level','난이도',levels,level),
+    choices('copies','문제당 개수',{1:'1개',2:'2개',3:'3개'},copies),summary,footer);
+  settings.append(form);document.body.append(settings);
+  function total(){
+    const n=Number(form.elements.copies.value);
+    summary.textContent='선택한 '+chosen.size+'문제 × '+n+'개씩';
+    submit.textContent='총 '+chosen.size*n+'문제 만들기';
+  }
+  form.onchange=total;
+  function configure(){
+    form.elements.level.value=level;form.elements.copies.value=String(copies);
+    total();settings.showModal();
+  }
+  form.onsubmit=e=>{
+    e.preventDefault();level=form.elements.level.value;copies=Number(form.elements.copies.value);
+    settings.close();
+    if(location.hash==='#variants')show(document.querySelector('#app'));
+    else location.hash='variants';
+  };
+  window.addEventListener('hashchange',()=>settings.close());
+  const open=btn('유사문제 만들기',configure,'batch-main');
   dock.append(count,status,btn('선택 해제',()=>{chosen.clear();refresh()}),open);
   document.body.append(dock);
   function refresh(){
@@ -45,7 +87,7 @@ export function batchPicker(api,course){
     };
   }
   async function draw(entries,skip=[],page){
-    const request={ids:entries.map(e=>e.row.id),seed:seed(),skip};
+    const request={ids:entries.map(e=>e.row.id),seed:seed(),skip,level};
     const results=await api('/api/variants',request);
     if(!page.isConnected)return [];
     results.forEach((data,i)=>{
@@ -70,9 +112,11 @@ export function batchPicker(api,course){
     const back=btn('← 다시 고르기',()=>chosen.size?history.back():location.replace('#chapters'));
     const toggle=btn('교사용 풀이',()=>render(!teacher));
     const print=btn('문제지 인쇄',()=>window.print(),'batch-main');
-    actions.append(back,toggle,print);
+    const edit=btn('설정 변경',configure);
+    actions.append(back,edit,toggle,print);
     page.append(actions,note,output);host.replaceChildren(page);
-    const entries=[...chosen.values()];
+    const sources=[...chosen.values()];
+    const entries=sources.flatMap(({row})=>Array.from({length:copies},()=>({row})));
     let teacher=false;
     function busy(flag){
       toggle.disabled=print.disabled=flag;
@@ -80,17 +124,19 @@ export function batchPicker(api,course){
     }
     busy(true);
     if(!entries.length){note.textContent='단원에서 문제를 먼저 골라 주세요.';return}
-    const pending=entries.filter(e=>!e.data);
     try{
-      if(pending.length){
-        const current=entries.filter(e=>e.data).map(e=>e.data.ref);
-        const last=pending.map(e=>[...(seen.get(e.row.id)||[])].pop()).filter(Boolean);
-        await draw(pending,current.concat(last),page);
+      // One row per source in each request. Never repeat a visible question.
+      for(let i=0;i<copies;i++){
+        const round=entries.filter((_,index)=>index%copies===i);
+        const visible=entries.filter(e=>e.data).map(e=>e.data.ref);
+        const recent=round.flatMap(e=>[...(seen.get(e.row.id)||[])].slice(-copies));
+        await draw(round,visible.concat(recent),page);
         if(!page.isConnected)return;
-        const missing=pending.filter(e=>!e.data);
+        const missing=round.filter(e=>!e.data);
         if(missing.length)await draw(missing,entries.filter(e=>e.data).map(e=>e.data.ref),page);
+        if(!page.isConnected)return;
+        if(round.some(e=>!e.data))throw Error('서로 다른 문제를 충분히 찾지 못했어요. 문제당 개수를 줄여 주세요.');
       }
-      if(entries.some(e=>!e.data))throw Error('일부 문항을 만들지 못했어요. 다시 골라 주세요.');
     }catch(e){note.textContent=e.message;return}
     const keys=new WeakMap();
     async function swap(entry,button){
@@ -150,7 +196,7 @@ export function batchPicker(api,course){
           }
           for(const e of entries){
             const match=keys.get(e.request)[e.index];
-            if(match?.ref!==e.data.ref||match.source!==e.row.id||match.version!==e.data.version)
+            if(match?.prompt!==e.data.prompt||match?.ref!==e.data.ref||match.source!==e.row.id||match.version!==e.data.version)
               throw Error('문제와 답지 버전이 달라요. 다시 만들어 주세요.');
           }
         }
@@ -158,7 +204,7 @@ export function batchPicker(api,course){
         teacher=key;
         const paper=el('article','worksheet-paper '+(teacher?'is-teacher':'is-student'));
         const head=el('header','worksheet-head');
-        head.append(el('div','worksheet-title',teacher?'정답과 풀이':'사고력 수학 · 유사문제'),el('p','worksheet-subtitle',course.name+'　'+entries.length+'문제'));
+        head.append(el('div','worksheet-title',teacher?'정답과 풀이':'사고력 수학 · 유사문제'),el('p','worksheet-subtitle',course.name+' · '+levels[level]+' · '+entries.length+'문제'));
         if(!teacher)head.append(el('div','worksheet-student-line','이름 ____________________　 날짜 ____________'));
         paper.append(head,...entries.map(question));output.replaceChildren(paper);
         toggle.textContent=teacher?'학생용 문제지':'교사용 풀이';

@@ -8,7 +8,7 @@ const identifier = /^[0-9a-f]{18}$/;
 const missing=()=>{throw Error('이 자료를 찾을 수 없어요. 단원에서 다시 골라 주세요.')};
 function load(name){
   if(memo.has(name))return memo.get(name);
-  const p=fetch(new URL('./data/'+name+'.json?v=ocr661-1',import.meta.url)).then(r=>r.ok?r.json():missing())
+  const p=fetch(new URL('./data/'+name+'.json?v=gmap-register-1',import.meta.url)).then(r=>r.ok?r.json():missing())
     .catch(e=>{memo.delete(name);throw e});
   if(memo.size>=55)memo.delete(memo.keys().next().value);
   memo.set(name,p);
@@ -22,7 +22,7 @@ async function read(path,body){
   if(route==='/api/illustrations')return load('illustrations');
   if(route==='/api/photo')return {query:await recognize(body)};
   if(route==='/api/find')return search(body.query,await load('search'));
-  if(route==='/api/variants')return variants(body,k=>load('variants/'+k));
+  if(route==='/api/variants')return variants(body,k=>load('variants/'+k),k=>load('q/'+k));
   if(!identifier.test(id))return missing();
   if(route==='/api/book')return load('book/'+id);
   if(route==='/api/units'){
