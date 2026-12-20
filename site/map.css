@@ -75,7 +75,7 @@
 .flowmap__detail-why, .flowmap__detail-skill { margin: 4px 0; color: var(--fm-muted); font-size: 13px; }
 .flowmap__sample-meta { margin: 11px 0 5px; color: var(--fm-blue); font-size: 12px; font-weight: 700; }
 .flowmap__sample { min-height: 48px; padding: 11px 13px; border: 1px solid #e4ebe9; border-radius: 13px; background: white; }
-.flowmap__sample p { margin: 0; } .flowmap__loading, .flowmap__prompt { color: var(--fm-ink); font-size: 14px; }
+.flowmap__sample p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; } .flowmap__loading, .flowmap__prompt { color: var(--fm-ink); font-size: 14px; }
 .flowmap__visual { max-width: 100%; margin: 10px auto 0; overflow: auto; } .flowmap__visual svg { display: block; max-width: 100%; max-height: 280px; margin: auto; }
 .flowmap__no-answer { margin: 9px 0 0 !important; color: var(--fm-muted); font-size: 11px !important; }
 .flowmap__detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }

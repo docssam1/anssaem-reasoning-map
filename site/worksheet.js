@@ -6,7 +6,19 @@ const textAnswer=value=>Array.isArray(value)?value.join(' · '):value&&typeof va
   :value==null?'':String(value);
 const modeQuery=(id,mode,endpoint='item')=>'/api/'+endpoint+'?'+new URLSearchParams({id,...(mode==='similar'?{similar:'1'}:mode==='example'?{example:'1'}:mode&&mode!=='main'?{practice:mode}:{})});
 const printPrompt=text=>{const prompt=String(text||'');return prompt.startsWith('오른쪽 그림')&&!prompt.includes('왼쪽 그림')&&((prompt.match(/그림/g)||[]).length===1)?prompt.replace(/^오른쪽 그림/,'아래 그림'):prompt};
-const sourceLabel=(row,mode)=>mode==='similar'?'같은 출처 · 유사문항':mode?.startsWith('easy-')?'난이도 연습 · 더 쉽게':mode?.startsWith('same-')?'난이도 연습 · 같은 난이도':mode?.startsWith('hard-')?'난이도 연습 · 더 어렵게':row.linkedBook?(row.adapted?'교재 바탕 편집 문항':'연계 문항'):row.fc?'유형 예시':row.original?'편집 문항 · 교재 위치 연결':'문제은행 문항';
+export function linkedBookLabel(row, fallback = '연계 문항') {
+  if (row?.ocrVerified) return '교재 원문';
+  if (!row?.linkedBook) return '';
+  return row.adapted ? '교재 바탕 편집 문항' : fallback;
+}
+
+export function sourceLabel(row, mode) {
+  if (mode === 'similar') return '같은 출처 · 유사문항';
+  if (mode?.startsWith('easy-')) return '난이도 연습 · 더 쉽게';
+  if (mode?.startsWith('same-')) return '난이도 연습 · 같은 난이도';
+  if (mode?.startsWith('hard-')) return '난이도 연습 · 더 어렵게';
+  return linkedBookLabel(row) || (row.fc ? '유형 예시' : row.original ? '편집 문항 · 교재 위치 연결' : '문제은행 문항');
+}
 
 export async function mountWorksheet(host,{rows,book,unit,api,audience,status}){
   if(!rows.length)return;
@@ -35,13 +47,13 @@ export async function mountWorksheet(host,{rows,book,unit,api,audience,status}){
       const q=el('section','worksheet-question');
       const qhead=el('div','worksheet-qhead');
       qhead.append(el('strong','worksheet-qnumber',`${index+1}.`),el('small','worksheet-locator',locator(item.row)));
-      qhead.append(el('small','worksheet-source',item.row.adapted?'조건 보완 문항':item.source));
-      q.append(qhead,el('p','worksheet-prompt',printPrompt(item.prompt)));
+      qhead.append(el('small','worksheet-source',item.row.adapted && !item.row.ocrVerified ? '조건 보완 문항' : item.source));
+      q.append(qhead,el('p','worksheet-prompt',item.row.ocrVerified ? item.prompt : printPrompt(item.prompt)));
       if(item.visual)q.append(renderVisual(item.visual,'worksheet-visual'));
       if(audience==='teacher'){
         const key=el('div','worksheet-key');
         key.append(el('p','worksheet-answer',`정답　${textAnswer(item.key?.answer)}`));
-        if(item.key?.solution)key.append(el('p','worksheet-solution',item.key.solution));
+        if(item.key?.solution && item.key.solution !== textAnswer(item.key.answer))key.append(el('p','worksheet-solution',item.key.solution));
         if(item.key?.visual)key.append(renderVisual(item.key.visual,'worksheet-visual worksheet-solution-visual'));
         q.append(key);
       }else q.append(makeWorkspace(item.responseUI,item.draw));

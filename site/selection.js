@@ -1,5 +1,5 @@
 import { drawVisual } from './visual.js';
-import { mountWorksheet } from './worksheet.js';
+import { mountWorksheet, sourceLabel } from './worksheet.js';
 
 const el = (tag, cls = '', text) => {
   const node = document.createElement(tag);
@@ -79,7 +79,7 @@ export function mountSelection({ api, review = false } = {}) {
       const li = el('li', 'selection-item');
       const info = el('div', 'selection-item-info');
       info.append(el('span', 'selection-item-number', `${index + 1}.`), el('strong', 'selection-item-title', position(item.row) || item.row.caption || '선택 문항'));
-      info.append(el('span', 'selection-item-source', sourceLabel(item)));
+      info.append(el('span', 'selection-item-source', sourceLabel(item.row, item.mode)));
       const prompt = el('p', 'selection-item-prompt', item.prompt);
       if (item.visual) { const visual = el('div', 'selection-item-visual'); drawVisual(visual, item.visual); info.append(prompt, visual); }
       else info.append(prompt);
@@ -106,16 +106,6 @@ export function mountSelection({ api, review = false } = {}) {
       page.append(actions, statusLine, output);
     }
     host.replaceChildren(page);
-  }
-
-  function sourceLabel(item) {
-    if (item.mode === 'similar') return '같은 출처 · 유사문항';
-    if (item.mode?.startsWith('easy-')) return '난이도 연습 · 더 쉽게';
-    if (item.mode?.startsWith('same-')) return '난이도 연습 · 같은 난이도';
-    if (item.mode?.startsWith('hard-')) return '난이도 연습 · 더 어렵게';
-    if (item.row.fc) return '유형 예시';
-    if (item.row.original) return '편집 문항 · 교재 위치 연결';
-    return '문제은행 문항';
   }
 
   refresh();

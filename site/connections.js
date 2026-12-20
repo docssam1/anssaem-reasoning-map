@@ -1,3 +1,4 @@
+import { linkedBookLabel } from './worksheet.js';
 import { drawVisual } from './visual.js';
 
 const make = (tag, cls, text) => {
@@ -253,7 +254,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
     const card = make('article', 'connections-card');
     const loc = locator(candidate);
     card.dataset.questionId = candidate.id;
-    const kind = candidate.linkedBook ? (candidate.adapted ? '교재 바탕 편집 문항' : '문제은행 문항') : candidate.fc ? '유형 예시' : candidate.original ? '편집 문항 · 교재 위치 연결' : '은행 문항';
+    const kind = linkedBookLabel(candidate, '문제은행 문항') || (candidate.fc ? '유형 예시' : candidate.original ? '편집 문항 · 교재 위치 연결' : '은행 문항');
     card.append(make('span', 'connections-relation', [relation || '연결 문항', relation === kind ? '' : kind, point.candidate ? '연결 후보' : ''].filter(Boolean).join(' · ')));
     card.append(make('strong', 'connections-card-title', loc || candidate.caption || '교재 문항'));
     if (candidate.linkReason) card.append(make('p', 'book-reason', candidate.linkReason));

@@ -14,7 +14,7 @@
 .selection-item-number{display:inline-block;margin-right:8px;color:#07675b;font-size:12px;font-weight:800}
 .selection-item-title{font-size:14px;line-height:1.5}
 .selection-item-source{display:block;margin:6px 0;color:#58736a;font-size:11px;font-weight:700}
-.selection-item-prompt{margin:8px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap}
+.selection-item-prompt{margin:8px 0 0;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 .selection-item-visual{margin-top:10px;overflow:auto}
 .selection-item-visual>*{max-width:100%}
 .selection-item-controls{display:flex;gap:6px;align-self:start}

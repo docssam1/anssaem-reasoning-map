@@ -1,3 +1,4 @@
+import { linkedBookLabel } from './worksheet.js';
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -17,7 +18,7 @@ export function mountPlayer(host, item, { back, switchQuestion, showMap, next, a
   const example = item?.example === true;
   const canSwitch = row.similar && !example && typeof switchQuestion === 'function';
   const isFC = row.fc === true || example;
-  const sourceTitle = row.linkedBook ? (row.adapted ? '교재 바탕 편집 문항' : '연계 문항') : '';
+  const sourceTitle = linkedBookLabel(row);
   const playable = row.play === true && typeof item?.prompt === 'string';
   let disposed = false;
 
@@ -105,7 +106,7 @@ export function mountPlayer(host, item, { back, switchQuestion, showMap, next, a
         const key = await loadKey();
         if (disposed) return;
         content.replaceChildren(answerLineForKey('정답', key.answer));
-        if (key.solution) content.append(el('p', 'player-solution-copy', key.solution));
+        if (key.solution && key.solution !== key.answer) content.append(el('p', 'player-solution-copy', key.solution));
         if (key.visual) {
           const art = el('div', 'player-visual');
           content.append(art);
@@ -233,7 +234,7 @@ export function mountPlayer(host, item, { back, switchQuestion, showMap, next, a
     teacherKey.replaceChildren();
     teacherKey.hidden=false;
     teacherKey.append(el('h2','','교사용 정답과 풀이'),el('p','paper-locator',locator),answerLineForKey('정답',key.answer));
-    if(key.solution) teacherKey.append(el('p','paper-solution',key.solution));
+    if(key.solution && key.solution !== key.answer) teacherKey.append(el('p','paper-solution',key.solution));
     if(key.visual){const art=el('div','paper-visual paper-solution-visual');drawPaperVisual(art,key.visual);teacherKey.append(art);}
   }
 

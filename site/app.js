@@ -1,3 +1,4 @@
+import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
 import {materials,videoTab,hasMaterials} from './materials.js';
@@ -376,7 +377,7 @@ function bookTrail(groups=[],peers=[]) {
     close.onclick=()=>{collapse();btn.focus()};
     const prompt=make('p','book-prompt','문제를 불러오고 있어요.');
     panel.append(close,make('strong','',[row.book,row.chapter+'단원',row.unit,row.page+'쪽',row.number].join(' · ')),
-      make('p','book-reason',(row.linkedBook&&row.adapted?'교재 바탕 편집 문항 · ':'')+(row.linkLabel ? row.linkLabel+' · ' : '')+(row.linkReason||'이 문제와 풀이 방법을 비교해 보세요.')),prompt);
+      make('p','book-reason',[linkedBookLabel(row, ''), row.linkLabel, row.linkReason || '이 문제와 풀이 방법을 비교해 보세요.'].filter(Boolean).join(' · ')),prompt);
     panel.hidden=false;
     try{
       const item=await api('/api/item?id='+row.id);

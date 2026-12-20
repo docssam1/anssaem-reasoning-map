@@ -1,3 +1,4 @@
+import { linkedBookLabel } from './worksheet.js';
 const $ = (tag, cls, text) => {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
@@ -279,7 +280,7 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     chosen = point;
     const n = ++requestNo;
     detail.scrollTop=0;detail.replaceChildren(); detail.className = 'flowmap__detail is-open';
-    detail.append($('button', 'flowmap__detail-close', '닫기'), $('span', 'flowmap__detail-kicker', point.example?.linkedBook && point.example?.adapted ? '교재 바탕 편집 문항' : point.example?.fc ? '유형 예시' : '교재 문제 미리보기'), $('h3', '', point.name || '연결된 유형'));
+    detail.append($('button', 'flowmap__detail-close', '닫기'), $('span', 'flowmap__detail-kicker', linkedBookLabel(point.example, '교재 문제 미리보기') || (point.example?.fc ? '유형 예시' : '교재 문제 미리보기')), $('h3', '', point.name || '연결된 유형'));
     detail.querySelector('.flowmap__detail-close').addEventListener('click', () => { requestNo++;detail.className = 'flowmap__detail'; detail.replaceChildren(); chosen = null; });
     if (point.why && point.why!=='연결된 문항 예시') detail.append($('p', 'flowmap__detail-why', (point.candidate?'연결 후보 · ':'연결한 이유 · ')+point.why));
     if (point.skill) detail.append($('p', 'flowmap__detail-skill', point.skill));
