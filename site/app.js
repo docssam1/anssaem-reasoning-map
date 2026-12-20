@@ -2,13 +2,13 @@ import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
 import {materials,videoTab,hasMaterials} from './materials.js';
-import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=graded2';
+import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=docssam3';
 import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
 import {mountLesson} from './lesson.js';
-import {mountConnections} from './connections.js?v=graded2';
+import {mountConnections} from './connections.js?v=docssam3';
 import {mountSelection} from './selection.js';
-import {mountMap} from './map.js?v=graded2';
+import {mountMap} from './map.js?v=docssam3';
 import {batchPicker} from './batch.js';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
@@ -35,7 +35,7 @@ function api(path,body){
   return navigation.get(path);
 }
 async function request(path,body){
-  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=graded2')).request(path,body);
+  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=docssam3')).request(path,body);
   const headers={'X-Study':'1'};
   const args={headers};
   if(body!==undefined){
@@ -349,7 +349,7 @@ async function render(){
     if(path==='family'){const family=library.families.find(x=>x.id===a);if(!family)throw Error('교재 묶음을 찾을 수 없어요.');familyPage(app,family);return}
     if(path==='book'){const book=await api('/api/book?id='+encodeURIComponent(a));if(rev===epoch)bookPage(book);return}
     if(path==='lab'&&shelf.review&&course){
-      const {lab}=await import('./lab.js');if(rev!==epoch)return;
+      const {lab}=await import('./lab.js?v=docssam3');if(rev!==epoch)return;
       const root=document.createElement('section');root.className='lab';app.replaceChildren(root);
       await lab(root,a,api,course,b);return;
     }

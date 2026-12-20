@@ -4,7 +4,7 @@ import {materials,hasMaterials} from './materials.js';
 import {concepts} from './olympiad.js';
 import {lesson,picker,topics} from './concepts.js';
 import {board} from './boards.js';
-import {walkthrough} from './walkthrough.js';
+import {walkthrough} from './walkthrough.js?v=docssam3';
 import {lab as sharedLab} from './shared-lab.js';
 const rad=t=>t*Math.PI/180;
 export async function lab(host,slug,api,course,strategyId){

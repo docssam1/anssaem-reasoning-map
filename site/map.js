@@ -130,6 +130,11 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     const box = $('article', `flowmap__type flowmap__type--${position}`);
     const button = $('button', 'flowmap__type-button'); button.type = 'button';
     button.append($('span', 'flowmap__relation', point.school ? '교과 · '+point.when : ({left:'어디에서 막혔을까요?',center:'지금 살펴볼 유형',right:'다음에 쓰이는 곳'})[position]), $('strong', '', point.name || '유형'));
+    const example = point.example;
+    if(example?.book && !point.school) {
+      const source = [example.book, example.page && example.page+'쪽', example.number].filter(Boolean).join(' · ');
+      button.append($('span', 'flowmap__source', source));
+    }
     if(point.candidate)box.classList.add('is-candidate');
     if (!point.example && position!=='center') button.append($('span','flowmap__why','예시 준비 중'));
     if (point.skill && position==='center') button.append($('span', 'flowmap__skill', point.skill));
@@ -146,6 +151,9 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
   }
 
   function compact(){return matchMedia('(max-width: 960px)').matches;}
+  function currentPoint() {
+    return row?.tids?.includes(graph.center.type) ? {...graph.center, example:row} : graph.center;
+  }
   function renderMap() {
     if(!toggles.types&&!toggles.curriculum){
       toggles.curriculum=true;togglesWrap.children[1].setAttribute('aria-pressed','true');
@@ -164,14 +172,14 @@ export function mountMap(container, { graph, row, diagnosis, preview, openQuesti
     const left=side('left','base'),right=side('right','later');
     canvas.points={left,right};
     left.forEach(p => leftLane.append(typeNode(p, 'left')));
-    if (graph?.center) centerLane.append(typeNode(graph.center, 'center'));
+    if (graph?.center) centerLane.append(typeNode(currentPoint(), 'center'));
     right.forEach(p => rightLane.append(typeNode(p, 'right')));
     if(!left.length && !right.length) centerLane.append($('p','flowmap__empty','앞뒤로 이어지는 유형을 확인하고 있어요.'));
     requestAnimationFrame(drawConnections);
     if (trail) trail.hidden = !toggles.types;
     peerSection.hidden = !toggles.types;
     renderPeers(); renderCurricula();
-    if (!compact() && toggles.types && graph?.center) showDetail(graph.center);
+    if (!compact() && toggles.types && graph?.center) showDetail(currentPoint());
     else if(!toggles.types){detail.classList.remove('is-open');chosen=null;}
   }
 
