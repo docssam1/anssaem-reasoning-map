@@ -2,7 +2,7 @@ import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
 import {materials,videoTab,hasMaterials} from './materials.js';
-import {activeCourse,concepts,landing,chapters} from './olympiad.js';
+import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js';
 import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
 import {mountLesson} from './lesson.js';
@@ -17,7 +17,7 @@ const wrap=(s,cls='notice')=>'<p class="'+cls+'">'+esc(s)+'</p>';
 const tag=(text,href)=>'<a href="#'+esc(href)+'">'+esc(text)+'</a>';
 let lastCourseId=null;
 let lastKey='reasoning-map.last';
-let shelf,epoch=0,mapEpoch=0,flow,previous='',removePlayer,selection;
+let shelf,library,epoch=0,mapEpoch=0,flow,previous='',removePlayer,selection;
 const readLast=()=>{try{return JSON.parse(sessionStorage.getItem(lastKey))}catch{return null}};
 const setLast=o=>{try{o?sessionStorage.setItem(lastKey,JSON.stringify(o)):sessionStorage.removeItem(lastKey)}catch{}};
 // Only cache catalog navigation, never answers, uploads or lesson data.
@@ -153,8 +153,9 @@ function unit(b,rows,solve=false){
     if(!playable.length)listHost.append(Object.assign(document.createElement('p'),{className:'course-unit-empty',textContent:'아직 열 수 있는 문항이 없어요.'}));
     batch.refresh();selection?.refresh?.();return;
 }
-function search(query,course){
-  app.innerHTML='<section class="page">'+crumbs(['문제 찾기'])+'<h1>문제 찾기</h1><form class="find"><label for="query">'+esc(course.name)+' · 단원, 문제 번호 또는 문제 문장</label><div><input id="query" type="search" required maxlength="2400" placeholder="1단원 2번" value="'+esc(query)+'"><button>찾기</button><label class="photo">사진 파일<input id="photo-file" type="file" accept="image/*"></label><label class="photo photo-camera">카메라 촬영<input id="photo-camera" type="file" accept="image/*" capture="environment"></label></div></form><div id="results" aria-live="polite"></div></section>';
+function search(query,course,bank=false){
+  const title=bank?'통합 문제은행':'문제 찾기';
+  app.innerHTML='<section class="page">'+crumbs([title])+'<h1>'+title+'</h1><form class="find"><label for="query">책·권·단원·쪽수·문항 번호 또는 문제 문장</label><div><input id="query" type="search" required maxlength="2400" placeholder="1031 입문 A 2단원 2번" value="'+esc(query)+'"><button>찾기</button><label class="photo">사진 파일<input id="photo-file" type="file" accept="image/*"></label><label class="photo photo-camera">카메라 촬영<input id="photo-camera" type="file" accept="image/*" capture="environment"></label></div></form><div id="results" aria-live="polite"></div></section>';
   const form=app.querySelector('form'),input=form.querySelector('#query'),out=app.querySelector('#results');
   let seq=0;
   async function find(){
@@ -162,13 +163,18 @@ function search(query,course){
     if(!term)return;
     out.innerHTML=wrap('비슷한 문제를 찾고 있어요.');
     try{
-      const rows=(await api('/api/find',{query:term})).filter(row=>row.bid===course.id);
+      const rows=await api('/api/find',{query:term});
       if(rev!==seq||!out.isConnected)return;
-      out.innerHTML=rows.length?wrap('가까운 후보 '+rows.length+'개를 보여 드려요. 책과 문제 번호를 확인해 주세요.')+collection(rows):wrap('찾은 문제가 없어요. 단원이나 쪽수를 바꿔 보세요.');
+      out.innerHTML=rows.length?wrap('가까운 후보 '+rows.length+'개를 보여 드려요. 책과 문제 번호를 확인해 주세요.')+collection(rows):wrap('찾은 문제가 없어요. 책 이름이나 단원·쪽수를 바꿔 보세요.');
       out.querySelectorAll('[data-preview]').forEach((a,i)=>{
-        const row=document.createElement('div');row.className='batch-search';
-        const b=document.createElement('button');b.className='search-pick';b.textContent='선택';
-        batch.bind(b,rows[i]);a.replaceWith(row);row.append(b,a);
+        const row=rows[i];
+        if(!row) return;
+        const wrapRow=document.createElement('div');wrapRow.className='batch-search';
+        const b=document.createElement('button');b.className='search-pick';b.type='button';
+        if(row.bid===course.id){b.textContent='유사문제 담기';batch.bind(b,row)}
+        else if(row.original&&row.play){b.textContent='문제지에 담기';selection?.add(b,row,'main')}
+        else return;
+        a.replaceWith(wrapRow);wrapRow.append(b,a);
       });
       batch.refresh();watchPreview();
     }catch(e){out.textContent=e.message}
@@ -184,6 +190,17 @@ function search(query,course){
   };
   photoInputs.forEach(file=>file.addEventListener('change',handlePhoto));
   if(query)find();else input.focus();
+}
+function bookPage(book){
+  app.innerHTML='<section class="page gmap-book-page">'+crumbs([tag('연결 교재','home'),tag(book.family,'family/'+book.familyId),esc(book.book)])+'<h1>'+esc(book.book)+'</h1><p>'+book.rows.length+'개 원문 연결 문항</p><label class="gmap-book-filter">단원이나 문제 찾기<input type="search" placeholder="단원명, 쪽수, 문제 번호" aria-label="단원이나 문제 찾기"></label><div id="book-rows"></div></section>';
+  const input=app.querySelector('.gmap-book-filter input'),out=app.querySelector('#book-rows');
+  function paint(){
+    const term=input.value.trim().normalize('NFKC').toLowerCase();
+    const rows=book.rows.filter(r=>!term||[r.book,r.chapter,r.unit,r.page,r.number,r.caption,r.prompt].join(' ').normalize('NFKC').toLowerCase().includes(term));
+    out.innerHTML=rows.length?collection(rows):wrap('이 조건에 맞는 문항이 없어요.');
+    watchPreview();
+  }
+  input.addEventListener('input',paint);paint();
 }
 function dismiss(){
   mapEpoch++; flow?.destroy?.(); flow=null;
@@ -268,6 +285,14 @@ async function question(id,mode,token){
       history.replaceState(history.state,'','#q/'+id+(swap?'/similar':''));
       render();
     }});
+    if(r.connectedTo?.length){
+      const section=document.createElement('section');section.className='gmap-connected-types';
+      section.append(Object.assign(document.createElement('h2'),{textContent:'사고력 지도에서 연결'}));
+      section.append(Object.assign(document.createElement('p'),{textContent:'이 문항과 연결된 3% 올림피아드 1과정 문항을 보고 계통도를 열 수 있어요.'}));
+      const links=document.createElement('div');links.className='gmap-connected-links';
+      for(const item of r.connectedTo){const a=document.createElement('a');a.href='#q/'+item.id;a.textContent=[item.book,item.chapter&&item.chapter+'단원',item.page&&item.page+'쪽',item.number,item.caption].filter(Boolean).join(' · ');links.append(a)}
+      section.append(links);app.append(section);
+    }
     return;
   }
   removePlayer=mountPlayer(app.firstElementChild,item,{api,back:goBack,switchQuestion:swap=>{location.hash='q/'+id+(swap==='example'?'/example':swap?'/similar':'')},showMap:d=>showMap(r,d,example?r.tids[0]:r.probeType||r.tids[0]),next:async()=>{const rows=await api('/api/rows?id='+r.uid);if(token!==epoch)return;const next=rows.slice(rows.findIndex(x=>x.id===id)+1).find(x=>x.play);location.hash=next?'q/'+next.id:unitRoute}});
@@ -281,34 +306,36 @@ async function render(){
   removePlayer=null;
   const [path,a,b,view]=location.hash.slice(1).split('/');
   if(path!=='q')lastCourseId=null;
-  if(lastPage==='search')app._search=app.querySelector('#query')?.value||'';
+  if(lastPage==='search'||lastPage==='bank')app._search=app.querySelector('#query')?.value||'';
   if(path!=='q'||lastPage!=='q')previous=lastPage;
   lastPage=path;
-  const library=['shelf','family','book'].includes(path);
-  document.body.classList.toggle('home',library);
-  if(library){location.replace('#chapters');return}
+  const libraryRoute=['family','book'].includes(path);
+  document.body.classList.toggle('home',!path||path==='home');
+  document.body.classList.toggle('library-route',libraryRoute);
+  if(path==='shelf'){location.replace('#home');return}
   document.body.classList.toggle('studying',path==='q');
-  document.querySelector('#search-link').classList.toggle('active',path==='search');
+  document.querySelector('#search-link').classList.toggle('active',path==='search'||path==='bank');
   app.innerHTML='<div class="route-progress" role="status" aria-label="불러오는 중"></div>';
   window.scrollTo(0,0);
   try{
     if(!shelf){
       const data=await (shelfRequest??=api('/api/shelf').finally(()=>{shelfRequest=null}));
       if(rev!==epoch)return;
-      shelf=data;
+      shelf=data;library=await api('/api/library');
+      if(rev!==epoch)return;
       lastKey+='.'+(shelf.review?'review':'release')+'.'+shelf.version;
       selection=mountSelection({api,review:shelf.review});
       batch=batchPicker(api,shelf.books[0]);
       document.querySelector('#mode').textContent=shelf.review&&!shelf.public?'교사용 미리보기':'';
     }
     batch.refresh();
-    if(['unit','q','paper','search','lab','variants'].includes(path) && shelf.hasIllustrations && !window.providerCSS){
+    if(['unit','q','paper','search','bank','book','lab','variants'].includes(path) && shelf.hasIllustrations && !window.providerCSS){
       window.providerCSS=await (illustrations??=api('/api/illustrations').finally(()=>{illustrations=null}));
     }
     if(rev!==epoch)return;
     if(path==='variants'){await batch.show(app);return}
     const course=shelf.books.find(x=>x.name===activeCourse);
-    if(!course)throw Error('3%_1 자료를 불러오지 못했어요.');
+    if(!course)throw Error('3% 올림피아드 1과정 자료를 불러오지 못했어요.');
     document.querySelector('#course-link').classList.toggle('active',['chapters','solutions','unit'].includes(path));
     document.querySelector('#lab-link').classList.toggle('active',path==='lab');
     document.querySelector('#lab-link').hidden=!shelf.review||!course;
@@ -316,9 +343,11 @@ async function render(){
       const units=await api('/api/units?id='+course.id);
       if(rev!==epoch)return;
       if(path==='chapters'||path==='solutions')chapters(app,course,units,path==='solutions'&&shelf.review,esc);
-      else landing(app,course,units,readLast(),shelf.review);
+      else landing(app,course,units,readLast(),shelf.review,library);
       return;
     }
+    if(path==='family'){const family=library.families.find(x=>x.id===a);if(!family)throw Error('교재 묶음을 찾을 수 없어요.');familyPage(app,family);return}
+    if(path==='book'){const book=await api('/api/book?id='+encodeURIComponent(a));if(rev===epoch)bookPage(book);return}
     if(path==='lab'&&shelf.review&&course){
       const {lab}=await import('./lab.js');if(rev!==epoch)return;
       const root=document.createElement('section');root.className='lab';app.replaceChildren(root);
@@ -331,7 +360,7 @@ async function render(){
       const rows=await api('/api/rows?id='+b);
       if(rev===epoch)unit(course,rows.filter(row=>row.bid===course.id),view==='solve'&&shelf.review);
     }
-    else if(path==='search')search(app._search||'',course);
+    else if(path==='search'||path==='bank')search(app._search||'',course,path==='bank');
     else if(path==='q')await question(a,b,rev);
     else location.replace('#home');
   }catch(e){if(rev!==epoch)return;app.innerHTML='<div class="page">'+wrap(e.message)+tag('첫 화면으로','home')+'</div>'}
@@ -340,7 +369,7 @@ async function render(){
 function warm(event){
   const href=event.target.closest?.('a')?.getAttribute('href')||'';
   const [,kind,id]=href.match(/^#(book|unit)\/(?:[a-f0-9]{18}\/)?([a-f0-9]{18})$/)||[];
-  if(id)api('/api/'+(kind==='book'?'units':'rows')+'?id='+id).catch(()=>{});
+  if(id)api('/api/'+(kind==='book'?'book':'rows')+'?id='+id).catch(()=>{});
 }
 app.addEventListener('pointerover',warm);
 app.addEventListener('focusin',warm);
