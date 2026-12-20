@@ -240,17 +240,18 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
 
   function pointCard(candidate, relation, point = {}) {
     if (!candidate || typeof candidate !== 'object' || !candidate.id) return null;
-    const card = make('article', 'connections-card');
+    const card = make('article', 'connections-card' + (candidate.bookRef ? ' is-textbook-similar' : ''));
     const loc = locator(candidate);
     card.dataset.questionId = candidate.id;
     const kind = linkedBookLabel(candidate, '문제은행 문항') || (candidate.fc ? '유형 예시' : candidate.original ? '편집 문항 · 교재 위치 연결' : '은행 문항');
-    card.append(make('span', 'connections-relation', [relation || '연결 문항', relation === kind ? '' : kind, point.candidate ? '연결 후보' : ''].filter(Boolean).join(' · ')));
+    const label = candidate.bookRef ? '유사문제 · 교재 원문' : relation || '연결 문항';
+    card.append(make('span', 'connections-relation', [label, !candidate.bookRef && relation !== kind ? kind : '', point.candidate ? '연결 후보' : ''].filter(Boolean).join(' · ')));
     card.append(make('strong', 'connections-card-title', loc || candidate.caption || '교재 문항'));
     if (candidate.linkReason) card.append(make('p', 'book-reason', candidate.linkReason));
     const actions = make('div', 'connections-card-actions');
     const preview = make('button', 'connections-preview-button', '미리보기');
     preview.type = 'button'; preview.setAttribute('aria-expanded', 'false');
-    const open = make('button', 'connections-open-button', '문항 열기');
+    const open = make('button', 'connections-open-button', candidate.bookRef ? '풀어보기' : '문항 열기');
     open.type = 'button'; open.addEventListener('click', () => openQuestion?.(candidate, 'main'));
     actions.append(preview, open);
     const basket = make('button', 'connections-add-button', '담기');
@@ -259,7 +260,15 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
     const detail = make('div', 'connections-preview'); detail.hidden = true;
     preview.addEventListener('click', () => togglePreview(candidate, card, detail, preview));
     card.addEventListener('mouseenter', () => schedulePreview(candidate, card, detail, preview));
-    card.addEventListener('mouseleave', () => clearTimeout(previewTimers.get(card)));
+    card.addEventListener('mouseleave', () => {
+      clearTimeout(previewTimers.get(card));
+      if (detail.dataset.hoverPreview === 'true') {
+        detail.hidden = true;
+        detail.dataset.hoverPreview = 'false';
+        preview.setAttribute('aria-expanded', 'false');
+        preview.textContent = '미리보기';
+      }
+    });
     card.addEventListener('focusin', event => { if (event.target === preview) schedulePreview(candidate, card, detail, preview); });
     card.append(actions, detail);
     return card;
@@ -273,6 +282,7 @@ export function mountConnections(host, item, { api, add, showMap, openQuestion, 
   async function togglePreview(candidate, card, detail, button, expand = false) {
     clearTimeout(previewTimers.get(card));
     const opening = expand || button.getAttribute('aria-expanded') !== 'true';
+    detail.dataset.hoverPreview = expand ? 'true' : 'false';
     button.setAttribute('aria-expanded', String(opening));
     button.textContent = opening ? '미리보기 접기' : '미리보기';
     detail.hidden = !opening;

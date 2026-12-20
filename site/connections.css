@@ -85,3 +85,5 @@
  #connections-panel .connections-summary{font-size:12px}
  #connections-panel .connections-toggle{gap:6px;padding:12px 0}
 }
+
+.connections-card.is-textbook-similar .connections-relation{display:inline-flex;padding:3px 8px;border-radius:999px;background:#fff1db;color:#985c11;font-weight:750}.connections-card.is-textbook-similar .connections-preview{border:1px solid #f0dfc5}.connections-preview[hidden]{display:none!important}
