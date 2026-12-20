@@ -1,4 +1,4 @@
-import {levelPool} from './variant_levels.js';
+import {levelPool} from './variant_levels.js?v=graded2';
 // The teacher sheet repeats the student's request. Select from the same ordered
 // pool by seed and source, independently of the order in which files arrive.
 function pick(rows,seed,id){
@@ -26,7 +26,8 @@ export async function variants(body,load,loadSource){
     if(!Array.isArray(rows)||!rows.length||rows.some(row=>row?.source!==id||!validRef(row.ref))){
       throw Error('유사문제 자료를 확인할 수 없어요. 다시 골라 주세요.');
     }
-    const result=level?levelPool(rows,await loadSource(id),level):{pool:rows,preferred:rows.length};
+    const result=rows.some(row=>row.tier) ? levelPool(rows,null,level??'same') :
+      level ? levelPool(rows,await loadSource(id),level) : {pool:rows,preferred:rows.length};
     progress?.(++loaded,ids.length);
     return result;
   }));
