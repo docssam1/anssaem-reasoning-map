@@ -1,3 +1,4 @@
+import {focusedCodes,focusedPractice} from './fields_practice.js';
 import {specificPuzzle} from './fields_puzzles.js';
 import {entries} from './fields_full_data.js';
 import {label,rect,dot,line,frame,match,segments} from './fields_figures.js';
@@ -22,6 +23,7 @@ const cards=(arr)=>frame('카드',88,join(arr.length,i=>{const x=270+68*(i-(arr.
 const icons=['○','△','□','☆','◇','♡'];
 const signs='㉠㉡㉢㉣㉤㉥';
 export function extraVariant(code,n,d){
+  if(focusedCodes.has(code))return focusedPractice(code,n,d);
   const {unit,title}=entries[code];
   const j=unitRows[unit].indexOf(code),k=30*j+n*3+d;
   const name=names[j],easy=d===0,hard=d===2;
