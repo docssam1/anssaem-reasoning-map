@@ -1,5 +1,4 @@
 import {topics} from './concepts.js';
-import {banners} from './fields_advisor.js';
 import {cover} from './covers.js';
 // The active teaching course is independent of the reference catalog.
 export const activeCourse='3% 올림피아드 1과정';
@@ -13,11 +12,10 @@ const notebook='<svg viewBox="0 0 220 170" aria-hidden="true"><g stroke="#283450
 export function landing(host,course,units,last,review,library={families:[]}){
   const chapterCount=units.filter(u=>u.chapter).length;
   host.innerHTML=`<section class="gmap-home page">
-    <header class="gmap-home-hero"><div><h1>독쌤과 함께 보는<br>사고력 지도</h1><p>어디에서 막혔는지 짚어 보고, 다음에 배울 수학까지 연결해요.</p><button type="button" class="gmap-watch">▶ 소개 영상 보기 · 1분 32초</button></div>
+    <header class="gmap-home-hero"><div><h1>3% 올림피아드<br>1과정 어드바이저</h1><p><a class="hub-back" href="#series/olympiad">← 올림피아드 전체 과정</a></p><button type="button" class="gmap-watch">▶ 소개 영상 보기 · 1분 32초</button></div>
       <div class="gmap-trace"><svg viewBox="0 0 320 232" aria-hidden="true"><path fill="none" stroke="#178875" stroke-width="4" stroke-dasharray="6 6" d="M25 166Q-5 28 122 65T283 30M161 105Q179 195 290 184"/><circle cx="26" cy="164" r="13" fill="#ffcc46"/><path d="M252 49l18-31 18 31z" fill="#f77758"/><rect x="269" y="163" width="32" height="32" rx="5" fill="#639eef" transform="rotate(18 285 179)"/></svg><img src="./docssam.webp" alt="엄지손가락을 든 독쌤"></div></header>
     <div class="gmap-home-actions">
-      <a class="gmap-start" href="#chapters"><small>교재 어드바이저</small><strong>3% 올림피아드 1과정</strong><span>${chapterCount}개 단원 · ${course.play}문항</span><b>교재 열기 <i aria-hidden="true">↗</i></b></a>
-      ${banners(true)}
+      <a class="gmap-start" href="#chapters"><strong>단원별 문제</strong><span>${chapterCount}개 단원 · ${course.play}문항</span><b>교재 열기 <i aria-hidden="true">↗</i></b></a>
       <a class="gmap-bank" href="#bank"><small>통합 문제은행</small><strong>교재와 문항 찾기</strong><span>책·권·단원·쪽수·문항으로 검색</span><b>문제은행 열기 <i aria-hidden="true">↗</i></b></a>
     </div>
     ${last?.bid===course.id&&/^[a-f0-9]{18}$/.test(last.id)?`<a class="gmap-resume" href="#q/${last.id}${/^(similar|example|(easy|same|hard)-[0-2])$/.test(last.mode)?'/'+last.mode:''}">이어서 보기　${last.label} →</a>`:''}
@@ -41,7 +39,7 @@ export function familyPage(host,family){
 }
 export function chapters(host,course,units,solve,esc){
   const ordered=units.slice().sort((a,b)=>(+a.chapter||99)-(+b.chapter||99));
-  host.innerHTML=`<section class="page o-chapters"><a href="#home">← 3% 올림피아드 1과정</a>
+  host.innerHTML=`<section class="page o-chapters"><a href="#olympiad/1">← 3% 올림피아드 1과정</a>
   <h1>${solve?'손글씨 풀이':'단원별 문제'}</h1><input type="search" aria-label="단원 검색" placeholder="단원 번호나 이름을 입력하세요">
   <div class="toc">${ordered.map(u=>`<a href="#unit/${course.id}/${u.id}${solve?'/solve':''}"><em>${u.chapter?esc(u.chapter)+'단원':'활동'}</em><strong>${esc(u.unit)}</strong><small>${u.play}문항</small><b>›</b></a>`).join('')}</div>
   <p hidden>일치하는 단원이 없어요.</p></section>`;

@@ -14,7 +14,7 @@ export function banners(compact=false){
     </a>`).join('')}</nav>`;
 }
 export function fieldsHome(host){
-  host.innerHTML=`<section class="fb-landing"><header><h1>필즈 베이직 <em>어드바이저</em></h1>
+  host.innerHTML=`<section class="fb-landing"><a class="hub-back" href="#series/fields">← 필즈 전체 과정</a><header><h1>필즈 베이직 <em>어드바이저</em></h1>
     <p>공부할 교재를 골라 보세요.</p></header>${banners()}
     <a class="fb-bank" href="#bank">통합 문제은행에서 찾기 <span aria-hidden="true">↗</span></a></section>`;
 }

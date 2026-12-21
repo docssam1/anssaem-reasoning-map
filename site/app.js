@@ -1,12 +1,12 @@
 import {attachPen} from './fields_pen.js';
 import {videoLinks,lectureCue} from './fields_videos.js';
 import {basicBook,rodsRow} from './fields_basic.js?v=volumes';
-import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js';
+import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=hub1';
 import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
 import {materials,videoTab,hasMaterials} from './materials.js';
-import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=volumes';
+import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=hub1';
 import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
 import {mountLesson} from './lesson.js?v=fields1';
@@ -331,25 +331,35 @@ function showLinkedTypes(r){
 }
 let shelfRequest,illustrations;
 let lastPage='';
-async function render(){
-  const rev=++epoch;
+export function leave(){
+  ++epoch;
   dismiss();
   if(typeof removePlayer==='function')removePlayer();
   removePlayer=null;
+  if((lastPage==='search'||lastPage==='bank')&&app.querySelector('#query'))app._search=app.querySelector('#query').value;
+}
+export async function render(){
+  leave();
+  const rev=epoch;
   const [path,a,b,view]=location.hash.slice(1).split('/');
   if(path!=='q')lastCourseId=null;
-  if(lastPage==='search'||lastPage==='bank')app._search=app.querySelector('#query')?.value||'';
   if(path!=='q'||lastPage!=='q')previous=lastPage;
   lastPage=path;
   const fields=path==='fields'||(path==='q'&&!!basicVolume(a));
-  const title=fields?'필즈 베이직 어드바이저':path==='home'||!path?'사고력 지도':path==='bank'||path==='paper'?'통합 문제은행':activeCourse;
+  const olympiad=!fields&&['olympiad','chapters','solutions','unit','advisor','q','lab'].includes(path);
+  const title=fields?'필즈 베이직 어드바이저':olympiad?activeCourse:'통합 문제은행';
+  document.querySelector('#advisor-link').hidden=!olympiad||path==='olympiad';
+  document.querySelector('#course-link').hidden=!olympiad;
+  document.querySelector('#fields-link').hidden=!fields;
+  document.querySelector('#lab-link').hidden=true;
+  if(path==='olympiad'&&a!=='1'){location.replace('#series/olympiad');return}
   document.querySelector('#fields-link').classList.toggle('active',fields);
   document.querySelector('.brand span').textContent=title;
-  document.title='GMap · '+title;
+  document.title='GMAP · '+title;
   if(path==='book'&&a===basicBook){location.replace('#fields/upper');return}
   if(path==='family'&&a==='b0ee87459803445fa6'){location.replace('#fields');return}
   const libraryRoute=['family','book'].includes(path);
-  document.body.classList.toggle('home',!path||path==='home');
+
   document.body.classList.toggle('library-route',libraryRoute);
   if(path==='shelf'){location.replace('#home');return}
   document.body.classList.toggle('studying',path==='q');
@@ -360,14 +370,15 @@ async function render(){
     if(!shelf){
       const data=await (shelfRequest??=api('/api/shelf').finally(()=>{shelfRequest=null}));
       if(rev!==epoch)return;
-      shelf=data;library=await api('/api/library');
+      const catalog=await api('/api/library');
       if(rev!==epoch)return;
+      shelf=data;library=catalog;
       lastKey+='.'+(shelf.review?'review':'release')+'.'+shelf.version;
       selection=mountSelection({api,review:shelf.review});
       batch=batchPicker(api,shelf.books[0]);
       document.querySelector('#mode').textContent=shelf.review&&!shelf.public?'교사용 미리보기':'';
     }
-    batch.refresh();
+    batch.refresh();selection.refresh();
     if(['unit','q','paper','search','bank','book','fields','lab','variants'].includes(path) && shelf.hasIllustrations && !window.providerCSS){
       window.providerCSS=await (illustrations??=api('/api/illustrations').finally(()=>{illustrations=null}));
     }
@@ -375,7 +386,7 @@ async function render(){
     if(path==='variants'){await batch.show(app);return}
     document.querySelector('#course-link').classList.toggle('active',['chapters','solutions','unit'].includes(path));
     document.querySelector('#lab-link').classList.toggle('active',path==='lab');
-    document.querySelector('#lab-link').hidden=fields||!shelf.review;
+    document.querySelector('#lab-link').hidden=!olympiad||!shelf.review;
     if(path==='fields'){
       const volume=volumes.find(v=>v.slug===a);
       if(!volume){fieldsHome(app);return}
@@ -390,7 +401,7 @@ async function render(){
     }
     const course=shelf.books.find(x=>x.name===activeCourse);
     if(!course)throw Error('3% 올림피아드 1과정 자료를 불러오지 못했어요.');
-    if(course&&['','home','chapters','solutions'].includes(path)){
+    if(course&&['olympiad','chapters','solutions'].includes(path)){
       const units=await api('/api/units?id='+course.id);
       if(rev!==epoch)return;
       if(path==='chapters'||path==='solutions')chapters(app,course,units,path==='solutions'&&shelf.review,esc);
@@ -400,7 +411,7 @@ async function render(){
     if(path==='family'){const family=library.families.find(x=>x.id===a);if(!family)throw Error('교재 묶음을 찾을 수 없어요.');familyPage(app,family);return}
     if(path==='book'){const book=await api('/api/book?id='+encodeURIComponent(a));if(rev===epoch)bookPage(book);return}
     if(path==='lab'&&shelf.review&&course){
-      const {lab}=await import('./lab.js?v=docssam3');if(rev!==epoch)return;
+      const {lab}=await import('./lab.js?v=hub1');if(rev!==epoch)return;
       const root=document.createElement('section');root.className='lab';app.replaceChildren(root);
       await lab(root,a,api,course,b);return;
     }
@@ -424,8 +435,6 @@ function warm(event){
 }
 app.addEventListener('pointerover',warm);
 app.addEventListener('focusin',warm);
-window.addEventListener('hashchange',render);
-render();
 
 // Keep research locations separate from playable examples, even within one book.
 function bookTrail(groups=[],peers=[]) {
