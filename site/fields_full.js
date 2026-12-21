@@ -1,3 +1,4 @@
+import {paperDiagram} from './fields_paper.js';
 import {entries} from './fields_full_data.js';
 import {frame,label,rect,dot,line,shape} from './fields_figures.js';
 
@@ -35,6 +36,7 @@ function added(code,n,answer){
 }
 const img=(tag,x,y,w,h)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" href="./assets/basic/${tag}.svg"/>`;
 export function drawFull(code,n){
+  if(entries[code].unit==='m1')return paperDiagram(code,n);
   const {fig,title,answer}=entries[code];
   if(code==='u46b'){
     const rows=['4132','2314','1243','3421'],given=['_13_','23__','1__3','_4_1'];

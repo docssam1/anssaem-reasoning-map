@@ -1,3 +1,4 @@
+import {scaleRows,comparePairs} from './fields_scales.js';
 import {label,rect,dot,line,frame} from './fields_figures.js';
 const blue='#164976',red='#c23348',mint='#dff5ef',dark='#263c51';
 const range=n=>Array.from({length:n},(_,i)=>i);
@@ -101,7 +102,7 @@ function weights(code,n,d,seed){
   const symbols=mix(['㉠','㉡','㉢','㉣','㉤'],seed);
   const [x,y,z,w]=symbols;
   const a=2+n%4,b=2+d+n%3;
-  const rows=(title,pairs)=>frame(title,pairs.length*59+10,pairs.map(([l,r],i)=>rect(10,6+i*59,520,52,i%2?'#f2f7fa':mint,'none')+label(137,41+i*59,l)+label(270,41+i*59,'=')+label(403,41+i*59,r,dark,r.length>12?16:21)).join(''));
+  const rows=(title,pairs)=>scaleRows(title,pairs,code==='m55a');
   if(code==='m51b'||code==='m55a'||code==='m45a'||code==='m53a'){
     if(code==='m51b'){
       const g=(n+2)*10,h=(n+1+d)*5,k=1+d;
@@ -141,18 +142,12 @@ function weights(code,n,d,seed){
   const order=code==='m50a'?mix(['민서','한결','지우','하윤','서진','유나','서준'],seed).slice(0,count):things.slice(0,count);
   const noun=code==='m50a'?'친구':'동물 인형';
   const links=mix(range(count-1),seed+1);
-  const visual=frame('시소의 기울기',120*Math.ceil((count-1)/2),links.map((i,j)=>{
-    const cx=135+j%2*270,cy=74+120*Math.floor(j/2),dir=(n+i+d)%2?1:-1;
-    return line(`M${cx-17} ${cy+30}l17 -30 17 30Z`,dark,2,'#c8dfeb')+
-      line(`M${cx-108} ${cy-dir*21}l216 ${dir*42}`,dark,5)+join(2,h=>{
-        const dx=h?1:-1,heavy=dir===dx,xx=cx+dx*81,yy=cy+dir*dx*15.75;
-        return rect(xx-35,yy-40,70,37,mint,blue,8)+label(xx,yy-14,order[i+Number(heavy)],blue,20);
-      })+dot(cx,cy,5,'white',dark);
-  }).join(''));
+  const visual=comparePairs(order,links,n+d,code);
+  const device=second?'모빌':'시소';
   const ask=all?'무거운 순서대로 이름을 모두 쓰세요.':(light?'가장 가벼운':second?'두 번째로 무거운':'가장 무거운')+' '+noun+'의 이름을 쓰세요.';
-  return question('시소의 양쪽 끝에서 받침점까지의 거리는 같습니다. '+ask,
+  return question((second?'막대의 한가운데에 실을 매달고 양쪽 끝에 동물 인형을 하나씩 달았습니다. ':'시소의 양쪽 끝에서 받침점까지의 거리는 같습니다. ')+ask,
     all?[...order].reverse().join(', '):order.at(light?0:second?-2:-1),
-    '내려간 쪽이 더 무겁습니다. 시소마다 함께 나온 이름을 찾아 비교하면 가벼운 순서로 '+order.join(' → ')+'입니다.',visual);
+    '내려간 쪽이 더 무겁습니다. '+device+'마다 함께 나온 이름을 찾아 비교하면 가벼운 순서로 '+order.join(' → ')+'입니다.',visual);
 }
 
 function graphs(code,n,d,seed){

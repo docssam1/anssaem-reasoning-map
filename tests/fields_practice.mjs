@@ -43,9 +43,12 @@ export function checkPractice(code,v){
    assert(ok.length);eq(ans,p.includes('모두 쓰세요')?ok:[ok.length]);return;
  }
  if(code.startsWith('m')){
-   if(s.includes('시소의 기울기')){
+   if(/(시소|모빌)의 기울기/.test(s)){
+     const slopes=[...s.matchAll(/<path d="M[\d.]+ [\d.]+l216 (-?42)" stroke="#ad582c"/g)].map(m=>+m[1]);
+     eq(slopes.length,text.length/2);
      const nodes=tags(s),degree={};
      for(let i=0;i<nodes.length;i+=2){
+       eq(Math.sign(nodes[i+1][1]-nodes[i][1]),Math.sign(slopes[i/2]));
        let [u,w]=nodes.slice(i,i+2).sort((a,b)=>a[1]-b[1]);
        degree[u[2]]??=[];degree[w[2]]??=[];degree[w[2]].push(u[2]);
      }
@@ -55,6 +58,8 @@ export function checkPractice(code,v){
      eq(a,p.includes('모두')?order.join(', '):order[p.includes('두 번째')?1:p.includes('가벼운')?order.length-1:0]);return;
    }
    const values=text.filter(x=>x!=='=');
+   const loads=[...s.matchAll(/class="pan-item" aria-label="([^"]+)"/g)].map(m=>m[1]);
+   eq(loads,values.flatMap(t=>t.endsWith('g')?['표준 추']:t.split('와 ').flatMap(v=>Array(nums(v)[0]).fill(v.slice(0,v.lastIndexOf(' '))))));
    const counts=values.map(x=>nums(x)[0]);
    if(code==='m51b'){const [k,b]=args;eq(ans,[k*counts[1]/counts[0]+b*counts[3]/counts[2]]);return}
    if(code==='m55a'){eq(ans[0]*counts[1],args[0]);eq(ans[1]*counts[3],ans[0]);return}

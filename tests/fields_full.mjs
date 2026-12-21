@@ -104,9 +104,8 @@ function verify(v,u){
   }else if(u==='u7'){
     const [[a,b],[c,d],[x]]=t.map(nums);eq(ans,[b+(x-a)*(d-b)/(c-a)]);
   }else if(u==='m1'){
-    const n=Math.sqrt((s.split('<rect ').length-1)/2);
-    const points=[...s.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g)];
-    eq(ans,e?[points.length*2]:points.flatMap(m=>[1+(+m[2]-25)/34,n+.5+(270-m[1])/34]));
+    assert(s.includes('색종이 접고 자르기')&&v.solpic!==s);
+    assert.doesNotMatch(s+v.solpic,/<image|data:image/);
   }else if(u==='m2'){
     const points=[...s.matchAll(/<circle cx="([^"]+)" cy="([^"]+)"/g)].map(m=>m[1]+' '+m[2]);
     const edges=[...s.matchAll(/<path d="M([^L"]+)L([^"]+)"/g)].flatMap(m=>m.slice(1));

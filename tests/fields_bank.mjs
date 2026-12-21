@@ -41,11 +41,9 @@ function verify(code,v){
     assert.equal(ans[0],a[1]===6?x+y:a[1]===2?Math.abs(x-y):x*y);
   }
   if(code==='m1'){
-    const dots=Array.from(v.solpic.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)"/g),m=>[+m[1],+m[2]]);
-    const [x,y]=dots.shift(), X=x+270;
-    assert.equal(dots.length,ans[0]);
-    const expected=[X,862-X].flatMap(a=>(v.prompt.includes('다시')?[y,216-y]:[y]).map(b=>a+','+b));
-    assert.deepEqual(dots.map(t=>t.join(',')).sort(),expected.sort());
+    assert.match(v.prompt,/접힌 선/);
+    assert.doesNotMatch(v.prompt,/구멍/);
+    assert.match(v.solpic,/matrix\(0 -1 -1 0 100 100\)/);
   }
   if(code==='m2'){
     const choices=[...v.visual.matchAll(/<g transform="[^"]+">(.*?)<\/g>/g)];
