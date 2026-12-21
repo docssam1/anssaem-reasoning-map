@@ -109,6 +109,22 @@ export function batchPicker(api,course){
       refresh();
     };
   }
+  // Unchanged copies stay on screen while their sibling is replaced.
+  // Move all of them to the back of the queue before the next sheet.
+  function markVisible(entries){
+    const sources=new Set();
+    for(const {data} of entries){
+      if(!data)continue;
+      const recent=remember(data.source);
+      recent.delete(data.ref);
+      recent.add(data.ref);
+      if(recent.size>768)recent.delete(recent.values().next().value);
+      sources.add(data.source);
+    }
+    for(const source of sources){
+      try{sessionStorage.setItem('gmap-recent:'+source,JSON.stringify([...remember(source)]))}catch{}
+    }
+  }
   async function draw(entries,skip=[],page,excludeRecent=true){
     const request={ids:entries.map(e=>e.row.id),seed:seed(),skip,level,generate:true};
     if(excludeRecent)request.recent=entries.map(e=>[...remember(e.row.id)]);
@@ -119,11 +135,6 @@ export function batchPicker(api,course){
       const entry=entries[i];
       if(data.source!==entry.row.id)throw Error('문항 번호를 다시 확인해 주세요.');
       entry.data=data;entry.request=request;entry.index=i;
-      const recent=remember(data.source);
-      recent.delete(data.ref);
-      recent.add(data.ref);
-      if(recent.size>768)recent.delete(recent.values().next().value);
-      try{sessionStorage.setItem('gmap-recent:'+data.source,JSON.stringify([...recent]))}catch{}
     });
     return results;
   }
@@ -161,6 +172,7 @@ export function batchPicker(api,course){
         if(round.some(e=>!e.data))throw Error('서로 다른 문제를 충분히 찾지 못했어요. 문제당 개수를 줄여 주세요.');
       }
     }catch(e){note.textContent=e.message;return}
+    markVisible(entries);
     async function recycle(entry,visible){
       // Release the least recently used off-sheet item first, never another tier.
       const history=[...remember(entry.row.id)].filter(ref=>!visible.includes(ref));
@@ -185,6 +197,7 @@ export function batchPicker(api,course){
         if(!data){note.textContent=where(entry.row)+' · 더 바꿀 문제가 없어 지금 문제를 유지했어요.';entry.data.canSwap=false;button.hidden=true;return}
         const next=question(entry,entries.indexOf(entry));
         button.closest('section').replaceWith(next);
+        markVisible(entries.filter(e=>e.row.id===entry.row.id));
         next.querySelector('button')?.focus({preventScroll:true});
         note.textContent=(entries.indexOf(entry)+1)+'번만 바꿨어요.';
       }catch(e){note.textContent=e.message}finally{busy(false)}
