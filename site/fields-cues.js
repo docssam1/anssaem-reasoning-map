@@ -1,4 +1,4 @@
-import {unitVideos,lectureCue,videoLinks} from './fields_videos.js';
+import {unitVideos} from './fields_videos.js';
 
 // Transcript cues are keyed by exercise, not by the repeated labels on a spread.
 // Keep the video ID with each group so reordering unit videos cannot retarget it.
@@ -33,7 +33,7 @@ group('4T_HXe7ISXo',{
 });
 group('gEAA-02zVI8',{
   u81a:'0:08',u82a:'1:58',u83a:'2:51',u7:'3:10',u84a:'4:08',u85a:'4:35',u85b:'5:07',u86a:'5:48',
-  u86b:'6:14',u87a:'6:31',u88b:'7:26',u89a:'7:34',u90a:'8:25',u90b:'8:50',u91a:'9:08',u91b:'9:44'
+  u86b:'6:14',u87a:'6:31',u87b:'6:54',u88b:'7:26',u89a:'7:34',u89b:'8:02',u90a:'8:25',u90b:'8:50',u91a:'9:08',u91b:'9:44'
 });
 
 group('q1DkM3dI8Cg',{
@@ -41,6 +41,7 @@ group('q1DkM3dI8Cg',{
   m14a:'7:24',m14b:'8:51',m15a:'9:17',m15b:'9:39',m16a:'10:24',m16b:'10:52',
   m17a:'11:36',m17b:'12:32',m18a:'13:43',m18b:'14:26'
 });
+group('08HejEEBAIg',{m21a:'6:36'});
 // The revised ㅂ example starts at 13:51. 14:38 starts a different edition.
 group('CyqHI0g6W7Q',{
   m22a:'11:19',m2:'13:51',m23b:'15:18',m24a:'17:01',m25a:'19:54',m25b:'20:41',
@@ -115,5 +116,11 @@ export function solutionLink(row,compact=false){
     <span>▶ ${compact?'':place+' '}풀이 영상</span><small>${cue.at} ↗</small></a>`;
 }
 export function rowVideos(row){
-  return solutionLink(row)||lectureCue(row)||videoLinks(row.volume,row.chapter,true);
+  // Unit lectures stay on the chapter page. The lesson already has a play control.
+  return solutionLink(row);
+}
+
+export function solutionAction(row){
+  return solutionLink(row,true)||`<a class="fb-video-short fb-board-short" data-ink-play="${row.code}"
+    href="#q/${row.id}/play" aria-label="${row.page}쪽 ${row.number} 손필기 풀이">▶ 손필기 풀이</a>`;
 }

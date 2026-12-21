@@ -100,7 +100,7 @@ export function mountLesson(host,item,{api,back,next,add,speakerFactory,playOnLo
   const lectureLink=el('a','lesson-lecture-link','선생님 강의 보기 ↗');lectureLink.hidden=true;lectureLink.target='_blank';lectureLink.rel='noopener noreferrer';solvePane.append(lectureLink);
   const board=el('div','lesson-board');board.setAttribute('aria-live','polite');board.setAttribute('aria-label','손글씨 수학 풀이');
   const caption=el('p','lesson-caption','풀이를 준비했어요. 재생을 누르면 시작합니다.');
-  const playLabel=host.classList.contains('fields-study')?'▶ 판서 재생':'▶ 재생';
+  const playLabel=host.classList.contains('fields-study')?'▶ 손필기 풀이':'▶ 재생';
   const controls=el('div','lesson-controls');const play=btn(playLabel,'lesson-primary'),replay=btn('↻ 다시 보기'),speedBtn=btn('속도 1×'),full=btn('전체 풀이 보기'),answerButton=btn('정답 보기','lesson-answer-button');answerButton.hidden=true;controls.append(play,replay,speedBtn,full,answerButton);
   full.classList.add('lesson-full');
   const advance=btn('한 단계씩','lesson-advance');

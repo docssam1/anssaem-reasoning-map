@@ -1,4 +1,4 @@
-import {solutionLink} from './fields-cues.js';
+import {solutionAction} from './fields-cues.js';
 import {unitVideos,videoLinks} from './fields_videos.js';
 import {cover} from './covers.js';
 import {fieldsRows,fieldsById,volumes,concept} from './fields_lessons.js';
@@ -77,6 +77,6 @@ export function fieldsBook(host,vol,rows,chapter,esc){
     <div class="fb-questions"><h2>${selected}단원　${vol.units[selected-1]}</h2>
     ${group.length?`<div class="fb-idea"><b>${selected===8?'다시 생각해 보기':'개념 익히기'}</b><p>${esc(concept(group[0]))}</p></div>`:''}
     ${videoLinks(vol.slug,selected)}
-    ${group.length?`<div class="rows">${group.map((r,i)=>`${group.length>6&&r.section!==group[i-1]?.section&&['확인문제','심화문제','경시'].includes(r.section)?'<h3>'+esc(r.section==='경시'?'경시 기출 유형':r.section)+'</h3>':''}<div class="fb-choice"><a href="#q/${r.id}" data-preview="${r.id}"><div><small>${esc(r.page)}쪽 · ${esc(r.number)}</small><strong>${esc(r.caption)}</strong></div><b aria-hidden="true">›</b></a>${solutionLink(r,true)||`<a class="fb-video-short fb-board-short" href="#q/${r.id}/play" aria-label="${esc(r.page)}쪽 ${esc(r.number)} 판서 재생">▶ 판서 재생</a>`}<button type="button" class="fb-pick" data-fb="${r.id}">유사문제 선택</button></div>`).join('')}</div>
+    ${group.length?`<div class="rows">${group.map((r,i)=>`${group.length>6&&r.section!==group[i-1]?.section&&['확인문제','심화문제','경시'].includes(r.section)?'<h3>'+esc(r.section==='경시'?'경시 기출 유형':r.section)+'</h3>':''}<div class="fb-choice"><a href="#q/${r.id}" data-preview="${r.id}"><div><small>${esc(r.page)}쪽 · ${esc(r.number)}</small><strong>${esc(r.caption)}</strong></div><b aria-hidden="true">›</b></a>${solutionAction(r)}<button type="button" class="fb-pick" data-fb="${r.id}">유사문제 선택</button></div>`).join('')}</div>
     <aside class="glance"></aside>`:'<p class="fb-wait">이 단원은 문항을 준비하고 있어요.</p>'}</div></div></section>`;
 }
