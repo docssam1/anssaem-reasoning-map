@@ -1,5 +1,6 @@
-import {paperVariant} from './fields_paper.js';
-import {extraVariant} from './fields_extra_bank.js?v=cont1';
+import {moreFields} from './fields_more.js';
+import {paperVariant} from './fields_paper.js?v=more68';
+import {extraVariant} from './fields_extra_bank.js?v=more68';
 import {entries} from './fields_full_data.js';
 import {digitTopics,digitVariant} from './fields_digits.js?v=cont1';
 import {ancientTopics,ancientVariant} from './fields_ancient.js';
@@ -135,11 +136,11 @@ function puzzle(code,n,d){
     }
     case 'm1':return paperVariant(code,n,d);
     case 'm2':{
-      const size=3+d, odd=n%size,flip=Math.floor(n/size)%2, w=520/size;
+      const size=d?5:3, odd=n%size,flip=Math.floor(n/size)%2, w=520/size;
       const figure=frame('나사로 연결한 막대',180,list(size,i=>{
         const x=10+(i+.5)*w;
         const corners=[[-16,-16],[16,-16],[16,16],[-16,16]];
-        const hub=[0,0],joint=[0,32],angle=(n+i)%3;
+        const hub=[0,0],joint=[0,32],angle=(n+i+Math.floor(n/size)*(i+1))%3;
         const tip=[[32,32],[-32,32],[0,64]][angle];
         const tips=angle===2?[[-32,0],[32,0]]:[[0,-32],[angle?32:-32,0]];
         const bars=i===odd?corners.map((v,j)=>[v,corners[(j+1)%4]]):
@@ -150,7 +151,7 @@ function puzzle(code,n,d){
         const rotation=angle===2?180*((n+i+flip)%2):90*((n+i+flip)%4);
         return `<g transform="translate(${x} 72) rotate(${rotation})">${rods}${pivot}</g>`+label(x,166,symbols[i]);
       }).join(''));
-      return question('막대 네 개를 나사로 이었습니다. 나사를 빼지 않고 움직일 때 나머지와 같은 모양을 만들 수 없는 것의 기호를 쓰세요.',symbols[odd],
+      return question('막대 네 개를 나사로 이었습니다. 나사를 빼지 않고 움직일 때 나머지와 같은 모양을 만들 수 없는 것의 기호를 쓰세요.'+(d===2?' 다른 모양으로 바꿀 수 없는 까닭도 쓰세요.':''),symbols[odd],
         '한 바퀴 돌아 처음 자리로 이어지는 고리는 '+symbols[odd]+'뿐입니다. 나머지는 한 나사에 막대 세 개가 모여 있습니다.',figure);
     }
     case 'm3':{
@@ -197,7 +198,7 @@ function puzzle(code,n,d){
       const sets=[];
       function extend(a,start){if(a.length===count)sets.push(a);else for(let i=start;i<4;i++)extend([...a,coins[i]],i)}
       extend([],0);
-      const a=sets.filter(a=>new Set(a).size>=2&&sum(a)!==160&&sets.filter(b=>sum(b)===sum(a)).length===1)[n%8];
+      const a=sets.filter(a=>new Set(a).size>=2&&sum(a)!==160&&sets.filter(b=>sum(b)===sum(a)).length===1)[Math.floor(n/2)];
       if(!a)return null;
       const result=n%2?a:a.slice().reverse();
       return question(`10원, 50원, 100원, 500원짜리 동전 중 ${count}개의 합이 ${sum(a)}원입니다. 같은 종류를 여러 개 써도 됩니다. ${n%2?'작은':'큰'} 금액부터 차례로 쓰세요.`,result.join('원, ')+'원',
@@ -287,6 +288,8 @@ export function mazeRoutes(nums){
 // Extend only families whose constraints remain valid beyond the first ten.
 const ranges=new Map();
 for(const [count,codes] of [
+  [30,'m2 m7'],
+  [16,'m84a m85a m87a m87b m88a m88b m90b m91a m91b m107a m107b'],
   [20,'u201 u202 u203 u205 u206 u208 u209 u216 u807'],
   [12,'u83a u85b u86b u107a'],
   [25,'u86a u106a'],
@@ -305,6 +308,17 @@ for(const [count,codes] of [
 export function fieldPool(row,tier='same'){
   const d=['easy','same','hard'].indexOf(tier), seen=new Set(), pool=[];
   if(d<0)return pool;
+  const fresh=moreFields(row.code,d);
+  if(fresh){
+    fresh.forEach((v,n)=>{
+      const key=v.prompt+'|'+v.visual;
+      if(seen.has(key))return;
+      seen.add(key);
+      pool.push({...v,family:row.code,kind:'유사문제',source:row.id,tier,version:2,canSwap:true,
+        ref:row.id+(10+d).toString(16)+n.toString(16).padStart(5,'0')});
+    });
+    return pool;
+  }
   const count=ranges.get(row.code);
   for(let n=0;n<(count||24)&&pool.length<(count||10);n++){
     const v=puzzle(row.code,n,d);
@@ -312,7 +326,7 @@ export function fieldPool(row,tier='same'){
     const key=v.prompt+'|'+v.visual;
     if(seen.has(key))continue;
     seen.add(key);
-    pool.push({...v,ref:row.id+(dedicated.has(row.code)?d+3:d)+n.toString(16).padStart(5,'0'),source:row.id,kind:v.kind||'유사문제',tier,version:1,canSwap:true});
+    pool.push({...v,ref:row.id+(['m2','m7','m18a','m19b'].includes(row.code)?(10+d).toString(16):dedicated.has(row.code)?d+3:d)+n.toString(16).padStart(5,'0'),source:row.id,kind:v.kind||'유사문제',tier,version:1,canSwap:true});
   }
   return pool;
 }

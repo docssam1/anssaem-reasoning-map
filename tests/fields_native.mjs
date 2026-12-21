@@ -83,8 +83,13 @@ export function checkNative(c,v){
   if(c==='m77a')eq(a.split(' / ')[0],z[1]%4?'먼저':'나중');
   if(c==='l14b'){
     const [x,y,j]=result;
-    eq(bits(sticks[x]^sticks[y]),2);eq(bits(sticks[x]),bits(sticks[y]));
-    eq(bits(sticks[j]&~sticks[y]),1);eq(sticks[y]&~sticks[j],0);
+    const firstMove=s.indexOf('옮기기')<s.indexOf('더하기');
+    assert(s.includes('옮기기')&&s.includes('더하기'));
+    for(const [u,v,move] of [[x,y,firstMove],[y,j,!firstMove]]){
+      eq(bits(sticks[v]&~sticks[u]),1);
+      eq(bits(sticks[u]&~sticks[v]),Number(move));
+    }
+    if(v.tier==='hard')eq(result.slice(3),[x,y,j].map(i=>bits(sticks[i])));
   }
   if(c==='l18b'){eq(sum(result.slice(0,3)),z[1]);eq(sum(result.slice(0,3).map(i=>bits(sticks[i]))),z[0]);}
   if(c==='l89b'||c==='l91a'){
@@ -97,7 +102,7 @@ export function checkNative(c,v){
       for(const r of orders){eq(new Set(r.split(' → ')).size,4);assert(p.includes(r.split(' → ').at(-1)))}
     }else eq(result[0],c==='l87a'?2:6);
   }
-  if(c==='l42b')eq(sum(result)+sum(z.slice(2)),5*(z[0]+z[1]));
+  if(c==='l42b')eq(sum(result)+sum(z.slice(10)),sum(z.slice(0,10)));
   if(c==='l40b'){
     const f=t.filter(x=>/^\d+$/.test(x)).map(Number);
     const [x,y,u,w,r]=result;eq(x+f[0],y);eq(f[1]+f[2],u);eq(f[0]-f[1],w);eq(y-u,r);eq(x-f[2],f[3]);

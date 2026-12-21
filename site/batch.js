@@ -1,4 +1,4 @@
-import {practiceKind} from './fields_bank.js?v=cont1';
+import {practiceKind} from './fields_bank.js?v=more68';
 import {drawVisual} from './visual.js?v=fb463';
 
 const el=(tag,cls='',value='')=>{
@@ -21,7 +21,7 @@ export function batchPicker(api,course){
       let saved=[];
       try{
         const refs=JSON.parse(sessionStorage.getItem('gmap-recent:'+id));
-        if(Array.isArray(refs))saved=refs.filter(x=>typeof x==='string'&&/^[0-9a-f]{24}$/.test(x)).slice(-768);
+        if(Array.isArray(refs))saved=refs.filter(x=>typeof x==='string'&&/^[0-9a-f]{24}$/.test(x)).slice(-900);
       }catch{}
       seen.set(id,new Set(saved));
     }
@@ -118,7 +118,7 @@ export function batchPicker(api,course){
       const recent=remember(data.source);
       recent.delete(data.ref);
       recent.add(data.ref);
-      if(recent.size>768)recent.delete(recent.values().next().value);
+      if(recent.size>900)recent.delete(recent.values().next().value);
       sources.add(data.source);
     }
     for(const source of sources){

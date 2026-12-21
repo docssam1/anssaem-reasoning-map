@@ -1,12 +1,12 @@
 import {extraIds} from './extra_ids.js';
-import {dynamicItem,limit} from './continuous.js';
+import {dynamicItem,limit} from './continuous.js?v=more68';
 // Public, read-only snapshot. A linked exercise can be previewed and printed,
 // but it cannot become a course, a search result or a generation source.
 import {replacements} from './replacements.js?v=cont1';
-import {variants} from './public_variants.js?v=cont1';
+import {variants} from './public_variants.js?v=more68';
 import {search, recognize} from './public_search.js?v=volumes';
 import {fieldsRows,fieldsById,fieldData} from './fields_lessons.js';
-import {fieldPool} from './fields_bank.js?v=cont1';
+import {fieldPool} from './fields_bank.js?v=more68';
 let searchable;
 
 const memo = new Map();
