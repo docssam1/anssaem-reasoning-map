@@ -3,7 +3,7 @@
 import {variants} from './public_variants.js?v=number1';
 import {search, recognize} from './public_search.js?v=volumes';
 import {fieldsRows,fieldsById,fieldData} from './fields_lessons.js';
-import {fieldPool} from './fields_bank.js';
+import {fieldPool} from './fields_bank.js?v=direct1';
 let searchable;
 
 const memo = new Map();
