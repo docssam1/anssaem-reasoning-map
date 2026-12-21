@@ -34,7 +34,7 @@ function added(code,n,answer){
   const y=code==='l21a'?164:111;
   return frame('문제에 주어진 조건',y+82,base,loop(n,i=>label(270,y+32*i,words[i],i===2?pink:blue)));
 }
-const img=(tag,x,y,w,h)=>`<image x="${x}" y="${y}" width="${w}" height="${h}" href="./assets/basic/${tag}.svg"/>`;
+import {nativeFigure} from './fields_native.js';
 export function drawFull(code,n){
   if(entries[code].unit==='m1')return paperDiagram(code,n);
   const {fig,title,answer}=entries[code];
@@ -56,26 +56,14 @@ export function drawFull(code,n){
   }
   if(!fig.length)return added(code,n,answer);
   const scale=Math.min(2,510/Math.max(...fig.map(a=>a[1])),510/fig.reduce((sum,a)=>sum+a[2],0));
-  let y=10,base='',ink='';
-  for(const [tag,w,h,mark] of fig){
+  let y=18,base='',ink='';
+  for(const [tag,w,h] of fig){
     const width=w*scale,height=h*scale,x=(540-width)/2;
-    base+=img(tag,x,y,width,height);
+    const [sheet,writing]=nativeFigure(tag,n,x,y,scale);
+    base+=sheet;
+    ink+=writing;
     const point=(a,b,r,c)=>dot(x+a*width,y+b*height,r*width,c,c,0);
-    if(n>0&&mark){
-      const [a,b,c,d]=mark.map(z=>z/100);
-      if(n===1)ink+=line(`M${x+a*width} ${y+d*height+3}h${Math.max(15,(c-a)*width)}`,blue,2.4);
-      if(n===2)ink+=rect(x+a*width-3,y+b*height-3,(c-a)*width+6,(d-b)*height+6,'none',blue,6,2);
-      if(n===3)ink+=code==='u72b'?shape(x+.926*width,y+.407*height,10,'#ffdc68',.025*width):img(tag+'k',x,y,width,height);
-    }
-    const ring=(a,b,r=.045)=>dot(x+width*a,y+height*b,width*r,'none',pink,2.6);
-    const emphasis={
-      m29b:[[.232,.083],[.62,.066]],m41b:[[.5,.87,.055]],
-      m47a:[[.91,.36,.076]],m51a:[[.35,.62,.074],[.61,.6,.074]],
-      m50a:[[.079,.32,.082]],m76a:[[.632,.81,.04]],
-      l72a:[[.631,.86,.037]],l73a:[[.095,.87,.032],[.91,.87,.032]],
-      l31a:[[.107,.86,.044],[.89,.86,.044]]
-    }[code];
-    if(emphasis&&n>1)ink+=emphasis.slice(0,n===2?1:emphasis.length).map(a=>ring(...a)).join('');
+    if(n===3&&code==='u72b')ink+=shape(x+.926*width,y+.407*height,10,'#ffdc68',.025*width);
     if((tag==='l63a0'||tag==='l63b0')&&n){
       const counts=[2,3,7,3,5];
       for(const i of (code==='l63b'?[1,4]:[0,1,2,3,4]).slice(0,n===1?1:5)){
@@ -90,7 +78,7 @@ export function drawFull(code,n){
     }
     if(code==='u78b'&&n>=2)ink+=point(.466,.734,.007,'#ec4057')+(n===3?point(.455,.819,.007,blue):'');
     if(code==='l88a')ink+=loop(n*2,i=>loop(3,j=>point(.068+.335*Math.floor(i/2)+.097*j,.229+.527*(i%2),.031,['#f15136','#ffd444','#35b4ee'][+['012','021','102','120','201','210'][i][j]])));
-    if(code==='m40a'&&n>1)ink+=dot(x+width*.18,y+.09*height,16,'none',pink);
+
     if(tag==='m63a0'&&n>1)ink+=dot(x+.78*width,y+.48*height,.155*width,'none',blue);
     if(tag==='u81a1')ink+=loop(n,i=>label(x+width+48,y+height*[.13,.52,.89][i],['○','×','○'][i],pink,25));
     y+=height+10;

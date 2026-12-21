@@ -1,3 +1,4 @@
+import {samePractice} from './fields_same.js';
 import {paperVariant} from './fields_paper.js';
 import {focusedCodes,focusedPractice} from './fields_practice.js';
 import {specificPuzzle} from './fields_puzzles.js';
@@ -25,6 +26,8 @@ const icons=['○','△','□','☆','◇','♡'];
 const signs='㉠㉡㉢㉣㉤㉥';
 export function extraVariant(code,n,d){
   if(focusedCodes.has(code))return focusedPractice(code,n,d);
+  const same=samePractice(code,n,d);
+  if(same!==undefined)return same;
   const {unit,title}=entries[code];
   const j=unitRows[unit].indexOf(code),k=30*j+n*3+d;
   const name=names[j],easy=d===0,hard=d===2;
