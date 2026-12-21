@@ -86,47 +86,46 @@ export function walkthrough(host,slug,horn,custom){
  const stepObserver=new MutationObserver(nameSteps);
  if(rail)stepObserver.observe(rail,{childList:true});
  const bar=document.createElement('div');bar.className='playbar';
- bar.innerHTML='<button class="play">▶ 자동 설명</button><progress value="0" max="1" aria-label="설명 진행률"></progress><span></span><button class="voice" aria-pressed="false">독쌤 음성 켜기</button><button class="wide" aria-pressed="false">크게 보기</button>';
+ bar.innerHTML='<button class="play">▶ 자동 설명</button><progress value="0" max="1" aria-label="설명 진행률"></progress><span></span><button class="voice" hidden aria-pressed="true">독쌤 음성 끄기</button><button class="wide" aria-pressed="false">크게 보기</button>';
  $('.lab-stage').before(bar);
  const prompt=document.createElement('div');prompt.className='scene-question';prompt.textContent=question;
  $('.guide').prepend(prompt);
  const play=$('.play'),voice=$('.voice'),wide=$('.wide'),progress=$('.playbar progress');
- const synth=window.speechSynthesis;
- let localVoice,utter,voiceAudio,voiceClips={},frame,index=-1,playing=false,ended=false,started=0,duration=0,elapsed=0,read=false,stage=-1;
- function voices(){
-  localVoice=synth?.getVoices().find(v=>v.localService&&v.lang.startsWith('ko'));
-  voice.hidden=!localVoice&&!Object.keys(voiceClips).length;
+ const voiceKey='gmap.docssam.voice';
+ let voiceAudio,voiceClips={},frame,index=-1,playing=false,ended=false,started=0,duration=0,elapsed=0,read=true,stage=-1,blocked=false;
+ try{read=localStorage.getItem(voiceKey)!=='off'}catch{}
+ const clip=i=>voiceClips[cues[i]?.[2].replaceAll('win수','윈수')];
+ function voiceLabel(){
+  voice.textContent=blocked?'▶ 독쌤 음성 듣기':read?'독쌤 음성 끄기':'독쌤 음성 켜기';
+  voice.setAttribute('aria-pressed',String(read));
  }
- voiceManifestPromise.then(m=>{voiceClips=m?.clips||{};voices()});
- voices();synth?.addEventListener('voiceschanged',voices);
+ voiceManifestPromise.then(m=>{
+  if(!host.isConnected)return;
+  voiceClips=m?.clips||{};
+  voice.hidden=!cues.some((_,i)=>clip(i));
+  voiceLabel();
+  if(playing&&read) speak();
+ });
  function silence(){
-  if(voiceAudio){voiceAudio.pause();voiceAudio.currentTime=0;voiceAudio=null}
-  if(utter){utter=null;synth.cancel()}
- }
- function speakFallback(copy){
-  if(!localVoice)return;
-  const speech=new SpeechSynthesisUtterance(copy);
-  speech.voice=localVoice;speech.lang='ko-KR';speech.rate=.98;utter=speech;
-  speech.onend=speech.onerror=()=>{if(speech===utter)utter=null};
-  synth.speak(speech);
+  if(voiceAudio){voiceAudio.pause();voiceAudio=null}
  }
  function speak(){
   silence();
-  if(!read||!playing)return;
-  const copy=cues[index][2].replaceAll('win수','윈수'),file=voiceClips[copy];
-  if(file){
-   const audio=new Audio(new URL('./voice/'+file,import.meta.url));voiceAudio=audio;audio.preload='auto';
-   audio.onloadedmetadata=()=>{if(audio===voiceAudio&&Number.isFinite(audio.duration))duration=Math.max(4800,audio.duration*1000)};
-   audio.onended=()=>{if(audio===voiceAudio)voiceAudio=null};
-   audio.onerror=()=>{if(audio===voiceAudio){voiceAudio=null;speakFallback(copy)}};
-   audio.play().catch(()=>{if(audio===voiceAudio){voiceAudio=null;speakFallback(copy)}});
-   return;
-  }
-  speakFallback(copy);
+  if(!read||!playing||blocked)return;
+  const file=clip(index);
+  if(!file)return;
+  const audio=new Audio(new URL('./voice/'+file,import.meta.url));voiceAudio=audio;
+  audio.onloadedmetadata=()=>{if(audio===voiceAudio&&Number.isFinite(audio.duration))duration=Math.max(4800,audio.duration*1000)};
+  audio.onended=audio.onerror=()=>{if(audio===voiceAudio)voiceAudio=null};
+  audio.play().catch(error=>{
+   if(audio!==voiceAudio)return;
+   voiceAudio=null;
+   if(error.name==='NotAllowedError'){blocked=true;voiceLabel()}
+  });
  }
  function label(){
   play.textContent=playing?'Ⅱ 일시정지':ended?'↻ 다시 듣기':index<0?'▶ 자동 설명':'▶ 이어 보기';
-  if(ended&&!read)play.textContent='↻ 다시 보기';
+  if(ended&&(!read||voice.hidden))play.textContent='↻ 다시 보기';
   $('.playbar span').textContent=Math.max(1,index+1)+' / '+cues.length;
  }
  function pause(){
@@ -151,7 +150,7 @@ export function walkthrough(host,slug,horn,custom){
    const x=Math.max(0,Math.min(1,(t-.12)/.64));
    slider(Math.round(from+(target-from)*x*x*(3-2*x)));
   }
-  if(t===1&&!utter&&!voiceAudio){
+  if(t===1&&!voiceAudio){
    if(index+1<cues.length)return cue(index+1);
    ended=true;pause();return;
   }
@@ -177,12 +176,21 @@ export function walkthrough(host,slug,horn,custom){
  play.onclick=()=>{
   if(playing){pause();return}
   if(index<0&&smallWide.matches)expand(true);
-  playing=true;
+  blocked=false;voiceLabel();playing=true;
   if(index<0||ended){ended=false;stage=-1;cue(0)}
   else{started=performance.now()-(read?0:elapsed);speak();label();frame=requestAnimationFrame(tick)}
   if($('.lab-stage').getBoundingClientRect().bottom>innerHeight)bar.scrollIntoView({block:'start'});
  };
- voice.onclick=()=>{read=!read;voice.textContent=read?'독쌤 음성 끄기':'독쌤 음성 켜기';voice.setAttribute('aria-pressed',read);speak()};
+ voice.onclick=()=>{
+  if(blocked){
+   blocked=false;voiceLabel();
+   if(playing)cue(index);else play.click();
+   return;
+  }
+  read=!read;voiceLabel();
+  try{localStorage.setItem(voiceKey,read?'on':'off')}catch{}
+  if(read&&playing)cue(index);else speak();
+ };
  function expand(flag){
   host.classList.toggle('theater',flag);wide.textContent=flag?'작게 보기':'크게 보기';wide.setAttribute('aria-pressed',flag);
  }
@@ -207,14 +215,13 @@ export function walkthrough(host,slug,horn,custom){
  const hide=()=>{if(document.hidden)pause()};
  document.addEventListener('visibilitychange',hide);
  document.addEventListener('keydown',escape);
- // Start the visual explanation automatically. Sound still requires the
- // learner to turn it on, and any step/diagram interaction takes manual control.
+ // Manual interaction cancels automatic playback.
  const autoStart=setTimeout(()=>{
   if(host.isConnected&&index<0&&!playing)play.click();
  },700);
  const observer=new MutationObserver(()=>{
   if(host.isConnected)return;
-  clearTimeout(autoStart);smallWide.removeEventListener('change',turn);pause();stepObserver.disconnect();observer.disconnect();synth?.removeEventListener('voiceschanged',voices);
+  clearTimeout(autoStart);smallWide.removeEventListener('change',turn);pause();stepObserver.disconnect();observer.disconnect();
   document.removeEventListener('visibilitychange',hide);document.removeEventListener('keydown',escape);
  });
  observer.observe(host.parentNode,{childList:true});label();
