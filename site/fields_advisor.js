@@ -15,8 +15,21 @@ export function banners(compact=false){
 }
 export function fieldsHome(host){
   host.innerHTML=`<section class="fb-landing"><a class="hub-back" href="#series/fields">← 필즈 전체 과정</a><header><h1>필즈 베이직 <em>어드바이저</em></h1>
-    <p>공부할 교재를 골라 보세요.</p></header>${banners()}
-    <a class="fb-bank" href="#bank">통합 문제은행에서 찾기 <span aria-hidden="true">↗</span></a></section>`;
+    <button class="fb-intro-open" type="button" aria-haspopup="dialog"><span aria-hidden="true">▶</span> 독쌤과 필즈 베이직 둘러보기 <small>1분 28초</small></button></header>${banners()}
+    <a class="fb-bank" href="#bank">통합 문제은행에서 찾기 <span aria-hidden="true">↗</span></a>
+    <dialog class="fb-intro" aria-label="독쌤과 필즈 베이직 둘러보기">
+      <form method="dialog"><strong>필즈 베이직 어드바이저</strong><button type="submit" autofocus>닫기 ×</button></form>
+      <video controls playsinline preload="none" poster="./fields-basic.jpg?v=music3" aria-label="필즈 베이직 소개 영상" src="./fields-basic.mp4?v=music3">
+        <track kind="captions" srclang="ko" label="한국어" src="./fields-basic.ko.vtt">
+      </video>
+    </dialog></section>`;
+  const intro=host.querySelector('.fb-intro'),film=intro.querySelector('video');
+  host.querySelector('.fb-intro-open').onclick=()=>{
+    intro.showModal();
+    film.play().catch(()=>film.focus());
+  };
+  intro.onclose=()=>film.pause();
+  intro.onclick=event=>{if(event.target===intro)intro.close()};
 }
 export function fieldsBook(host,vol,rows,chapter,esc){
   const chapterRows=n=>rows.filter(r=>Number(r.chapter)===n);
