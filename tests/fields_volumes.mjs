@@ -42,7 +42,7 @@ for(const [i,v] of volumes.entries()){
       if(!cue){
         assert.equal(solutionLink(r),'');
         assert(!rowVideos(r).includes('풀이 영상'));
-        if(!n)assert.equal(rowVideos(r),'');
+        assert.equal(rowVideos(r),'',r.code);
         continue;
       }
       assert(clips.some(([id])=>cue.id===id));
@@ -100,3 +100,18 @@ for(const r of fieldsRows){
   assert.equal(voices[r.id]?.signature,signature>>>0,r.code);
   assert.equal(voices[r.id].clips.length,lines.length,r.code);
 }
+
+// A chapter lecture must never open in place of an exercise solution.
+assert.equal(offsets.size,294);
+const byCode=code=>fieldsRows.find(r=>r.code===code);
+for(const [code,id,seconds] of [['m21a','08HejEEBAIg',396],['u87b','gEAA-02zVI8',414],['u89b','gEAA-02zVI8',482]]){
+  const cue=solutionCue(byCode(code));
+  assert.equal(cue.id,id);
+  assert.equal(cue.seconds,seconds);
+}
+for(const code of ['u42a','l53a','l57a','l62a','u71a','u201']){
+  assert.equal(rowVideos(byCode(code)),'',code);
+}
+const pattern=fieldData('/api/lesson',byCode('u89b'));
+assert.match(pattern.answer,/사각형 4개.*삼각형 9개/);
+assert.match(pattern.inkSteps[2].text,/삼각형.*9개/);

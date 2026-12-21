@@ -56,6 +56,12 @@ export function nativeFigure(tag,n,x,y,scale){
   const [,w,h]=entries[tag.slice(0,-1)].fig.find(f=>f[0]===tag);
   const place=content=>content?`<g transform="translate(${x} ${y}) scale(${scale})">${content}</g>`:'';
   const positions=o=>o[0]==='t'?[o[4]-o[6]/2,o[5]-o[2],o[4]+o[6]/2,o[5]]:o.slice(-4);
+  if(tag==='u89b0'){
+    // Reveal both blanks in the order of the narration.
+    const guide=line('M32 61H196l-6 -4m6 4l-6 4',blue,1.6);
+    const filled=marks.filter(o=>n===3||positions(o)[0]<149).map(o=>paint(o,true)).join('');
+    return [place(base.get(tag)),place(n===0?'':n===1?guide:filled)];
+  }
   // Compare one balanced scale at a time. Reveal ranks only after the third.
   if(tag==='m54b0'&&n){
     const [left,right,top]=[[36,149,18],[245,358,18],[142,256,97]][n-1];
