@@ -16,7 +16,7 @@ import {mountLesson} from './lesson.js?v=ink1';
 import {mountConnections} from './connections.js?v=docssam3';
 import {mountSelection} from './selection.js?v=books1';
 import {mountMap} from './map.js?v=docssam3';
-import {batchPicker} from './batch.js?v=cont1';
+import {batchPicker} from './batch.js?v=cont2';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
