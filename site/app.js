@@ -2,7 +2,7 @@ import {fieldsReader} from './fields-reader.js';
 import {attachPen} from './fields_pen.js';
 import {rowVideos} from './fields-cues.js';
 import {basicBook,rodsRow} from './fields_basic.js?v=volumes';
-import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=ink1';
+import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=spot2';
 import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
@@ -312,7 +312,12 @@ async function question(id,mode,token){
     }
     if((mode==='solve'||guided)&&item.review)app.querySelector('.lesson-tab:nth-child(2)')?.click();
     const removeConnections=mountConnections(app.querySelector('#connections-panel'),item,{api,bookTrail,add:(button,row,mode)=>selection?.add(button,row,mode),showMap:()=>showMap(r,null,r.probeType||r.tids?.[0]),openQuestion:(candidate,kind='main')=>{location.hash='q/'+candidate.id+(kind==='main'?'':'/'+kind)}});
-    const removeLesson=removePlayer;removePlayer=()=>{removeLesson?.();removeConnections?.();}; return;
+    const removeLesson=removePlayer;removePlayer=()=>{removeLesson?.();removeConnections?.();};
+    if(mode==='map'){
+      history.replaceState(history.state,'','#q/'+id);
+      await showMap(r,null);
+    }
+    return;
   }
   app.innerHTML='<section id="study"></section>';
   if(r.linkedBook){
