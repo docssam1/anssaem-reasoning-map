@@ -253,3 +253,9 @@
  #study.fields-study .lesson-write-space{padding-block:0}
  #study.fields-study .lesson-help{padding:6px 8px}
 }
+.fb-result{display:none}
+@media screen and (orientation:landscape) and (min-width:560px){
+ #study.fields-study .lesson-write-space .lesson-answer{display:none}
+ #study.fields-study .fb-result:not(:empty){display:flex;align-items:center;gap:10px;flex:none;margin-top:3px;padding:4px 10px;border-radius:10px;background:#fff9dc;color:#244b87;font:clamp(16px,2.9dvh,24px)/1.25 GaeguLesson,sans-serif;overflow-wrap:anywhere}
+ #study.fields-study .fb-result:not(:empty)::before{content:"답";color:#655626;font:bold 13px sans-serif;flex:none}
+}
