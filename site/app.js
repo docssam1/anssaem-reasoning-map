@@ -254,7 +254,8 @@ async function question(id,mode,token){
         else if(fromOlympiad)history.back();
         else location.hash='fields/'+volume+'/'+r.chapter;
       }});
-    attachPen(app.firstElementChild);
+    const detachPen=attachPen(app.firstElementChild),disposeLesson=removePlayer;
+    removePlayer=()=>{detachPen();disposeLesson()};
     const pick=document.createElement('button');
     pick.type='button';pick.className='fb-pick';pick.textContent='유사문제 선택';
     app.querySelector('.lesson-identity').append(pick);batch.bind(pick,r);batch.refresh();

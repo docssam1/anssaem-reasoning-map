@@ -1,3 +1,4 @@
+import {paperVariant} from './fields_paper.js';
 import {extraVariant} from './fields_extra_bank.js';
 import {entries} from './fields_full_data.js';
 import {digitTopics,digitVariant} from './fields_digits.js';
@@ -81,22 +82,7 @@ function puzzle(code,n,d){
       return question(`${numbers.map(x=>x+' → '+f(x)).join(', ')}입니다. 같은 규칙으로 ${v} → □에서 □에 들어갈 수를 구하세요.`,f(v),
         '각 수의 두 숫자를 이용합니다. '+['두 숫자를 더하면 ','큰 숫자에서 작은 숫자를 빼면 ','두 숫자를 곱하면 '][d]+f(v)+'입니다.');
     }
-    case 'm1':{
-      const size=[4,6,8][d], half=size/2, r=n%size, c=hard?Math.floor(n/size)%half:half-1-Math.floor(n/size)%half;
-      const y=hard?r%half:r,x=hard?c:c+half;
-      const spots=hard?[[x,y],[size-1-x,y],[x,size-1-y],[size-1-x,size-1-y]]:[[x,y],[size-1-x,y]];
-      const draw=key=>frame('접은 종이와 펼친 종이',225,[0,1].map(i=>{
-        const u=65+270*i,cell=192/size;
-        return list(size*size,j=>{
-          const a=j%size,b=Math.floor(j/size), folded=hard?(a>=half||b>=half):a<half;
-          if(!i&&folded)return '';
-          return rect(u+a*cell,12+b*cell,cell,cell,'#e3f5e9','#6e968a',0,1)+
-            ((!i&&a===x&&b===y)||(i&&key&&spots.some(([v,w])=>v===a&&w===b))?dot(u+(a+.5)*cell,12+(b+.5)*cell,5,red,red):'');
-        }).join('');
-      }).join('')+label(290,109,'→'));
-      return question('정사각형 종이를 '+(hard?'오른쪽에서 왼쪽으로 반 접고 아래에서 위로 다시 반 접었습니다.':'왼쪽에서 오른쪽으로 반 접었습니다.')+' 빨간 점에 구멍을 뚫었습니다. 펼쳤을 때 구멍의 위치를 오른쪽에 모두 표시하세요.',
-        spots.length+'곳','접은 선에서 같은 칸 수만큼 떨어진 반대쪽에 점을 찍습니다.'+(hard?' 위아래를 먼저 펼치고 좌우로 펼칩니다.':''),draw(false),draw(true));
-    }
+    case 'm1':return paperVariant(code,n,d);
     case 'm2':{
       const size=3+d, odd=n%size,flip=Math.floor(n/size)%2, w=520/size;
       const figure=frame('나사로 연결한 막대',180,list(size,i=>{

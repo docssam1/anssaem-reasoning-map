@@ -145,6 +145,9 @@ export function drawVisual(host, markup) {
 
   const base = document.createElement('style');
   base.textContent = `:host{display:block;min-width:0;width:100%}.visual-content{display:block;width:100%;max-width:100%;max-height:48vh;overflow:auto;color:inherit;font:inherit}.visual-content svg{display:block;width:100%;max-width:100%;max-height:48vh;height:auto;margin-inline:auto}@media print{.visual-content{height:auto;max-height:78mm;overflow:hidden!important}.visual-content svg{display:block;width:auto;max-width:100%;height:auto;max-height:78mm;overflow:hidden!important;margin-inline:auto}}.visual-content figure{margin:0}.visual-content .b1-cell-grid{border:1px solid #a8977f}.visual-content .b1-cell-grid i{border:1px solid #d8cdb7}.visual-content .b1-cell-grid i.filled{background:#f4ce6a;border-color:#a16d24}.visual-content .b1-pattern figcaption{font-size:13px}.visual-content .gfield-data-table :is(td,th){border:1px solid #65888c;padding:6px}.visual-content table{border-collapse:collapse}.visual-content math{font-family:serif}.visual-content [hidden]{display:none!important}`;
+  if(host.classList.contains('lesson-visual')){
+    base.textContent+='@media screen and (orientation:landscape) and (min-width:560px){.visual-content,.visual-content svg{max-height:var(--fb-height,48vh)}:host(.lesson-visual){min-height:0}}';
+  }
   // Fit both the wrapper and the diagram to the worksheet's smaller answer slot.
   if (host.classList.contains('worksheet-visual')) {
     base.textContent += `:host {--diagram-limit:min(48vh,100mm)}

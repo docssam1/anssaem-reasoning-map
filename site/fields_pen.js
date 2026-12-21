@@ -14,6 +14,29 @@ export function attachPen(host){
   controls.className='fb-pens';
   controls.innerHTML='<button type="button" aria-pressed="false">✎ 직접 쓰기</button><button type="button" hidden>한 획 지우기</button><button type="button" hidden>모두 지우기</button>';
   paper.before(controls);
+  // Keep a single interactive copy of the handwriting, also for keyboard replay.
+  const notes=host.querySelector('.lesson-write-space');
+  const player=host.querySelector('.lesson-solution');
+  const wide=matchMedia('screen and (orientation:landscape) and (min-width:560px)');
+  function placeNotes(){
+    if(wide.matches)player.querySelector('.lesson-board').after(notes);
+    else paper.after(notes);
+  }
+  placeNotes();
+  const follow=new MutationObserver(()=>{
+    if(!wide.matches)return;
+    const current=notes.querySelector('.lesson-answer')||notes.querySelector('[aria-pressed=true]');
+    if(!current)return;
+    const box=notes.getBoundingClientRect(),target=current.getBoundingClientRect();
+    if(target.bottom>box.bottom)notes.scrollTop+=target.bottom-box.bottom;
+    if(target.top<box.top)notes.scrollTop-=box.top-target.top;
+  });
+  follow.observe(notes,{childList:true});
+  wide.addEventListener('change',placeNotes);
+  const before=()=>paper.after(notes);
+  window.addEventListener('beforeprint',before);
+  window.addEventListener('afterprint',placeNotes);
+
   const [pen,undo,clear]=controls.children;
   let current=null, active=false;
   const update=()=>{
@@ -55,5 +78,11 @@ export function attachPen(host){
   print.onclick=()=>{
     host.querySelector('.lesson-full').click();
     requestAnimationFrame(()=>window.print());
+  };
+  return ()=>{
+    follow.disconnect();
+    wide.removeEventListener('change',placeNotes);
+    window.removeEventListener('beforeprint',before);
+    window.removeEventListener('afterprint',placeNotes);
   };
 }

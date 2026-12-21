@@ -1,3 +1,4 @@
+import {paperVariant} from './fields_paper.js';
 import {focusedCodes,focusedPractice} from './fields_practice.js';
 import {specificPuzzle} from './fields_puzzles.js';
 import {entries} from './fields_full_data.js';
@@ -80,17 +81,7 @@ export function extraVariant(code,n,d){
       return ask(`${name} 학생이 같은 규칙으로 수를 짝지었습니다. ${easy?'같은 수를 더합니다.':hard?'두 배 한 다음 같은 수를 더합니다.':'몇 배인지 찾아보세요.'} □에 알맞은 수를 쓰세요.`,op(c),
         `${a}에서 ${op(a)}, ${b}에서 ${op(b)}로 바뀝니다. ${c}${easy?' + '+(2+j%5):hard?' × 2 + '+(1+j%4):' × 2'} = ${op(c)}입니다.`,frame('수의 관계',130,join(3,i=>label(270,32+41*i,[a,b,c][i]+'   →   '+[op(a),op(b),'□'][i]))),'',/수의 관계/.test(title));
     }
-    case 'm1':{
-      const size=hard?6:5,cell=34;
-      const holes=new Set([n%(size*size)]);
-      if(hard)holes.add((n+size+3)%(size*size));
-      const pic=sol=>frame('접은 종이와 펼친 종이',size*cell+60,join(2*size*size,i=>{
-        const x=i%(size*2),y=Math.floor(i/(size*2)),on=holes.has(y*size+(x<size?x:2*size-x-1));
-        return rect(270+(x-size)*cell,8+y*cell,cell,cell,x<size?'#edf8ff':'white','#abc5d1',0,1)+(on&&(x<size||sol)?dot(270+(x-size+.5)*cell,25+y*cell,7,x<size?blue:red,'none'):'' );
-      })+line(`M270 8v${size*cell}`,red,2,'none','4 4')+label(270,cell*size+38,'접은 선',red,17));
-      const answer=[...holes].map(i=>`위에서 ${Math.floor(i/size)+1}번째 줄, 왼쪽에서 ${size*2-i%size}번째 칸`).join(' / ');
-      return ask(`${name} 학생은 종이를 빨간 선을 따라 오른쪽에서 왼쪽으로 접고 파란 점에 구멍을 뚫었습니다. ${easy?'펼쳤을 때 구멍은 모두 몇 개입니까?':'다시 펼쳤을 때 오른쪽에 생길 구멍을 모두 표시하세요.'}`,easy?'2개':answer,'접은 선에서 같은 거리만큼 오른쪽으로 옮기면 됩니다. '+answer+'에 구멍이 생깁니다.',pic(false),pic(true),/구멍|대칭/.test(title));
-    }
+    case 'm1':return paperVariant(code,n,d);
     case 'm2':{
       const len=4+d,skip=n%len;
       const edges=seq(len,i=>[i,(i+1)%len]);
@@ -195,7 +186,7 @@ export function extraVariant(code,n,d){
     }
     case 'l6':{
       const len=7+d*2,picks=shuffled(seq(len+1),k*7+13).slice(0,2+d);
-      const pic=frame('구슬 주머니',54*picks.length,join(picks.length,i=>label(64,35+i*54,signs[i])+join(len,t=>dot(110+t*45,27+i*54,18,t<picks[i]?blue:'#ffd95c','#4b6683',1))));
+      const pic=frame('구슬 주머니',54*picks.length,join(picks.length,i=>label(64,35+i*54,signs[i])+join(len,t=>dot(109+t*(len===11?40:45),27+i*54,17,t<picks[i]?blue:'#ffd95c','#4b6683',1))));
       const order=seq(picks.length).sort((a,b)=>picks[b]-picks[a]);
       return ask(`${name} 학생이 주머니에서 보지 않고 구슬 한 개를 꺼냅니다. 파란 구슬이 나올 가능성이 ${easy?'더 큰 주머니의 기호를':'큰 것부터 차례로 기호를'} 쓰세요.`+(hard?' 또 파란 구슬이 나올 수 없는 주머니가 있으면 기호를 쓰고 없으면 ‘없음’이라고 쓰세요.':''),
         (easy?signs[order[0]]:order.map(i=>signs[i]).join(', '))+(hard?' / '+(signs[picks.indexOf(0)]||'없음'):''),

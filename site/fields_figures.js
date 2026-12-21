@@ -106,10 +106,6 @@ export function illustrate(code,n){
       add(1,label(142,70,'6－2＝4',blue,18)+label(251,70,'7－5＝2',blue,18));
       add(2,times(3,i=>label(87+i*122,153,['4－3＝1','8－6＝2','9－2＝7'][i],blue,18)));add(3,dot(419,112,15)+label(453,153,'5－1＝4',red,18));
       return page('두 수의 관계와 보기 네 개',168);
-    case 'm1':
-      p=rect(25,16,130,130,'#d7f5dc',dark,0)+line('M25 146L155 16',dark,2,'none','5 5')+label(178,90,'→')+line('M205 146L335 16V146Z',dark,2,'#d7f5dc')+line('M270 81L335 146',dark,2,'none','5 5')+label(359,90,'→')+rect(385,16,130,130,'#d7f5dc',dark,0);
-      add(1,line('M25 146L155 16M385 146L515 16'));add(2,line('M270 81L335 146M450 81L515 146',red));add(3,line('M385 16L450 81',red));
-      return page('점선을 따라 두 번 접고 펼치기',165);
     case 'm3':
       paths.forEach((path,i)=>{
         const x=30+180*i;
@@ -164,12 +160,12 @@ export function illustrate(code,n){
       return page('성냥개비로 만든 38',164);
     case 'l3':return maze([4,3,2,1,5,2,3,1,3],[0,3,4,5,8],n);
     case 'l4':{
-      const glyph=(x,y,t)=>label(x,y,t,/[♥]/.test(t)?red:dark,25);
+      const glyph=(x,y,t)=>label(x,y,t,/[♥]/.test(t)?red:dark,22);
       [['','□',1],['','♥♥',4],['','□△△',7],['♥','□',21],['△','△',33]].forEach(([a,b,t],i)=>{
         const x=62+i*104;
         p+=glyph(x,30,a)+glyph(x,58,b)+line(`M${x-40} 69h80`,'#aec3cc',1)+label(x,97,t);
       });
-      p+=glyph(98,150,'□')+glyph(98,178,'♥♥')+rect(154,133,74,53)+glyph(329,150,'□□')+glyph(329,178,'△△△')+rect(390,133,74,53);
+      p+=glyph(98,148,'□')+glyph(98,181,'♥♥')+rect(154,133,74,53)+glyph(329,148,'□□')+glyph(329,181,'△△△')+rect(390,133,74,53);
       add(1,label(170,120,'♥＝2',blue,17)+label(270,120,'△＝3',blue,17));add(2,dot(374,88,21)+dot(478,88,21));add(3,label(192,167,14,blue)+label(427,167,29,blue));
       return page('모양으로 쓴 수 다섯 가지와 풀어 볼 두 수',205);
     }

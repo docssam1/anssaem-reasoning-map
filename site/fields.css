@@ -173,3 +173,83 @@
   .fb-long .fb-questions .rows{grid-row:4 / 7}
   .fb-long{row-gap:14px;grid-template-rows:auto auto auto minmax(240px,min-content) auto 1fr}
 }
+
+/* A single landscape spread. The handwriting takes the place of the duplicate transcript. */
+@media screen and (orientation:landscape) and (min-width:560px){
+ body:has(.fields-study){--bar:clamp(40px,7dvh,66px);--top:clamp(37px,7.2dvh,62px);--tray:0px;min-width:0}
+ body:has(.fields-study):has(.selection-dock:not([hidden])){--tray:63px}
+ body.studying:has(#study.fields-study) .toolbar{height:var(--bar);min-height:0;padding:0 3vw;flex-wrap:nowrap;gap:8px}
+ body:has(.fields-study) #app{padding:0;min-width:0;width:100%;margin:auto}
+ #study.fields-study{box-sizing:border-box;margin:0 auto;padding:0 2.4vw;width:100%;max-width:1440px;min-height:0}
+ #study.fields-study .lesson-topline{height:var(--top);padding:0;min-height:0;max-width:none;margin:0;display:flex;align-items:center;gap:14px}
+ #study.fields-study .lesson-columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:2vw;max-width:none;align-items:stretch;padding:0;margin:0;height:calc(100dvh - var(--bar) - var(--top) - var(--tray) - 9px)}
+ #study.fields-study .lesson-problem{align-self:stretch;display:flex;flex-direction:column;min-height:0;min-width:0;margin:0;padding:0;box-shadow:none;border:0}
+ #study.fields-study .lesson-identity{margin:0;display:flex;justify-content:flex-start;gap:8px;align-items:center}
+ #study.fields-study .lesson-title{font-size:clamp(17px,3.2dvh,26px);margin:0 auto 0 0;gap:6px}
+ #study.fields-study .fb-pens{margin:5px 0;gap:5px}
+ #study.fields-study .fb-surface{flex:1;display:flex;flex-direction:column;min-height:0}
+ #study.fields-study .lesson-prompt{margin:0 0 4px;font-size:clamp(15px,2.5dvh,22px);line-height:1.55;word-break:keep-all}
+ #study.fields-study .lesson-visual{flex:1;display:grid;align-items:center;max-width:none;min-height:0;container-type:size;margin:2px auto;--fb-height:99cqh}
+ #study.fields-study .lesson-help{background:linear-gradient(140deg,#fff3f8,#eff6ff);padding:clamp(8px,2dvh,21px);border-radius:18px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto;position:static}
+ #study.fields-study .lesson-help>:not(.lesson-solution){flex-shrink:0}
+ #study.fields-study .lesson-solution:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0;gap:4px;padding:5px 0}
+ #study.fields-study :is(.lesson-board,.lesson-help-intro){display:none}
+ #study.fields-study .lesson-write-space{flex:1;display:block;overflow:auto;padding:4px 0;margin:0;min-height:0;border:none;background:none}
+ #study.fields-study .lesson-writing-row{display:grid;grid-template-columns:20px 1fr;gap:2px;margin:0;padding:clamp(3px,1dvh,12px) 4px;border-bottom:1px solid #dce5ea}
+ #study.fields-study .lesson-writing-note{font-size:clamp(17px,2.85dvh,26px);line-height:1.38;letter-spacing:0;word-break:keep-all}
+ #study.fields-study .lesson-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0;flex-shrink:0;position:static}
+ #study.fields-study .lesson-caption{margin:4px 0}
+ #study.fields-study .fb-ink-print{grid-column:auto}
+ #study.fields-study :is(.fb-clips,.fb-cue){margin-top:6px}
+ #study.fields-study .lesson-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0}
+ #study.fields-study .lesson-hints{flex:1}
+ #study.fields-study .lesson-hint-intro{padding:2dvh 0}
+ #study.fields-study button:not([hidden]){min-height:clamp(29px,5.3dvh,44px);padding:4px 7px;font-size:clamp(12px,1.85dvh,15px);white-space:nowrap}
+}
+@media screen and (orientation:landscape) and (min-width:560px) and (max-height:600px){
+ body:has(.fields-study){--bar:0px}
+ body.studying:has(#study.fields-study) .toolbar{display:none}
+ #study.fields-study .lesson-columns{grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:10px}
+ #study.fields-study .lesson-locator{font-size:12px}
+ #study.fields-study .lesson-topline{gap:6px}
+ #study.fields-study .lesson-page{font-size:12px}
+ #study.fields-study .lesson-identity{gap:3px}
+ #study.fields-study .lesson-writing-row{min-height:0;padding:3px 1px;grid-template-columns:15px 1fr}
+ #study.fields-study .lesson-writing-note{font-size:16px;line-height:1.24;word-break:normal}
+ #study.fields-study .lesson-prompt{font-size:14px;line-height:1.4}
+ #study.fields-study .lesson-controls{gap:3px}
+ #study.fields-study .lesson-caption{display:none}
+ #study.fields-study .fb-cue,#study.fields-study .fb-clips summary{margin:0;padding:4px 6px;font-size:12px}
+ #study.fields-study .fb-clips{margin:0;padding:0 4px}
+ #study.fields-study .lesson-hint-intro{padding:6px}
+ #study.fields-study .lesson-hint-intro p,#study.fields-study .lesson-bulb{display:none}
+ #study.fields-study .lesson-hint{padding:4px}
+ #study.fields-study .lesson-hint p{font-size:14px;line-height:1.35}
+ #study.fields-study .lesson-hint-list{margin:4px 0}
+ #study.fields-study button:not([hidden]){min-height:27px;padding:3px 4px;font-size:12px}
+ #study.fields-study .fb-pens{margin:3px 0}
+ #study.fields-study .pick-order:empty{display:none}
+}
+@media screen and (orientation:landscape) and (min-width:560px){
+ #study.fields-study .lesson-topline .lesson-next{width:auto;min-width:0;flex:0 0 auto;margin-left:auto}
+ #study.fields-study .lesson-topline .lesson-locator{white-space:nowrap;display:block;min-width:0}
+ #study.fields-study .lesson-writing-body{min-height:0}
+ #study.fields-study .lesson-writing-number{padding-top:0}
+ #study.fields-study .lesson-controls button.lesson-full{grid-column:auto}
+ #study.fields-study .lesson-controls .lesson-answer-button[hidden]{display:none}
+ #study.fields-study .lesson-visual{max-width:720px}
+ #study.fields-study .lesson-problem .lesson-title{flex-wrap:nowrap}
+}
+@media screen and (orientation:landscape) and (min-width:560px) and (max-width:1100px){
+ #study.fields-study .lesson-writing-note{word-break:normal}
+ #study.fields-study .lesson-writing-row{padding-block:3px}
+}
+@media screen and (orientation:landscape) and (min-width:560px) and (max-height:480px){
+ #study.fields-study .lesson-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #study.fields-study .lesson-controls button:not([hidden]){font-size:11px;padding-inline:0;letter-spacing:-.04em}
+ #study.fields-study .lesson-controls .lesson-full{grid-column:span 2}
+ #study.fields-study .lesson-writing-note{font-size:15px;line-height:1.19}
+ #study.fields-study .lesson-writing-row{padding-block:2px}
+ #study.fields-study .lesson-write-space{padding-block:0}
+ #study.fields-study .lesson-help{padding:6px 8px}
+}
