@@ -15,12 +15,14 @@
 <link rel="stylesheet" href="./batch.css">
 <link rel="stylesheet" href="./fields.css?v=ink1">
 <link rel="stylesheet" href="./portal.css?v=hub1">
-<script type="module" src="./portal.js?v=ink1"></script>
+<link rel="stylesheet" href="./map-intro.css?v=books1">
+<link rel="stylesheet" href="./book-bank.css?v=peek1">
+<script type="module" src="./portal.js?v=peek1"></script>
 </head>
 <body>
 <header class="toolbar">
 <a class="brand" href="#home" aria-label="GMAP 첫 화면"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path fill="#ffd95f" d="M0 20A20 20 0 0 1 20 0h20v20a20 20 0 0 1-20 20H0Z"/><path fill="#142d36" d="M8 11q6-1 11 3v16q-5-4-11-3zm24 0q-6-1-11 3v16q5-4 11-3z"/></svg>GMAP <span>사고력 지도</span></a>
-<nav><a hidden id="advisor-link" href="#olympiad/1">1과정 홈</a><a hidden href="#chapters" id="course-link">단원별 문제</a><a href="#fields" id="fields-link" hidden>상·중·하 선택</a><a href="#lab/coins" id="lab-link" hidden>개념 익히기</a><a href="#bank" id="search-link"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>통합 문제은행</a><small id="mode"></small></nav>
+<nav><a hidden id="advisor-link" href="#olympiad/1">1과정 홈</a><a hidden href="#chapters" id="course-link">단원별 문제</a><a href="#fields" id="fields-link" hidden>상·중·하 선택</a><a href="#lab/coins" id="lab-link" hidden>개념 익히기</a><a href="#search" id="search-link"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>문제 찾기</a><small id="mode"></small></nav>
 </header>
 <main id="app" tabindex="-1"><p class="notice">교재를 불러오고 있어요.</p></main>
 <dialog id="map"></dialog>

@@ -1,3 +1,4 @@
+import {addIntro,routeArt} from './map-intro.js?v=books1';
 import {solutionAction} from './fields-cues.js';
 import {unitVideos,videoLinks} from './fields_videos.js';
 import {cover} from './covers.js';
@@ -15,30 +16,36 @@ export function banners(compact=false){
     </a>`).join('')}</nav>`;
 }
 export function fieldsHome(host){
-  host.innerHTML=`<section class="fb-showcase">
+  host.innerHTML=`<section class="fb-showcase">${routeArt()}
     <div class="fb-preview">
-      <div class="fb-film-title"><strong>독쌤과 미리 보기</strong><span>1분 28초</span></div>
+      <div class="fb-film-title"><strong>어디서부터 막혔을까요?</strong><span>40초</span></div>
       <div class="fb-player">
-        <video playsinline preload="none" poster="./fields-basic.jpg?v=music4" aria-label="필즈 베이직 소개 영상" src="./fields-basic.mp4?v=music4">
-          <track kind="captions" srclang="ko" label="한국어" src="./fields-basic.ko.vtt">
+        <video playsinline preload="none" poster="./fields-basic.jpg?v=spot2" aria-label="필즈 베이직 소개 영상" src="./fields-basic.mp4?v=spot2">
+          <track kind="captions" srclang="ko" label="한국어" src="./fields-basic.ko.vtt?v=spot2">
         </video>
         <button class="fb-intro-open" type="button" aria-label="필즈 베이직 소개 영상 재생">▶</button>
       </div>
       <div class="fb-film-links">
-        <button data-at="10">그림 판서</button><button data-at="32.5">유사문제</button><button data-at="54.5">계통도</button>
-        <a href="./fields-basic.mp4?v=music4" download="필즈 베이직 소개.mp4">↓ 영상 저장</a>
+        <button data-at="6.5">계통맵</button><button data-at="23">손필기</button><button data-at="26">문제은행</button>
+        <a href="./fields-basic.mp4?v=spot2" download="필즈 베이직 소개.mp4">↓ 영상 저장</a>
       </div>
+      <button class="fb-intro-jump" type="button">계통맵으로 진단해 보기  ↓</button>
     </div>
     <div class="fb-bookshelf">
       <a class="hub-back" href="#series/fields">← 필즈 전체 과정</a>
       <h1>필즈 베이직 <em>어드바이저</em></h1>
-      <p>그림 위에 펼쳐지는 독쌤의 손글씨 풀이를 보고<br>비슷한 문제로 한 번 더 연습해 보세요.</p>
+      <p>막힌 문제에서 어떤 개념을 놓쳤을까요?<br>사고력 계통맵으로 짚어 보고, 필요한 문제만 골라 연습하세요.</p>
       <nav aria-label="필즈 베이직 교재 선택">${volumes.map(v=>`<a class="fb-${v.slug}" href="#fields/${v.slug}" aria-label="필즈 베이직 ${v.label}">
         ${cover(v.art)}<strong>${v.label}</strong><span>${v.areas.join(' · ')}</span><small>${fieldsRows.filter(r=>r.volume===v.slug).length}문항</small><b aria-hidden="true">→</b>
       </a>`).join('')}</nav>
-      <a class="fb-bank" href="#bank">통합 문제은행에서 시험지 만들기 ↗</a>
+      <a class="fb-bank" href="#bank/fields">필즈 베이직 문제은행 ↗</a>
     </div>
   </section>`;
+  addIntro(host);
+  host.querySelector('.fb-intro-jump').onclick=()=>{
+    film.pause();
+    host.querySelector('.gm-intro').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  };
   const film=host.querySelector('video'),start=host.querySelector('.fb-intro-open');
   const chapters=[...host.querySelectorAll('[data-at]')];
   function play(at){
@@ -52,7 +59,7 @@ export function fieldsHome(host){
   for(const button of chapters)button.onclick=()=>play(Number(button.dataset.at));
   film.ontimeupdate=()=>{
     const active=chapters.findLast(button=>film.currentTime>=Number(button.dataset.at));
-    for(const button of chapters)button.classList.toggle('is-here',film.currentTime<81.5&&active===button);
+    for(const button of chapters)button.classList.toggle('is-here',film.currentTime<34.5&&active===button);
   };
 }
 export function fieldsBook(host,vol,rows,chapter,esc){

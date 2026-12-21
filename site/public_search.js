@@ -77,7 +77,7 @@ function parse(query) {
   return {books, chapter, page, section, number, words, reasons};
 }
 
-export function search(query, rows) {
+export function search(query, rows, limit = 80) {
   const {books, chapter, page, section, number, words, reasons} = parse(query);
   if (!words.length && !reasons.length) return [];
   const {entries, weights} = indexFor(rows);
@@ -121,7 +121,7 @@ export function search(query, rows) {
   }
   matches.sort((a, b) => b.score - a.score);
   const cutoff = (matches[0]?.score || 0) * .55;
-  return matches.slice(0, 80).filter(hit => hit.score >= cutoff)
+  return matches.slice(0, limit).filter(hit => hit.score >= cutoff)
     .map(({row, reason}) => ({...row, reason}));
 }
 

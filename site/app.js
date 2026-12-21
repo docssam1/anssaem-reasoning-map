@@ -1,20 +1,22 @@
+import {bookBank} from './book-bank.js?v=peek1';
+import {fieldsRows} from './fields_lessons.js';
 import {fieldsReader} from './fields-reader.js';
 import {attachPen} from './fields_pen.js';
 import {rowVideos} from './fields-cues.js';
-import {basicBook,rodsRow} from './fields_basic.js?v=volumes';
-import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=ink1';
+import {basicBook} from './fields_basic.js?v=volumes';
+import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=books1';
 import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
 import {materials,videoTab,hasMaterials} from './materials.js';
-import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=hub1';
+import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=books1';
 import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
 import {mountLesson} from './lesson.js?v=ink1';
 import {mountConnections} from './connections.js?v=docssam3';
-import {mountSelection} from './selection.js?v=fields1';
+import {mountSelection} from './selection.js?v=books1';
 import {mountMap} from './map.js?v=docssam3';
-import {batchPicker} from './batch.js?v=direct1';
+import {batchPicker} from './batch.js?v=books1';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -40,7 +42,7 @@ function api(path,body){
   return navigation.get(path);
 }
 async function request(path,body){
-  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=direct1')).request(path,body);
+  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=books1')).request(path,body);
   const headers={'X-Study':'1'};
   const args={headers};
   if(body!==undefined){
@@ -81,6 +83,7 @@ function watchPreview(){
     id=requestKey;
     clearTimeout(timer);
     timer=setTimeout(async()=>{
+      if(!panel.isConnected)return;
       try{
         const q=await api('/api/item?id='+k+(mode==='similar'?'&similar=1':''));
         if(!panel.isConnected||id!==requestKey)return;
@@ -158,9 +161,9 @@ function unit(b,rows,solve=false){
     if(!playable.length)listHost.append(Object.assign(document.createElement('p'),{className:'course-unit-empty',textContent:'아직 열 수 있는 문항이 없어요.'}));
     batch.refresh();selection?.refresh?.();return;
 }
-function search(query,course,bank=false){
-  const title=bank?'통합 문제은행':'문제 찾기';
-  app.innerHTML='<section class="page">'+crumbs([title])+'<h1>'+title+'</h1><form class="find"><label for="query">책·권·단원·쪽수·문항 번호 또는 문제 문장</label><div><input id="query" type="search" required maxlength="2400" placeholder="1031 입문 A 2단원 2번" value="'+esc(query)+'"><button>찾기</button><label class="photo">사진 파일<input id="photo-file" type="file" accept="image/*"></label><label class="photo photo-camera">카메라 촬영<input id="photo-camera" type="file" accept="image/*" capture="environment"></label></div></form><div id="results" aria-live="polite"></div></section>';
+function search(query){
+  const title='문제 찾기';
+  app.innerHTML='<section class="page">'+crumbs([title])+'<h1>'+title+'</h1><form class="find"><label for="query">책·권·단원·쪽수·문항 번호 또는 문제 문장</label><div><input id="query" type="search" required maxlength="2400" placeholder="예) 필즈 베이직 상 2단원 대표문제 2" value="'+esc(query)+'"><button>찾기</button><label class="photo">사진 파일<input id="photo-file" type="file" accept="image/*"></label><label class="photo photo-camera">카메라 촬영<input id="photo-camera" type="file" accept="image/*" capture="environment"></label></div></form><div id="results" aria-live="polite"></div></section>';
   const form=app.querySelector('form'),input=form.querySelector('#query'),out=app.querySelector('#results');
   let seq=0;
   async function find(){
@@ -171,17 +174,7 @@ function search(query,course,bank=false){
       const rows=await api('/api/find',{query:term});
       if(rev!==seq||!out.isConnected)return;
       out.innerHTML=rows.length?wrap('가까운 후보 '+rows.length+'개를 보여 드려요. 책과 문제 번호를 확인해 주세요.')+collection(rows):wrap('찾은 문제가 없어요. 책 이름이나 단원·쪽수를 바꿔 보세요.');
-      out.querySelectorAll('[data-preview]').forEach((a,i)=>{
-        const row=rows[i];
-        if(!row) return;
-        const wrapRow=document.createElement('div');wrapRow.className='batch-search';
-        const b=document.createElement('button');b.className='search-pick';b.type='button';
-        if(row.bid===course.id||basicVolume(row.id)){b.textContent='유사문제 담기';batch.bind(b,row)}
-        else if((row.original||row.id===rodsRow.id)&&row.play){b.textContent='문제지에 담기';selection?.add(b,row,'main')}
-        else return;
-        a.replaceWith(wrapRow);wrapRow.append(b,a);
-      });
-      batch.refresh();watchPreview();
+      watchPreview();
     }catch(e){out.textContent=e.message}
   }
   form.onsubmit=e=>{e.preventDefault();find()};
@@ -239,7 +232,7 @@ async function question(id,mode,token){
   const unitRoute='unit/'+r.bid+'/'+r.uid, isCourse1=r.book===activeCourse&&r.play===true;
   const guided=mode==='lesson'&&isCourse1&&item.review&&hasMaterials(+r.chapter)&&['핵심문제','유제'].includes(r.section);
   const conceptPage='lab/'+concepts.find(t=>t.chapter===+r.chapter)?.slug;
-  const goBack=()=>{if(guided){location.hash=conceptPage;return}if(r.book!==activeCourse){if(history.state?.fromCourse)history.back();else {const last=readLast();location.replace(last?.id?'#q/'+last.id+(last.mode?'/'+last.mode:''):'#chapters')}return}if(mode==='solve'){location.hash=unitRoute+'/solve';return}if(practice){location.hash='q/'+id;return}if(previous==='search'&&app._search){location.hash='search'}else location.hash=unitRoute};
+  const goBack=()=>{if(previous==='bank'&&isCourse1){location.hash='bank/olympiad';return}if(guided){location.hash=conceptPage;return}if(r.book!==activeCourse){if(previous==='search'){location.hash='search';return}if(history.state?.fromCourse)history.back();else {const last=readLast();location.replace(last?.id?'#q/'+last.id+(last.mode?'/'+last.mode:''):'#chapters')}return}if(mode==='solve'){location.hash=unitRoute+'/solve';return}if(practice){location.hash='q/'+id;return}if(previous==='search'&&app._search){location.hash='search'}else location.hash=unitRoute};
   const volume=basicVolume(id);
   if(volume&&!practice&&!similar&&!example){
     const rows=await volumeRows(volume,api);
@@ -253,7 +246,8 @@ async function question(id,mode,token){
     removePlayer=mountLesson(app.firstElementChild,item,{api,speakerFactory:inkSpeaker,playOnLoad:mode==='play',reviewInk:true,add:selection.add,
       next:()=>{if(next)location.hash='q/'+next.id},
       back:()=>{
-        if(previous==='bank'||previous==='search')location.hash=previous;
+        if(previous==='bank')location.hash='bank/fields';
+        else if(previous==='search')location.hash='search';
         else if(fromOlympiad)history.back();
         else location.hash='fields/'+volume+'/'+r.chapter;
       }});
@@ -312,10 +306,18 @@ async function question(id,mode,token){
     }
     if((mode==='solve'||guided)&&item.review)app.querySelector('.lesson-tab:nth-child(2)')?.click();
     const removeConnections=mountConnections(app.querySelector('#connections-panel'),item,{api,bookTrail,add:(button,row,mode)=>selection?.add(button,row,mode),showMap:()=>showMap(r,null,r.probeType||r.tids?.[0]),openQuestion:(candidate,kind='main')=>{location.hash='q/'+candidate.id+(kind==='main'?'':'/'+kind)}});
-    const removeLesson=removePlayer;removePlayer=()=>{removeLesson?.();removeConnections?.();}; return;
+    const removeLesson=removePlayer;removePlayer=()=>{removeLesson?.();removeConnections?.();};
+    if(mode==='map'){
+      history.replaceState(history.state,'','#q/'+id);
+      await showMap(r,null);
+    }
+    return;
   }
   app.innerHTML='<section id="study"></section>';
   if(r.linkedBook){
+    batch.useBook('search');
+    selection.useBook('search','연결 교재');
+    batch.refresh();selection.refresh();
     if(lastCourseId && !history.state?.fromCourse)history.replaceState({fromCourse:lastCourseId},'');
     lastCourseId=null;
     removePlayer=mountPlayer(app.firstElementChild,item,{api,back:goBack,add:selection?.add,switchQuestion:swap=>{
@@ -342,7 +344,7 @@ export function leave(){
   dismiss();
   if(typeof removePlayer==='function')removePlayer();
   removePlayer=null;
-  if((lastPage==='search'||lastPage==='bank')&&app.querySelector('#query'))app._search=app.querySelector('#query').value;
+  if(lastPage==='search'&&app.querySelector('#query'))app._search=app.querySelector('#query').value;
 }
 export async function render(){
   leave();
@@ -351,9 +353,13 @@ export async function render(){
   if(path!=='q')lastCourseId=null;
   if(path!=='q'||lastPage!=='q')previous=lastPage;
   lastPage=path;
-  const fields=path==='fields'||(path==='q'&&!!basicVolume(a));
-  const olympiad=!fields&&['olympiad','chapters','solutions','unit','advisor','q','lab'].includes(path);
-  const title=fields?'필즈 베이직 어드바이저':olympiad?activeCourse:'통합 문제은행';
+  if(path==='bank'&&!['fields','olympiad'].includes(a)){location.replace('#search');return}
+  const grouped=['bank','variants','paper'].includes(path);
+  const fields=path==='fields'||(path==='q'&&!!basicVolume(a))||(grouped&&a==='fields');
+  const olympiad=!fields&&(grouped?a==='olympiad':['olympiad','chapters','solutions','unit','advisor','q','lab'].includes(path));
+  const scope=fields?'fields':olympiad?'olympiad':'search';
+  const bankTitle=fields?'필즈 베이직 문제은행':olympiad?activeCourse+' 문제은행':'문제 찾기';
+  const title=grouped?bankTitle:fields?'필즈 베이직 어드바이저':olympiad?activeCourse:'문제 찾기';
   document.querySelector('#advisor-link').hidden=!olympiad||path==='olympiad';
   document.querySelector('#course-link').hidden=!olympiad;
   document.querySelector('#fields-link').hidden=!fields;
@@ -369,7 +375,7 @@ export async function render(){
   document.body.classList.toggle('library-route',libraryRoute);
   if(path==='shelf'){location.replace('#home');return}
   document.body.classList.toggle('studying',path==='q');
-  document.querySelector('#search-link').classList.toggle('active',path==='search'||path==='bank');
+  document.querySelector('#search-link').classList.toggle('active',path==='search');
   app.innerHTML='<div class="route-progress" role="status" aria-label="불러오는 중"></div>';
   window.scrollTo(0,0);
   try{
@@ -384,6 +390,8 @@ export async function render(){
       batch=batchPicker(api,shelf.books[0]);
       document.querySelector('#mode').textContent=shelf.review&&!shelf.public?'교사용 미리보기':'';
     }
+    batch.useBook(scope);
+    selection.useBook(scope,bankTitle,activeCourse);
     batch.refresh();selection.refresh();
     if(['unit','q','paper','search','bank','book','fields','lab','variants'].includes(path) && shelf.hasIllustrations && !window.providerCSS){
       window.providerCSS=await (illustrations??=api('/api/illustrations').finally(()=>{illustrations=null}));
@@ -428,7 +436,12 @@ export async function render(){
       const rows=await api('/api/rows?id='+b);
       if(rev===epoch)unit(course,rows.filter(row=>row.bid===course.id),view==='solve'&&shelf.review);
     }
-    else if(path==='search'||path==='bank')search(app._search||'',course,path==='bank');
+    else if(path==='bank'){
+      const rows=fields?fieldsRows:await api('/api/bank?id='+course.id);
+      if(rev!==epoch)return;
+      removePlayer=bookBank(app,{scope,title:bankTitle,rows,volumes,batch,selection,api,esc});
+    }
+    else if(path==='search')search(app._search||'');
     else if(path==='q')await question(a,b,rev);
     else location.replace('#home');
   }catch(e){if(rev!==epoch)return;app.innerHTML='<div class="page">'+wrap(e.message)+tag('첫 화면으로','home')+'</div>'}

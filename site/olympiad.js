@@ -16,7 +16,7 @@ export function landing(host,course,units,last,review,library={families:[]}){
       <div class="gmap-trace"><svg viewBox="0 0 320 232" aria-hidden="true"><path fill="none" stroke="#178875" stroke-width="4" stroke-dasharray="6 6" d="M25 166Q-5 28 122 65T283 30M161 105Q179 195 290 184"/><circle cx="26" cy="164" r="13" fill="#ffcc46"/><path d="M252 49l18-31 18 31z" fill="#f77758"/><rect x="269" y="163" width="32" height="32" rx="5" fill="#639eef" transform="rotate(18 285 179)"/></svg><img src="./docssam.webp" alt="엄지손가락을 든 독쌤"></div></header>
     <div class="gmap-home-actions">
       <a class="gmap-start" href="#chapters"><strong>단원별 문제</strong><span>${chapterCount}개 단원 · ${course.play}문항</span><b>교재 열기 <i aria-hidden="true">↗</i></b></a>
-      <a class="gmap-bank" href="#bank"><small>통합 문제은행</small><strong>교재와 문항 찾기</strong><span>책·권·단원·쪽수·문항으로 검색</span><b>문제은행 열기 <i aria-hidden="true">↗</i></b></a>
+      <a class="gmap-bank" href="#bank/olympiad"><small>1과정 문제은행</small><strong>3% 올림피아드 1과정 문제은행</strong><span>단원별로 문제를 골라 보세요</span><b>시험지 만들기 <i aria-hidden="true">↗</i></b></a>
     </div>
     ${last?.bid===course.id&&/^[a-f0-9]{18}$/.test(last.id)?`<a class="gmap-resume" href="#q/${last.id}${/^(similar|example|(easy|same|hard)-[0-2])$/.test(last.mode)?'/'+last.mode:''}">이어서 보기　${last.label} →</a>`:''}
     <section class="gmap-tour" aria-label="GMap 소개 영상">

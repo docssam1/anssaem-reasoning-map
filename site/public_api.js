@@ -24,6 +24,11 @@ async function read(path,body){
   if(route==='/api/library')return load('library');
   if(route==='/api/illustrations')return load('illustrations');
   if(route==='/api/photo')return {query:await recognize(body)};
+  if(route==='/api/bank'){
+    const {shelf}=await load('home');
+    if(id!==shelf.books[0].id)return missing();
+    return (await load('search')).filter(row=>row.bid===id && row.play);
+  }
   if(route==='/api/find'){
     searchable ??= [...fieldsRows,...(await load('search')).filter(r=>!fieldsById.has(r.id))];
     return search(body.query,searchable);
