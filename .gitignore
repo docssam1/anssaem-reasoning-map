@@ -7,3 +7,16 @@ data/
 *.tsv
 *.pdf
 *.zip
+# Book-specific content is delivered alongside the Pages learning data.
+site/assets/basic/
+site/fields_full_data.js
+site/fields_ancient.js
+site/fields_ancient_board.js
+site/fields_basic.js
+site/fields_board.js
+site/fields_digits.js
+site/fields_digits_board.js
+site/fields_lessons.js
+site/fields_notes.js
+site/fields_parity.js
+site/fields_videos.js

@@ -1,4 +1,5 @@
-import {drawVisual} from './visual.js';
+import {practiceKind} from './fields_bank.js';
+import {drawVisual} from './visual.js?v=fb463';
 
 const el=(tag,cls='',value='')=>{
   const n=document.createElement(tag);
@@ -11,7 +12,7 @@ const btn=(label,fn,cls='')=>{
 };
 const seed=()=>Array.from(crypto.getRandomValues(new Uint8Array(8)),x=>x.toString(16).padStart(2,'0')).join('');
 const answer=a=>Array.isArray(a)?a.join(', '):a && typeof a==='object'?Object.entries(a).map(([k,v])=>k+' '+answer(v)).join(', '):String(a);
-const where=r=>[r.chapter && r.chapter+'단원',r.page+'쪽',r.number].filter(Boolean).join(' · ');
+const where=r=>[r.code&&r.book,r.chapter && r.chapter+'단원',r.page+'쪽',r.number].filter(Boolean).join(' · ');
 
 export function batchPicker(api,course){
   const chosen=new Map(),seen=new Map();
@@ -45,7 +46,8 @@ export function batchPicker(api,course){
   settings.append(form);document.body.append(settings);
   function total(){
     const n=Number(form.elements.copies.value);
-    summary.textContent='선택한 '+chosen.size+'문제 × '+n+'개씩';
+    const practice=[...chosen.values()].filter(e=>practiceKind(e.row)==='단원 연습').length;
+    summary.textContent=practice?[chosen.size>practice?'유사문제 '+(chosen.size-practice)*n+'개':'','단원 연습 '+practice*n+'개'].filter(Boolean).join(' · '):'선택한 '+chosen.size+'문제 × '+n+'개씩';
     submit.textContent='총 '+chosen.size*n+'문제 만들기';
   }
   form.onchange=total;
@@ -68,6 +70,8 @@ export function batchPicker(api,course){
     dock.hidden=!chosen.size||paper;
     document.body.classList.toggle('batch-active',!dock.hidden);
     count.textContent=chosen.size+'문제 선택';
+    const practice=[...chosen.values()].filter(e=>practiceKind(e.row)==='단원 연습').length;
+    open.textContent=heading.textContent=practice?(practice===chosen.size?'단원 연습 만들기':'연습문제 만들기'):'유사문제 만들기';
     status.textContent=chosen.size===20?'한 번에 20개까지 선택할 수 있어요.':'';
     const ids=[...chosen.keys()];
     for(const b of document.querySelectorAll('[data-pick]')){
@@ -78,6 +82,7 @@ export function batchPicker(api,course){
     }
   }
   function bind(b,row){
+    if(practiceKind(row)==='단원 연습')b.textContent=b.textContent.replace('유사문제','단원 연습');
     b.dataset.pick=row.id;
     b.prepend(el('span','pick-order'));
     b.onclick=()=>{
@@ -162,7 +167,7 @@ export function batchPicker(api,course){
       const box=el('section','worksheet-question');
       box.dataset.ref=data.ref;
       const head=el('div','worksheet-qhead');
-      head.append(el('strong','worksheet-qnumber',(i+1)+'.'),el('small','worksheet-locator',where(row)+' · 유사문제'));
+      head.append(el('strong','worksheet-qnumber',(i+1)+'.'),el('small','worksheet-locator',where(row)+' · '+(data.kind==='단원 연습'?'단원 연습':'유사문제')));
       if(!teacher&&data.canSwap){
         const b=btn('바꾸기 ↻',()=>swap(entry,b),'swap');b.setAttribute('aria-label',(i+1)+'번 문제 바꾸기');head.append(b);
       }
@@ -204,7 +209,9 @@ export function batchPicker(api,course){
         teacher=key;
         const paper=el('article','worksheet-paper '+(teacher?'is-teacher':'is-student'));
         const head=el('header','worksheet-head');
-        head.append(el('div','worksheet-title',teacher?'정답과 풀이':'사고력 수학 · 유사문제'),el('p','worksheet-subtitle',course.name+' · '+levels[level]+' · '+entries.length+'문제'));
+        const practice=entries.filter(e=>e.data.kind==='단원 연습').length;
+        const title=practice?(practice===entries.length?'단원 연습':'연습문제'):'유사문제';
+        head.append(el('div','worksheet-title',teacher?'정답과 풀이':'사고력 수학 · '+title),el('p','worksheet-subtitle',[...new Set(sources.map(e=>e.row.code?e.row.book:course.name))].join(' / ')+' · '+levels[level]+' · '+entries.length+'문제'));
         if(!teacher)head.append(el('div','worksheet-student-line','이름 ____________________　 날짜 ____________'));
         paper.append(head,...entries.map(question));output.replaceChildren(paper);
         toggle.textContent=teacher?'학생용 문제지':'교사용 풀이';

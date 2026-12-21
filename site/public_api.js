@@ -1,7 +1,10 @@
 // Public, read-only snapshot. A linked exercise can be previewed and printed,
 // but it cannot become a course, a search result or a generation source.
 import {variants} from './public_variants.js?v=number1';
-import {search, recognize} from './public_search.js';
+import {search, recognize} from './public_search.js?v=volumes';
+import {fieldsRows,fieldsById,fieldData} from './fields_lessons.js';
+import {fieldPool} from './fields_bank.js';
+let searchable;
 
 const memo = new Map();
 const identifier = /^[0-9a-f]{18}$/;
@@ -21,10 +24,19 @@ async function read(path,body){
   if(route==='/api/library')return load('library');
   if(route==='/api/illustrations')return load('illustrations');
   if(route==='/api/photo')return {query:await recognize(body)};
-  if(route==='/api/find')return search(body.query,await load('search'));
-  if(route==='/api/variants')return variants(body,k=>load('variants/'+k),k=>load('q/'+k));
+  if(route==='/api/find'){
+    searchable ??= [...fieldsRows,...(await load('search')).filter(r=>!fieldsById.has(r.id))];
+    return search(body.query,searchable);
+  }
+  if(route==='/api/variants')return variants(body,k=>fieldsById.has(k)?fieldPool(fieldsById.get(k),body.level):load('variants/'+k),k=>load('q/'+k));
   if(!identifier.test(id))return missing();
   if(route==='/api/book')return load('book/'+id);
+  const field=fieldsById.get(id);
+  if(field && !['similar','practice','example'].some(k=>params.has(k)) && ['/api/item','/api/lesson','/api/teacher-key'].includes(route)){
+    const row=route==='/api/item'&&field.volume==='upper'&&!id.startsWith('fb')?
+      {...(await load('q/'+id)).row,...field}:field;
+    return fieldData(route,row);
+  }
   if(route==='/api/units'){
     const {shelf,units}=await load('home');
     return id===shelf.books[0].id?units:missing();
