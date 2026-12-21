@@ -250,3 +250,22 @@
   .gmap-home .gmap-home-hero{justify-content:center;text-align:center;padding-inline:3px}
   .gmap-home-actions strong,.gmap-home-actions .gmap-bank small{font-size:15px}
 }
+
+/* Keep the two books reachable without increasing the landscape home height. */
+@media screen {
+  .fields-study.lesson .lesson-visual{max-width:670px}
+  .toolbar nav{gap:clamp(12px,2vw,26px)}
+  .toolbar nav a{white-space:nowrap}
+  .toolbar nav #mode:empty{display:none}
+}
+@media screen and (max-width:960px){.toolbar .brand span{display:none}}
+@media screen and (max-width:700px){
+  .toolbar nav{gap:2.5vw;font-size:clamp(11px,3vw,14px)}
+  .toolbar #search-link svg{display:none}
+  body:has(.gmap-home) .toolbar nav{font-size:clamp(11px,2.5vw,14px);gap:2vw}
+}
+@media screen and (max-width:380px){.toolbar nav{font-size:10.5px;gap:1.75vw}}
+@media screen and (orientation:portrait) and (max-width:700px){
+  body.home .toolbar{height:auto;padding-bottom:4px}
+}
+.gmap-book-page .fields-linked{font-size:15px;color:var(--green);margin:22px 0 0;padding:10px 14px;background:#eff9f6;border-radius:8px}

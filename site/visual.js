@@ -1,4 +1,4 @@
-const HTML_TAGS = new Set(`div span p b strong i em small sup sub br hr ul ol li table caption thead tbody tr td th figure figcaption section article header footer label dl dt dd blockquote code pre style math mrow mi mn mo mtext mfrac msqrt mroot msub msup msubsup munderover mover munder mtable mtr mtd mfenced menclose semantics annotation svg g defs marker circle line ellipse rect polygon polyline path text tspan title desc use clippath mask pattern lineargradient radialgradient stop`.split(/\s+/));
+const HTML_TAGS = new Set(`div span p b strong i em small sup sub br hr ul ol li table caption thead tbody tr td th figure figcaption section article header footer label dl dt dd blockquote code pre style math mrow mi mn mo mtext mfrac msqrt mroot msub msup msubsup munderover mover munder mtable mtr mtd mfenced menclose semantics annotation svg g defs marker circle line ellipse rect polygon polyline path text tspan title desc use image clippath mask pattern lineargradient radialgradient stop`.split(/\s+/));
 const ATTRS = new Set(`viewbox preserveaspectratio role aria-label aria-hidden class width height x y dx dy r rx ry cx cy x1 x2 y1 y2 d points fill stroke stroke-width stroke-linecap stroke-dasharray stroke-linejoin stroke-opacity stroke-dashoffset opacity fill-opacity fill-rule transform font-size font-family font-weight font-style text-anchor dominant-baseline alignment-baseline paint-order vector-effect clip-path mask marker-start marker-end marker-mid markerwidth markerheight markerunits refx refy orient gradientunits gradienttransform offset stop-color stop-opacity patternunits colspan rowspan cellpadding cellspacing scope open start reversed value type name for mathvariant mathsize mathcolor mathbackground display stretchy fence separator accent notation lspace rspace linethickness bevelled scriptlevel`.split(/\s+/));
 const IDREF_ATTRS = new Set(['for', 'aria-labelledby', 'aria-describedby']);
 const URL_ATTRS = new Set(['fill', 'stroke', 'clip-path', 'mask', 'marker-start', 'marker-end', 'marker-mid']);
@@ -62,6 +62,10 @@ function sanitize(markup) {
 
   for (const node of template.content.querySelectorAll('*')) {
     const tag = node.localName.toLowerCase();
+    if (tag==='image' && (node.namespaceURI!=='http://www.w3.org/2000/svg' || !/^\.\/assets\/basic\/[uml]\d{1,3}[ab][01]k?\.svg$/.test(node.getAttribute('href')||''))) {
+      node.remove();
+      continue;
+    }
     if (!HTML_TAGS.has(tag)) {
       node.remove();
       continue;
@@ -69,6 +73,7 @@ function sanitize(markup) {
     for (const attr of [...node.attributes]) {
       const key = attr.name.toLowerCase();
       const value = attr.value.trim();
+      if (tag==='image' && key==='href') continue;
       if (key === 'id') {
         if (!ids.has(value)) node.removeAttribute(attr.name);
       } else if (key === 'style') {

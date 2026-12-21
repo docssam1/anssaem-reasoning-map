@@ -1,4 +1,4 @@
-import { drawVisual } from './visual.js';
+import { drawVisual } from './visual.js?v=fb463';
 import { mountWorksheet, sourceLabel } from './worksheet.js';
 
 const el = (tag, cls = '', text) => {
@@ -69,7 +69,7 @@ export function mountSelection({ api, review = false } = {}) {
     const page = el('section', 'page selection-page');
     const header = el('header', 'selection-header');
     const back = el('button', 'selection-back', '← 돌아가기'); back.type = 'button'; back.addEventListener('click', () => history.back());
-    header.append(back, el('p', 'selection-eyebrow', '3% 올림피아드 1과정'), el('h1', '', '선택한 문항'));
+    header.append(back, el('p', 'selection-eyebrow', 'GMap 통합 문제은행'), el('h1', '', '선택한 문항'));
     header.append(el('p', 'selection-description', '교재 문항과 유형 연습을 골라 한 장의 문제지로 구성해 보세요.'));
     page.append(header);
     const list = el('ol', 'selection-list');

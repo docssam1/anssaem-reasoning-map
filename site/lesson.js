@@ -1,4 +1,4 @@
-import {drawVisual} from './visual.js';
+import {drawVisual} from './visual.js?v=fb463';
 
 const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n};
 const btn=(label,cls='lesson-button')=>{const b=el('button',cls,label);b.type='button';return b};
@@ -101,6 +101,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
   const board=el('div','lesson-board');board.setAttribute('aria-live','polite');board.setAttribute('aria-label','손글씨 수학 풀이');
   const caption=el('p','lesson-caption','풀이를 준비했어요. 재생을 누르면 시작합니다.');
   const controls=el('div','lesson-controls');const play=btn('▶ 재생','lesson-primary'),replay=btn('↻ 다시 보기'),speedBtn=btn('속도 1×'),full=btn('전체 풀이 보기'),answerButton=btn('정답 보기','lesson-answer-button');answerButton.hidden=true;controls.append(play,replay,speedBtn,full,answerButton);
+  full.classList.add('lesson-full');
   const advance=btn('한 단계씩','lesson-advance');
   controls.insertBefore(advance,full);
   advance.onclick=()=>{
@@ -142,7 +143,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
   function clearTextMarks(){if(visualHost)visualHost.hidden=false;promptNode.replaceChildren(document.createTextNode(prompt));}
   function drawTextMarks(step,anchors){
     promptNode.replaceChildren();const marks=groundedAnchors(prompt,step,anchors);if(!marks.length){promptNode.append(document.createTextNode(prompt));return}let cursor=0;
-    for(const m of marks){promptNode.append(document.createTextNode(prompt.slice(cursor,m.start)));const span=el('span',`lesson-anchor lesson-anchor-${m.shape}`,prompt.slice(m.start,m.end));span.classList.add('is-marking');promptNode.append(span);cursor=m.end}
+    for(const m of marks){if(m.start<cursor)continue;promptNode.append(document.createTextNode(prompt.slice(cursor,m.start)));const span=el('span',`lesson-anchor lesson-anchor-${m.shape}`,prompt.slice(m.start,m.end));span.classList.add('is-marking');promptNode.append(span);cursor=m.end}
     promptNode.append(document.createTextNode(prompt.slice(cursor)));
   }
   // These annotations are only enabled by the verified illustration.
@@ -154,7 +155,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
     const inline=stage?.onProblem && stage.figure;
     if(!svg || similar || practice || solutionMode==='table')return;
     if(!marks.length && !inline && (stage?.figure || !item.review))return;
-    if(!visualHost.shadowRoot.querySelector('#lesson-print-ink')){
+    if(!lessonData.fields&&!visualHost.shadowRoot.querySelector('#lesson-print-ink')){
       const style=el('style');
       style.id='lesson-print-ink';
       style.textContent='@media print{.lesson-mark-overlay{display:none!important}}';
@@ -172,6 +173,15 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
       const drawn=scratch.shadowRoot.querySelector('svg');
       const ink=drawn?.lastElementChild;
       if(ink?.localName==='g')angleOverlay.append(ink);
+      const arm=angleOverlay.querySelector('.fields-turn');
+      if(arm){
+        arm.setAttribute('opacity','0');
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          arm.style.transformOrigin='80px 48px';
+          arm.style.transformBox='view-box';
+          arm.animate([{transform:'rotate(0deg)',opacity:1},{transform:'rotate(90deg)',opacity:1,offset:.78},{transform:'rotate(90deg)',opacity:0}],{duration:1450/speed,easing:'ease-in-out'});
+        }
+      }
       if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
         const previous=visible.at(-2)?.figure || '';
         const skip=(previous.match(/<text[ >]/g)||[]).length-(item.visual.match(/<text[ >]/g)||[]).length;
@@ -312,7 +322,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
       }
     }
     lines.forEach((step,i)=>{
-      const formulas=step.math?[step.math]:mathLines(step);
+      const formulas=lessonData.fields?[]:step.math?[step.math]:mathLines(step);
       const rowEl=el('div','lesson-writing-row'),body=el('div','lesson-writing-body');
       if(reviewInk && step.figure){
         rowEl.setAttribute('role','button');rowEl.tabIndex=0;
@@ -344,7 +354,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
   function paintStep(idx,animate=true,{mark=animate,keep=0}={}){
     board.replaceChildren();if(!steps.length){board.append(el('p','lesson-empty','풀이를 재생할 수 있도록 준비 중이에요.'));return;}stepIndex=idx;
     const visible=idx<0?[]:steps.slice(0,Math.min(idx+1,steps.length));visible.forEach((line,i)=>{const text=typeof line==='object'?String(line.text||''):String(line);const rowEl=el('div','lesson-solution-row'+(i===idx?' is-current':''));rowEl.append(el('span','lesson-solution-no',`${i+1}.`),el('p','lesson-solution-note',text));board.append(rowEl)});
-    clearTextMarks();clearFigureMark();renderWriting(keep?steps.slice(0,keep):visible,animate,idx);if(mark&&idx>=0){const step=steps[idx],text=typeof step==='object'?String(step.text||''):String(step);drawTextMarks(text,step?.anchors);drawFigureMark(visible,idx,animate)}
+    clearTextMarks();clearFigureMark();renderWriting(keep?steps.slice(0,keep):visible,animate,idx);if(mark&&idx>=0){const step=steps[idx],text=typeof step==='object'?String(step.text||''):String(step);drawTextMarks(text,lessonData?.fields?[...new Set(visible.flatMap(s=>s.anchors))]:step?.anchors);drawFigureMark(visible,idx,animate)}
     advance.textContent=idx>=steps.length-1?'첫 단계':'한 단계씩';answerButton.hidden=idx<steps.length-1;caption.textContent=idx<0?'재생하거나 한 단계씩 넘겨 보세요.':idx>=steps.length-1?'풀이가 끝났어요. 답을 확인해 보세요.':`풀이 ${idx+1} / ${steps.length}단계`;board.scrollTop=board.scrollHeight;
   }
   function halt(){playing=false;paused=false;clearTimeout(timer);board.classList.remove('is-paused');host.classList.remove('is-paused');play.textContent='▶ 재생';}
