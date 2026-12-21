@@ -23,9 +23,18 @@ export function attachPen(host){
     else paper.after(notes);
   }
   placeNotes();
+  // Keep the text answer outside the drawing surface so it cannot obscure a step.
+  const result=document.createElement('div');
+  result.className='fb-result';
+  result.setAttribute('role','status');
+  paper.after(result);
   const follow=new MutationObserver(()=>{
+    const answer=notes.querySelector('.lesson-answer .lesson-ink-line');
+    const value=answer?.getAttribute('aria-label')||'';
+    result.textContent=value;
+
     if(!wide.matches)return;
-    const current=notes.querySelector('.lesson-answer')||notes.querySelector('[aria-pressed=true]');
+    const current=notes.querySelector('[aria-pressed=true]');
     if(!current)return;
     const box=notes.getBoundingClientRect(),target=current.getBoundingClientRect();
     if(target.bottom>box.bottom)notes.scrollTop+=target.bottom-box.bottom;
