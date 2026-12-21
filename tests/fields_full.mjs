@@ -59,7 +59,35 @@ function matches(v){
   eq(sticks(v.solpic),answers[0].map(i=>digitMasks[i]));
   if(v.tier==='hard')eq(ans[3],total(sticks(v.solpic).map(size)));
 }
-function verify(v,u){
+function verify(v,u,code){
+  const parity=n=>n%2?'홀수':'짝수';
+  if(code==='m31b'){
+    const points=Array.from(v.solpic.matchAll(/<circle cx="(\d+)" cy="(\d+)"/g),m=>[+m[1],+m[2]]);
+    const path=v.solpic.match(/<path d="M([^"]+)"/)[1].split('L').map(x=>x.split(' ').map(Number));
+    eq(path.length,5);eq(points.length,10);eq(path[0],points.pop());
+    for(const [x,y] of points)assert(path.slice(1).some(([u,w],i)=>{
+      const [a,b]=path[i];
+      return (x-a)*(w-b)===(y-b)*(u-a)&&(x-a)*(x-u)<=0&&(y-b)*(y-w)<=0;
+    }));
+    if(v.tier==='hard')eq(path[4],nums(v.visual.match(/<rect x="\d+" y="\d+"/)[0]).map(n=>n+10));
+    if(v.tier==='easy')eq(v.visual.match(/<path d="M([^"]+)"/)[1],path.slice(0,2).map(p=>p.join(' ')).join('L'));
+    return;
+  }
+  if(code==='l21a'){
+    const [a,b=0]=nums(v.prompt);
+    eq(v.answer,v.tier==='easy'?parity(a-b):`⑴ ${parity(a-b-2)} ⑵ ${parity(a-b-1)}`);return;
+  }
+  if(code==='l27a'){
+    const values=nums(v.prompt),used=values.pop();
+    if(v.tier==='easy')values.pop();
+    eq(v.answer,parity(total(values.map(m=>new Date(2026,m,0).getDate()))-used));return;
+  }
+  if(code==='l96b'){
+    const known=total(nums(v.prompt));
+    if(v.tier==='easy')eq(v.answer,parity(known));
+    else eq(parity(known+(v.answer==='홀수'?1:2)),v.prompt.match(/합이 (홀수|짝수)/)[1]);
+    return;
+  }
   const {prompt:p,visual:s,answer:a}=v,t=texts(s),z=nums(p),ans=nums(a),e=v.tier==='easy',h=v.tier==='hard';
   if(s.includes('순서 정하기')){
     const fixed=p.includes('자리는');
@@ -173,7 +201,7 @@ for(const r of fieldsRows.filter(r=>entries[r.code])){
   }
   for(const tier of ['easy','same','hard'])for(const v of fieldPool(r,tier)){
     eq(v.kind,practiceKind(r));
-    try{if(v.family)checkNative(r.code,v);else if(focusedCodes.has(r.code))checkPractice(r.code,v);else verify(v,unit);count++}catch(err){console.error(r.code,v.ref,v.prompt,v.answer);throw err}
+    try{if(v.family)checkNative(r.code,v);else if(focusedCodes.has(r.code))checkPractice(r.code,v);else verify(v,unit,r.code);count++}catch(err){console.error(r.code,v.ref,v.prompt,v.answer);throw err}
   }
 }
 console.log('신규 문제은행 정답 검산',count);

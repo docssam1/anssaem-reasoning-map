@@ -53,8 +53,8 @@ function mathLines(step){
   return ops(text)===ops(equations.join('')) ? [...new Set(equations)] : [];
 }
 
-export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
-  let disposed=false,timer=0,stepIndex=-1,playing=false,speed=1,steps=[],lessonData=null,paused=false;
+export function mountLesson(host,item,{api,back,next,add,speakerFactory,playOnLoad=false,reviewInk=false}={}){
+  let speaker,disposed=false,timer=0,stepIndex=-1,playing=false,speed=1,steps=[],lessonData=null,paused=false;
   host.replaceChildren();host.classList.add('lesson');
   const row=item?.row||{}, similar=item?.similar===true, practice=typeof item?.practice==='string'?item.practice:'', rawPrompt=item?.prompt||'문항을 불러오지 못했어요.', prompt=item?.visual?rawPrompt.replace(/오른쪽 그림/g,'아래 그림'):rawPrompt;
   const practiceMatch=practice.match(/^(easy|same|hard)-([0-2])$/), practiceTitle=practiceMatch?({easy:'더 쉽게',same:'같은 난이도',hard:'더 어렵게'}[practiceMatch[1]]+' · 연습 '+(Number(practiceMatch[2])+1)):'';
@@ -100,7 +100,8 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
   const lectureLink=el('a','lesson-lecture-link','선생님 강의 보기 ↗');lectureLink.hidden=true;lectureLink.target='_blank';lectureLink.rel='noopener noreferrer';solvePane.append(lectureLink);
   const board=el('div','lesson-board');board.setAttribute('aria-live','polite');board.setAttribute('aria-label','손글씨 수학 풀이');
   const caption=el('p','lesson-caption','풀이를 준비했어요. 재생을 누르면 시작합니다.');
-  const controls=el('div','lesson-controls');const play=btn('▶ 재생','lesson-primary'),replay=btn('↻ 다시 보기'),speedBtn=btn('속도 1×'),full=btn('전체 풀이 보기'),answerButton=btn('정답 보기','lesson-answer-button');answerButton.hidden=true;controls.append(play,replay,speedBtn,full,answerButton);
+  const playLabel=host.classList.contains('fields-study')?'▶ 판서 재생':'▶ 재생';
+  const controls=el('div','lesson-controls');const play=btn(playLabel,'lesson-primary'),replay=btn('↻ 다시 보기'),speedBtn=btn('속도 1×'),full=btn('전체 풀이 보기'),answerButton=btn('정답 보기','lesson-answer-button');answerButton.hidden=true;controls.append(play,replay,speedBtn,full,answerButton);
   full.classList.add('lesson-full');
   const advance=btn('한 단계씩','lesson-advance');
   controls.insertBefore(advance,full);
@@ -109,6 +110,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
     halt();
     board.classList.remove('is-full');
     paintStep(stepIndex+1>=steps.length?0:stepIndex+1,true);
+    speakStep();
   };
   solvePane.append(board,caption,controls);
   const status=el('p','lesson-status');status.hidden=true;help.append(tabs,hintPane,solvePane,status);
@@ -123,7 +125,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
 
   let loadingLesson=false;
   let solutionMode='equation', equationSteps=[];
-  function selectTab(which){const solving=which==='solution';if(!solving){halt();clearTextMarks();clearFigureMark();stepIndex=-1;writeSpace.replaceChildren();board.replaceChildren();answerButton.hidden=true;play.textContent='▶ 재생'}hintPane.hidden=solving;solvePane.hidden=!solving;hintTab.classList.toggle('is-active',!solving);solveTab.classList.toggle('is-active',solving);hintTab.setAttribute('aria-pressed',String(!solving));solveTab.setAttribute('aria-pressed',String(solving));if(solving&&!lessonData)loadLesson();else if(solving&&stepIndex<0)paintStep(0,false,{mark:true});}
+  function selectTab(which){const solving=which==='solution';if(!solving){halt();clearTextMarks();clearFigureMark();stepIndex=-1;writeSpace.replaceChildren();board.replaceChildren();answerButton.hidden=true;play.textContent=playLabel}hintPane.hidden=solving;solvePane.hidden=!solving;hintTab.classList.toggle('is-active',!solving);solveTab.classList.toggle('is-active',solving);hintTab.setAttribute('aria-pressed',String(!solving));solveTab.setAttribute('aria-pressed',String(solving));if(solving&&!lessonData)loadLesson();else if(solving&&stepIndex<0)paintStep(0,false,{mark:true});}
   hintTab.onclick=()=>selectTab('hint');solveTab.onclick=()=>selectTab('solution');
   async function loadLesson(){
     if(loadingLesson)return;
@@ -135,7 +137,21 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
         equationMode.textContent='가로 먼저';
         tableMode.textContent='세로 먼저';
       }
-      lectureLink.hidden=!(lessonData.lecture?.url&&!practice&&!similar);if(!lectureLink.hidden){lectureLink.textContent=(lessonData.comparison?'선생님 강의에서 식 풀이 보기 · ':'선생님 강의 · ')+lessonData.lecture.title+' ↗';lectureLink.href=lessonData.lecture.url;lectureLink.title=lessonData.lecture.title||'선생님 강의 보기'}if(!solvePane.hidden)paintStep(0,false,{mark:true});
+      if(lessonData.fields && !similar && !practice && speakerFactory){
+        speaker=speakerFactory(tabs,row.id,steps,enabled=>{
+          clearTimeout(timer);
+          if(solvingNow()&&!paused){
+            if(enabled)speakStep();
+            else if(playing)timer=setTimeout(tick,duration(stepIndex));
+          }
+        },lessonData.answer);
+      }
+      lectureLink.hidden=!(lessonData.lecture?.url&&!practice&&!similar);if(!lectureLink.hidden){lectureLink.textContent=(lessonData.comparison?'선생님 강의에서 식 풀이 보기 · ':'선생님 강의 · ')+lessonData.lecture.title+' ↗';lectureLink.href=lessonData.lecture.url;lectureLink.title=lessonData.lecture.title||'선생님 강의 보기'}if(!solvePane.hidden){
+        if(playOnLoad&&!host.classList.contains('fb-practising')){
+          playOnLoad=false;
+          startPlaying();
+        }else paintStep(0,false,{mark:true});
+      }
     }catch(error){lessonData=null;solveIntro.textContent='';status.hidden=false;status.textContent=error.message||'풀이를 불러오지 못했어요.';}finally{loadingLesson=false}
   }
   let angleOverlay=null;
@@ -349,6 +365,7 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
         rowEl.onclick=()=>{
           halt();
           paintStep(i,false,{mark:true,keep:lines.length});
+          speakStep();
           writeSpace.querySelectorAll('.lesson-writing-row')[i]?.focus({preventScroll:true});
           const target=step.onProblem?visualHost:writeSpace;
           if(target.getBoundingClientRect().top<0)target.scrollIntoView({block:'start'});
@@ -375,18 +392,56 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
     clearTextMarks();clearFigureMark();renderWriting(keep?steps.slice(0,keep):visible,animate,idx);if(mark&&idx>=0){const step=steps[idx],text=typeof step==='object'?String(step.text||''):String(step);drawTextMarks(text,lessonData?.fields?[...new Set(visible.flatMap(s=>s.anchors))]:step?.anchors);drawFigureMark(visible,idx,animate)}
     advance.textContent=idx>=steps.length-1?'첫 단계':'한 단계씩';answerButton.hidden=idx<steps.length-1;caption.textContent=idx<0?'재생하거나 한 단계씩 넘겨 보세요.':idx>=steps.length-1?'풀이가 끝났어요. 답을 확인해 보세요.':`풀이 ${idx+1} / ${steps.length}단계`;board.scrollTop=board.scrollHeight;
   }
-  function halt(){playing=false;paused=false;clearTimeout(timer);board.classList.remove('is-paused');host.classList.remove('is-paused');play.textContent='▶ 재생';}
+  function halt(){speaker?.stop();playing=false;paused=false;clearTimeout(timer);board.classList.remove('is-paused');host.classList.remove('is-paused');play.textContent=playLabel;}
   const duration=i=>Math.max(900,(String(typeof steps[i]==='object'?steps[i]?.text||'':steps[i]||'').length*52+420)/speed);
-  function tick(){if(disposed||!playing)return;const nextIndex=stepIndex+1;if(nextIndex>=steps.length){halt();paintStep(steps.length-1,false,{mark:true});return}paintStep(nextIndex,true);timer=setTimeout(tick,duration(nextIndex));}
-  play.onclick=()=>{if(!steps.length)return;if(playing){playing=false;paused=true;clearTimeout(timer);board.classList.add('is-paused');host.classList.add('is-paused');play.textContent='▶ 이어서';return}board.classList.remove('is-paused');host.classList.remove('is-paused');playing=true;play.textContent='Ⅱ 일시정지';if(paused){paused=false;timer=setTimeout(tick,duration(stepIndex));}else{if(stepIndex>=steps.length-1){stepIndex=-1;writeSpace.replaceChildren();clearTextMarks();clearFigureMark();}timer=setTimeout(tick,0);}};
-  replay.onclick=()=>{if(!steps.length)return;halt();stepIndex=-1;paused=false;playing=true;writeSpace.replaceChildren();clearTextMarks();clearFigureMark();answerButton.hidden=true;board.classList.remove('is-paused','is-full');play.textContent='Ⅱ 일시정지';timer=setTimeout(tick,0);};
-  speedBtn.onclick=()=>{speed=speed===1?1.5:speed===1.5?2:1;speedBtn.textContent=`속도 ${speed}×`;};
-  full.onclick=()=>{halt();paintStep(steps.length-1,false,{mark:true});play.textContent='▶ 재생';board.classList.remove('is-paused');board.classList.add('is-full');board.scrollTop=0;};
+  function solvingNow(){return !disposed&&!solvePane.hidden&&stepIndex>=0&&solutionMode==='equation'}
+  function speakStep(resume=false){
+    if(!solvingNow()||!speaker?.enabled)return false;
+    if(playing)caption.textContent=`풀이 ${stepIndex+1} / ${steps.length}단계`;
+    const index=stepIndex;
+    return speaker.read(index,speed,failed=>{
+      if(!solvingNow()||index!==stepIndex)return;
+      if(playing)timer=setTimeout(tick,failed?duration(index):220/speed);
+    },resume);
+  }
+  function tick(){
+    if(disposed||!playing)return;
+    if(stepIndex+1>=steps.length){halt();paintStep(steps.length-1,false,{mark:true});return}
+    paintStep(stepIndex+1,true);
+    if(!speakStep())timer=setTimeout(tick,duration(stepIndex));
+  }
+  function startPlaying(){
+    board.classList.remove('is-paused','is-full');host.classList.remove('is-paused');
+    playing=true;play.textContent='Ⅱ 일시정지';
+    if(paused){
+      paused=false;
+      if(!speakStep(true))timer=setTimeout(tick,duration(stepIndex));
+      return;
+    }
+    if(stepIndex>=steps.length-1||speaker?.enabled&&stepIndex===0){
+      stepIndex=-1;writeSpace.replaceChildren();clearTextMarks();clearFigureMark();
+    }
+    if(speaker?.enabled)tick();else timer=setTimeout(tick,0);
+  }
+  play.onclick=()=>{
+    if(!steps.length)return;
+    if(!playing){startPlaying();return}
+    playing=false;paused=true;clearTimeout(timer);speaker?.pause();
+    board.classList.add('is-paused');host.classList.add('is-paused');play.textContent='▶ 이어서';
+  };
+  replay.onclick=()=>{
+    if(!steps.length)return;
+    halt();stepIndex=-1;writeSpace.replaceChildren();clearTextMarks();clearFigureMark();
+    answerButton.hidden=true;startPlaying();
+  };
+  speedBtn.onclick=()=>{speed=speed===1?1.5:speed===1.5?2:1;speaker?.rate(speed);speedBtn.textContent=`속도 ${speed}×`;};
+  full.onclick=()=>{halt();paintStep(steps.length-1,false,{mark:true});play.textContent=playLabel;board.classList.remove('is-paused');board.classList.add('is-full');board.scrollTop=0;};
   answerButton.onclick=()=>{if(!lessonData?.answer)return;const answer=el('div','lesson-answer');answer.append(el('span','lesson-answer-label','답'),makeInk(lessonData.answer,false));writeSpace.append(answer);answerButton.hidden=true};
   play.addEventListener('click',()=>board.classList.remove('is-full'));replay.addEventListener('click',()=>board.classList.remove('is-full'));
-  const chooseMode=mode=>{solutionMode=mode;steps=mode==='alternate'?lessonData.alternateSteps:mode==='table'?lessonData.comparison.lines:equationSteps;equationMode.classList.toggle('is-active',mode==='equation');tableMode.classList.toggle('is-active',mode!=='equation');equationMode.setAttribute('aria-pressed',String(mode==='equation'));tableMode.setAttribute('aria-pressed',String(mode!=='equation'));halt();stepIndex=-1;writeSpace.replaceChildren();board.replaceChildren();answerButton.hidden=true;clearTextMarks();clearFigureMark();board.classList.remove('is-full');play.textContent='▶ 재생';if(steps.length)paintStep(0,false,{mark:true})};
+  const chooseMode=mode=>{solutionMode=mode;steps=mode==='alternate'?lessonData.alternateSteps:mode==='table'?lessonData.comparison.lines:equationSteps;equationMode.classList.toggle('is-active',mode==='equation');tableMode.classList.toggle('is-active',mode!=='equation');equationMode.setAttribute('aria-pressed',String(mode==='equation'));tableMode.setAttribute('aria-pressed',String(mode!=='equation'));halt();stepIndex=-1;writeSpace.replaceChildren();board.replaceChildren();answerButton.hidden=true;clearTextMarks();clearFigureMark();board.classList.remove('is-full');play.textContent=playLabel;if(steps.length)paintStep(0,false,{mark:true})};
   equationMode.setAttribute('aria-pressed','true');tableMode.setAttribute('aria-pressed','false');equationMode.onclick=()=>chooseMode('equation');tableMode.onclick=()=>chooseMode(lessonData.alternateSteps?'alternate':'table');
-  const cleanup=()=>{disposed=true;halt();clearTimeout(timer);clearFigureMark();host.classList.remove('lesson');host.replaceChildren();};
+  host.addEventListener('stop-lesson',halt);
+  const cleanup=()=>{host.removeEventListener('stop-lesson',halt);disposed=true;halt();speaker?.dispose();clearTimeout(timer);clearFigureMark();host.classList.remove('lesson');host.replaceChildren();};
   return cleanup;
 }
 

@@ -1,7 +1,8 @@
+import {fieldsReader} from './fields-reader.js';
 import {attachPen} from './fields_pen.js';
-import {videoLinks,lectureCue} from './fields_videos.js';
+import {rowVideos} from './fields-cues.js';
 import {basicBook,rodsRow} from './fields_basic.js?v=volumes';
-import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=film1';
+import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=ink1';
 import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
@@ -9,11 +10,11 @@ import {materials,videoTab,hasMaterials} from './materials.js';
 import {activeCourse,concepts,landing,chapters,familyPage} from './olympiad.js?v=hub1';
 import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
-import {mountLesson} from './lesson.js?v=fields1';
+import {mountLesson} from './lesson.js?v=ink1';
 import {mountConnections} from './connections.js?v=docssam3';
 import {mountSelection} from './selection.js?v=fields1';
 import {mountMap} from './map.js?v=docssam3';
-import {batchPicker} from './batch.js?v=fb463';
+import {batchPicker} from './batch.js?v=direct1';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -39,7 +40,7 @@ function api(path,body){
   return navigation.get(path);
 }
 async function request(path,body){
-  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=volumes')).request(path,body);
+  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=direct1')).request(path,body);
   const headers={'X-Study':'1'};
   const args={headers};
   if(body!==undefined){
@@ -243,11 +244,13 @@ async function question(id,mode,token){
   if(volume&&!practice&&!similar&&!example){
     const rows=await volumeRows(volume,api);
     if(token!==epoch)return;
+    const {inkSpeaker}=await import('./ink-speaker.js?v=ink1').catch(()=>({}));
+    if(token!==epoch)return;
     const fromOlympiad=!!lastCourseId&&previous==='q';
     const group=rows.filter(x=>x.chapter===r.chapter);
     const next=group[group.findIndex(x=>x.id===id)+1];
     app.innerHTML='<section id="study" class="fields-study"></section>';
-    removePlayer=mountLesson(app.firstElementChild,item,{api,reviewInk:true,add:selection.add,
+    removePlayer=mountLesson(app.firstElementChild,item,{api,speakerFactory:inkSpeaker,playOnLoad:mode==='play',reviewInk:true,add:selection.add,
       next:()=>{if(next)location.hash='q/'+next.id},
       back:()=>{
         if(previous==='bank'||previous==='search')location.hash=previous;
@@ -259,9 +262,12 @@ async function question(id,mode,token){
     const pick=document.createElement('button');
     pick.type='button';pick.className='fb-pick';pick.textContent='유사문제 선택';
     app.querySelector('.lesson-identity').append(pick);batch.bind(pick,r);batch.refresh();
-    app.querySelector('.lesson-help').insertAdjacentHTML('beforeend',lectureCue(r)+(r.id.startsWith('fb2')&&lectureCue(r)?'':videoLinks(volume,r.chapter,true)));
+    app.querySelector('.lesson-help').insertAdjacentHTML('beforeend',rowVideos(r));
     if(!next)app.querySelector('.lesson-next').remove();
-    if(mode==='solve')app.querySelector('.lesson-tab:nth-child(2)').click();
+    const releaseReader=fieldsReader(app.firstElementChild,group,r);
+    const releasePlayer=removePlayer;
+    removePlayer=()=>{releaseReader();releasePlayer()};
+    app.querySelector('.lesson-tab:nth-child(2)').click();
     if(r.connectedTo?.length)showLinkedTypes(r);
     lastCourseId=null;
     return;

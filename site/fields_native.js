@@ -56,6 +56,14 @@ export function nativeFigure(tag,n,x,y,scale){
   const [,w,h]=entries[tag.slice(0,-1)].fig.find(f=>f[0]===tag);
   const place=content=>content?`<g transform="translate(${x} ${y}) scale(${scale})">${content}</g>`:'';
   const positions=o=>o[0]==='t'?[o[4]-o[6]/2,o[5]-o[2],o[4]+o[6]/2,o[5]]:o.slice(-4);
+  // Compare one balanced scale at a time. Reveal ranks only after the third.
+  if(tag==='m54b0'&&n){
+    const [left,right,top]=[[36,149,18],[245,358,18],[142,256,97]][n-1];
+    const arc=(cx,r)=>`<ellipse cx="${cx}" cy="${top}" rx="${r}" ry="16" fill="none" stroke="${blue}" stroke-width="2"/>`;
+    const highlight=arc(left,n===1?16:29)+arc(right,[29,41,16][n-1])+label((left+right)/2,top+7,'=',blue,21);
+    const ranks=n===3?marks.map(o=>paint(o,true)).join(''):'';
+    return [place(base.get(tag)),place(highlight+ranks)];
+  }
   const strokes=marks.flatMap(o=>{
     if(o[0]!=='p'||!o[1]||!/^M[\d.]+ [\d.]+H[\d.]+V[\d.]+H[\d.]+Z(?:M|$)/.test(o[6]))return [o];
     return o[6].match(/M[^M]+/g).map(path=>{

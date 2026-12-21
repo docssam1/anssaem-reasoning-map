@@ -1,0 +1,101 @@
+import {fieldPool,practiceKind} from './fields_bank.js?v=direct1';
+import {drawVisual} from './visual.js?v=fb463';
+
+export function fieldsReader(root,group,row){
+  const q=s=>root.querySelector(s);
+  const make=(tag,cls,text)=>{
+    const node=document.createElement(tag);node.className=cls;
+    if(text)node.textContent=text;
+    return node;
+  };
+  const current=group.findIndex(r=>r.id===row.id);
+  const top=q('.lesson-topline'),paper=q('.lesson-problem'),help=q('.lesson-help');
+  const rail=make('nav','fb-rail'),strip=make('div','fb-strip');
+  rail.setAttribute('aria-label',row.chapter+'단원 문항 번호');
+  const prev=make('button','fb-direction','‹'),next=make('button','fb-direction','›');
+  prev.setAttribute('aria-label','이전 문제');next.setAttribute('aria-label','다음 문제');
+  prev.disabled=!current;next.disabled=current===group.length-1;
+  const go=delta=>{const target=group[current+delta];if(target)location.hash='q/'+target.id+'/solve'};
+  prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+  for(const item of group){
+    const prefix=group.some(x=>x.id!==item.id&&x.number===item.number)?item.page+'쪽 ':'';
+    const link=make('a','',prefix+item.number.replace('경시 기출 유형','경시').replace('문제 ',' '));
+    link.title=item.page+'쪽 · '+item.number+' · '+item.caption;
+    link.setAttribute('aria-label',link.title);link.href='#q/'+item.id+'/solve';
+    if(item.id===row.id)link.setAttribute('aria-current','page');
+    strip.append(link);
+  }
+  strip.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+    e.preventDefault();const link=e.key==='ArrowLeft'?e.target.previousElementSibling:e.target.nextElementSibling;
+    link?.focus();
+  };
+  rail.append(prev,strip,next);
+  q('.lesson-next')?.remove();paper.prepend(rail);
+  const locate=()=>{
+    const active=strip.children[current];
+    strip.scrollLeft=active.offsetLeft+(active.offsetWidth-strip.clientWidth)/2;
+  };
+  const resize=new ResizeObserver(locate);resize.observe(strip);
+  const actions=make('div','fb-reader-actions'),open=make('button','fb-now',practiceKind(row));
+  const pick=q('.fb-pick');pick.lastChild.textContent='여러 문제 선택';
+  actions.append(q('.lesson-add'),pick,open);
+  top.append(actions);
+  const other=make('section','fb-new-problem'),solution=make('section','fb-new-solution');
+  other.setAttribute('aria-live','polite');other.hidden=solution.hidden=true;
+  paper.append(other);help.after(solution);
+  let tier='same',shown=false;
+  const choices=new Map(),last=new Map();
+  function generate(){
+    const options=choices.get(tier)||fieldPool(row,tier);
+    choices.set(tier,options);
+    const i=((last.get(tier)??(Math.floor(Math.random()*options.length)-1))+1)%options.length;
+    last.set(tier,i);
+    const data=options[i];
+    const tools=make('div','fb-new-tools');
+    for(const [key,name] of [['easy','더 쉽게'],['same','같은 난이도'],['hard','더 어렵게']]){
+      const button=make('button','',name);button.setAttribute('aria-pressed',String(key===tier));
+      button.onclick=()=>{tier=key;generate()};tools.append(button);
+    }
+    const swap=make('button','fb-swap','↻ 새 문제');swap.onclick=generate;tools.append(swap);
+    const visual=make('div','lesson-visual');
+    if(data.visual)drawVisual(visual,data.visual);
+    other.replaceChildren(tools,make('p','lesson-prompt',data.prompt),visual);
+    const reveal=make('button','fb-reveal','정답과 풀이 보기');
+    const print=make('button','fb-print-new','문제 인쇄');print.onclick=()=>window.print();
+    const legend=make('h2','',data.kind+' 풀이');
+    solution.replaceChildren(legend,reveal,print);
+    reveal.onclick=()=>{
+      const explanation=make('p','lesson-writing-note',data.solution);
+      const answer=make('strong','fb-new-answer','정답　'+data.answer);
+      solution.replaceChildren(legend,explanation,answer,print);
+      if(data.solpic)drawVisual(visual,data.solpic);
+      print.textContent='풀이 인쇄';
+    };
+    other.dataset.ref=data.ref;
+  }
+  function toggle(){
+    shown=!shown;
+    root.dispatchEvent(new Event('stop-lesson'));
+    root.classList.toggle('fb-practising',shown);
+    other.hidden=solution.hidden=!shown;
+    open.textContent=shown?'교재 문제로':practiceKind(row);
+    if(shown)generate();
+  }
+  open.onclick=toggle;
+  root.querySelectorAll('a[href*="youtube.com"],a[href*="youtu.be"]').forEach(link=>{
+    link.addEventListener('click',()=>root.dispatchEvent(new Event('stop-lesson')));
+  });
+  strip.children[current].onclick=e=>{e.preventDefault();if(shown)toggle()};
+  let swipe;
+  paper.ontouchstart=e=>{
+    swipe=e.touches.length===1&&!e.target.closest('button,.fb-rail,.is-writing')?e.touches[0]:null;
+  };
+  paper.ontouchend=e=>{
+    if(!swipe||e.touches.length)return;
+    const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
+    swipe=null;
+    if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(dy))go(dx<0?1:-1);
+  };
+  return ()=>{resize.disconnect();paper.ontouchstart=paper.ontouchend=null};
+}

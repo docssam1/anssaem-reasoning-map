@@ -1,3 +1,4 @@
+import {solutionLink} from './fields-cues.js';
 import {unitVideos,videoLinks} from './fields_videos.js';
 import {cover} from './covers.js';
 import {fieldsRows,fieldsById,volumes,concept} from './fields_lessons.js';
@@ -14,22 +15,45 @@ export function banners(compact=false){
     </a>`).join('')}</nav>`;
 }
 export function fieldsHome(host){
-  host.innerHTML=`<section class="fb-landing"><a class="hub-back" href="#series/fields">← 필즈 전체 과정</a><header><h1>필즈 베이직 <em>어드바이저</em></h1>
-    <button class="fb-intro-open" type="button" aria-haspopup="dialog"><span aria-hidden="true">▶</span> 독쌤과 필즈 베이직 둘러보기 <small>1분 28초</small></button></header>${banners()}
-    <a class="fb-bank" href="#bank">통합 문제은행에서 찾기 <span aria-hidden="true">↗</span></a>
-    <dialog class="fb-intro" aria-label="독쌤과 필즈 베이직 둘러보기">
-      <form method="dialog"><strong>필즈 베이직 어드바이저</strong><button type="submit" autofocus>닫기 ×</button></form>
-      <video controls playsinline preload="none" poster="./fields-basic.jpg?v=music3" aria-label="필즈 베이직 소개 영상" src="./fields-basic.mp4?v=music3">
-        <track kind="captions" srclang="ko" label="한국어" src="./fields-basic.ko.vtt">
-      </video>
-    </dialog></section>`;
-  const intro=host.querySelector('.fb-intro'),film=intro.querySelector('video');
-  host.querySelector('.fb-intro-open').onclick=()=>{
-    intro.showModal();
-    film.play().catch(()=>film.focus());
+  host.innerHTML=`<section class="fb-showcase">
+    <div class="fb-preview">
+      <div class="fb-film-title"><strong>독쌤과 미리 보기</strong><span>1분 28초</span></div>
+      <div class="fb-player">
+        <video playsinline preload="none" poster="./fields-basic.jpg?v=music4" aria-label="필즈 베이직 소개 영상" src="./fields-basic.mp4?v=music4">
+          <track kind="captions" srclang="ko" label="한국어" src="./fields-basic.ko.vtt">
+        </video>
+        <button class="fb-intro-open" type="button" aria-label="필즈 베이직 소개 영상 재생">▶</button>
+      </div>
+      <div class="fb-film-links">
+        <button data-at="10">그림 판서</button><button data-at="32.5">유사문제</button><button data-at="54.5">계통도</button>
+        <a href="./fields-basic.mp4?v=music4" download="필즈 베이직 소개.mp4">↓ 영상 저장</a>
+      </div>
+    </div>
+    <div class="fb-bookshelf">
+      <a class="hub-back" href="#series/fields">← 필즈 전체 과정</a>
+      <h1>필즈 베이직 <em>어드바이저</em></h1>
+      <p>그림 위에 펼쳐지는 독쌤의 손글씨 풀이를 보고<br>비슷한 문제로 한 번 더 연습해 보세요.</p>
+      <nav aria-label="필즈 베이직 교재 선택">${volumes.map(v=>`<a class="fb-${v.slug}" href="#fields/${v.slug}" aria-label="필즈 베이직 ${v.label}">
+        ${cover(v.art)}<strong>${v.label}</strong><span>${v.areas.join(' · ')}</span><small>${fieldsRows.filter(r=>r.volume===v.slug).length}문항</small><b aria-hidden="true">→</b>
+      </a>`).join('')}</nav>
+      <a class="fb-bank" href="#bank">통합 문제은행에서 시험지 만들기 ↗</a>
+    </div>
+  </section>`;
+  const film=host.querySelector('video'),start=host.querySelector('.fb-intro-open');
+  const chapters=[...host.querySelectorAll('[data-at]')];
+  function play(at){
+    film.controls=true;start.hidden=true;
+    if(at!==undefined)film.currentTime=at;
+    film.play().catch(()=>{if(film.paused)start.hidden=false});
+  }
+  film.onplay=()=>{start.hidden=true};
+  film.onended=()=>{start.hidden=false;film.controls=false};
+  start.onclick=()=>play();
+  for(const button of chapters)button.onclick=()=>play(Number(button.dataset.at));
+  film.ontimeupdate=()=>{
+    const active=chapters.findLast(button=>film.currentTime>=Number(button.dataset.at));
+    for(const button of chapters)button.classList.toggle('is-here',film.currentTime<81.5&&active===button);
   };
-  intro.onclose=()=>film.pause();
-  intro.onclick=event=>{if(event.target===intro)intro.close()};
 }
 export function fieldsBook(host,vol,rows,chapter,esc){
   const chapterRows=n=>rows.filter(r=>Number(r.chapter)===n);
@@ -53,6 +77,6 @@ export function fieldsBook(host,vol,rows,chapter,esc){
     <div class="fb-questions"><h2>${selected}단원　${vol.units[selected-1]}</h2>
     ${group.length?`<div class="fb-idea"><b>${selected===8?'다시 생각해 보기':'개념 익히기'}</b><p>${esc(concept(group[0]))}</p></div>`:''}
     ${videoLinks(vol.slug,selected)}
-    ${group.length?`<div class="rows">${group.map((r,i)=>`${group.length>6&&r.section!==group[i-1]?.section&&['확인문제','심화문제','경시'].includes(r.section)?'<h3>'+esc(r.section==='경시'?'경시 기출 유형':r.section)+'</h3>':''}<div class="fb-choice"><a href="#q/${r.id}" data-preview="${r.id}"><div><small>${esc(r.page)}쪽 · ${esc(r.number)}</small><strong>${esc(r.caption)}</strong></div><b aria-hidden="true">›</b></a><button type="button" class="fb-pick" data-fb="${r.id}">유사문제 선택</button></div>`).join('')}</div>
+    ${group.length?`<div class="rows">${group.map((r,i)=>`${group.length>6&&r.section!==group[i-1]?.section&&['확인문제','심화문제','경시'].includes(r.section)?'<h3>'+esc(r.section==='경시'?'경시 기출 유형':r.section)+'</h3>':''}<div class="fb-choice"><a href="#q/${r.id}" data-preview="${r.id}"><div><small>${esc(r.page)}쪽 · ${esc(r.number)}</small><strong>${esc(r.caption)}</strong></div><b aria-hidden="true">›</b></a>${solutionLink(r,true)||`<a class="fb-video-short fb-board-short" href="#q/${r.id}/play" aria-label="${esc(r.page)}쪽 ${esc(r.number)} 판서 재생">▶ 판서 재생</a>`}<button type="button" class="fb-pick" data-fb="${r.id}">유사문제 선택</button></div>`).join('')}</div>
     <aside class="glance"></aside>`:'<p class="fb-wait">이 단원은 문항을 준비하고 있어요.</p>'}</div></div></section>`;
 }

@@ -85,7 +85,7 @@ export function drawFull(code,n){
   }
   const short=answer.length<=30&&!/그림에|표시한|그린 대로/.test(answer);
   if(n&&short){
-    const text=n===3?answer:entries[code].cue[n-1];
+    const text=code==='m54b'&&n===3?'㉣ = ㉡ + ㉢':n===3?answer:entries[code].cue[n-1];
     ink+=label(270,y+25,text,n===3?pink:blue,Math.min(21,Math.floor(505/text.length)));
   }else if(n&& !fig.some(a=>a[3]) && !short){
     ink+=label(270,y+25,entries[code].cue[Math.min(n-1,1)],blue,18);

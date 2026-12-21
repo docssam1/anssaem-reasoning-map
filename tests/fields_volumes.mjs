@@ -26,7 +26,8 @@ assert.equal(lesson.inkSteps.at(-1).figure,parityData('/api/teacher-key').visual
 
 // Lesson counts must stay independent of the playable question count.
 import {unitVideos,videoLinks} from '../site/fields_videos.js';
-const videoIDs=new Set();
+import {solutionCue,solutionLink,rowVideos} from '../site/fields-cues.js';
+const videoIDs=new Set(),offsets=new Set();
 const counts=[[2,1,1,1,1,1,1,0],[1,3,1,1,1,1,1,0],[1,1,1,1,1,1,1,0]];
 for(const [i,v] of volumes.entries()){
   const rows=await volumeRows(v.slug,api);
@@ -34,11 +35,32 @@ for(const [i,v] of volumes.entries()){
     const chapter=j+1;
     const clips=unitVideos(v.slug,chapter);
     assert.equal(clips.length,n);
-    if(!n){assert.equal(videoLinks(v.slug,chapter),'');continue}
+    const items=rows.filter(r=>Number(r.chapter)===chapter);
+    const links=items.filter(solutionCue);
+    for(const r of items){
+      const cue=solutionCue(r);
+      if(!cue){
+        assert.equal(solutionLink(r),'');
+        assert(!rowVideos(r).includes('풀이 영상'));
+        if(!n)assert.equal(rowVideos(r),'');
+        continue;
+      }
+      assert(clips.some(([id])=>cue.id===id));
+      assert.match(cue.at,/^\d+:[0-5]\d$/);
+      const key=cue.id+'&amp;t='+cue.seconds+'s';
+      assert(!offsets.has(key),r.code);
+      offsets.add(key);
+      assert(rowVideos(r).includes(key)&&rowVideos(r).includes(r.page+'쪽 '+r.number));
+      if(r.code==='m2')assert.equal(key,'CyqHI0g6W7Q&amp;t=831s');
+    }
+    if(!n)assert.equal(videoLinks(v.slug,chapter),'');
     const host={};
     fieldsBook(host,v,rows,String(chapter),String);
     assert.ok(host.innerHTML.includes('href="#fields/'+v.slug+'/'+chapter+'" aria-current="page"'));
-    assert.equal((host.innerHTML.match(/target="_blank"/g)||[]).length,n);
+    assert.equal((host.innerHTML.match(/target="_blank"/g)||[]).length,n+links.length);
+    assert.equal((host.innerHTML.match(/data-solution-video=/g)||[]).length,links.length);
+    for(const r of links)assert(host.innerHTML.includes(solutionLink(r,true)));
+    for(const r of items)assert.equal(host.innerHTML.includes('#q/'+r.id+'/play'),!solutionCue(r));
     assert.equal(host.innerHTML.includes('class="glance"'),rows.some(r=>Number(r.chapter)===chapter));
     for(const [id,title] of clips){
       assert.match(id,/^[\w-]{11}$/);
@@ -59,3 +81,22 @@ assert.deepEqual(unitVideos('upper',7),[['gEAA-02zVI8','유비추론']]);
 assert.deepEqual(unitVideos('middle',1),[['q1DkM3dI8Cg','색종이 접고 자르기']]);
 assert.deepEqual(unitVideos('lower',2),[['X-Gzg0sRKU8','홀수와 짝수']]);
 assert.deepEqual(unitVideos('lower',3),[['2fHDlrGLgGM','연산 퍼즐']]);
+
+
+// The board, teacher key and local voice must all refer to the same revision.
+import {fieldData,fieldsRows} from '../site/fields_lessons.js';
+import {voices} from '../site/ink-voice.js';
+assert.equal(Object.keys(voices).length,fieldsRows.length);
+for(const r of fieldsRows){
+  const key=fieldData('/api/teacher-key',r),lesson=fieldData('/api/lesson',r);
+  assert.ok(key.answer.trim(),r.code);
+  assert.equal(lesson.answer,key.answer,r.code);
+  const lines=lesson.inkSteps.map(s=>s.text);
+  if(r.code==='m54b')assert.match(lines[2],/㉣은 ㉡과 ㉢을 합친 무게/);
+  assert.equal(lines.join(' '),key.solution,r.code);
+  const signatureText=[key.answer,...lines].join('\n');
+  let signature=2166136261;
+  for(let j=0;j<signatureText.length;j++)signature=Math.imul(signature^signatureText.charCodeAt(j),16777619);
+  assert.equal(voices[r.id]?.signature,signature>>>0,r.code);
+  assert.equal(voices[r.id].clips.length,lines.length,r.code);
+}

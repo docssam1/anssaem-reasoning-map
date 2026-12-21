@@ -18,7 +18,58 @@ function perm(a,n){
 }
 const order=a=>list(a.length).sort((i,j)=>a[j]-a[i]).map(i=>symbols[i]).join(', ');
 const roman=x=>['','X','XX','XXX','XL','L','LX','LXX','LXXX','XC'][Math.floor(x/10)]+['','I','II','III','IV','V','VI','VII','VIII','IX'][x%10];
+// These four exercises used to fall back to an unrelated unit exercise.
+const dedicated=new Set(['m31b','l21a','l27a','l96b']);
+const parity=n=>n%2?'홀수':'짝수';
+function dedicatedPractice(code,n,d){
+  const easy=d===0,hard=d===2;
+  const first=['민서','지우','수아','현우','유나'][n%5];
+  const other=['지호','세아','하루','예지','시우'][n%5];
+  const ask=(prompt,answer,solution,visual='',solpic='')=>({prompt,answer,solution,visual,solpic});
+  if(code==='m31b'){
+    // Affine transforms preserve the incidences of all nine dots on four strokes.
+    const point=([x,y])=>{
+      x--;y--;
+      if(n&4)x=-x;
+      for(let i=0;i<n%4;i++)[x,y]=[-y,x];
+      return [270+54*x+(hard?12*y:0),134+54*y];
+    };
+    const path=[[2,0],[-1,0],[2,3],[2,0],[0,2]].map(point);
+    const points=list(9,i=>point([i%3,Math.floor(i/3)]));
+    const trace=steps=>line('M'+path.slice(0,steps+1).map(p=>p.join(' ')).join('L'),teal,4);
+    const dots=points.map(([x,y])=>dot(x,y,6,'#163753','white',1)).join('');
+    const marks=dot(...path[0],11,'none',red,3)+(hard?rect(path[4][0]-10,path[4][1]-10,20,20,'none',blue,1,3):'');
+    const diagram=solved=>frame('아홉 점과 출발점',268,(solved?trace(4):easy?trace(1):'')+dots+marks);
+    const prompt=easy?'빨간 동그라미에서 시작해 선을 하나 그었습니다. 그 끝에서 연필을 떼지 않고 곧은 선 3개를 더 그어 아홉 점을 모두 지나세요.':
+      '빨간 동그라미에서 출발해 연필을 떼지 않고 곧은 선 4개로 아홉 점을 모두 지나세요.'+(hard?' 파란 네모에서 끝나야 합니다.':'');
+    return ask(prompt,'그림과 같이 그릴 수 있습니다.',
+      '첫 줄의 세 점을 지나 한 칸 더 뻗습니다. 다음 두 점을 비스듬히 지나 바깥에서 꺾어 출발점으로 돌아옵니다. 마지막으로 가운데 점을 지나 맞은편 끝까지 긋습니다.',diagram(false),diagram(true));
+  }
+  if(code==='l21a'){
+    const all=12+n, taken=3+Math.floor(n/2),unused=hard?1+Math.floor(n/2)%3:0,left=all-unused;
+    const intro=`${first}와 ${other}가 땅따먹기를 했습니다. 전체 ${all}칸 중 ${unused?unused+'칸을 빼고 나머지를':'모든 칸을'} 둘이 나누어 가졌습니다. `;
+    if(easy)return ask(intro+`${first}가 ${taken}칸을 가졌다면 ${other}가 가진 칸 수는 홀수입니까, 짝수입니까?`,
+      parity(all-taken),`${all}−${taken}=${all-taken}칸으로 ${parity(all-taken)}입니다.`);
+    const a=parity(left),b=parity(left-1);
+    return ask(intro+`${first}가 가진 칸 수가 ⑴ 짝수일 때와 ⑵ 홀수일 때, ${other}가 가진 칸 수는 각각 홀수입니까, 짝수입니까?`,
+      `⑴ ${a} ⑵ ${b}`,`둘이 가진 칸은 모두 ${left}칸입니다. ${left}에서 짝수를 빼면 ${a}, 홀수를 빼면 ${b}입니다.`);
+  }
+  if(code==='l27a'){
+    const month=3+n%9,days=m=>[4,6,9,11].includes(m)?30:31;
+    const total=days(month)+(hard?days(month+1):0),visits=(easy?4:hard?31:13)+n;
+    const span=hard?`${month}월과 ${month+1}월 두 달`:`${month}월 한 달`;
+    return ask(`${first}는 ${span} 동안${easy?' 모두 '+total+'일 중':''} ${visits}일을 도서관에 갔습니다. 도서관에 가지 않은 날 수는 홀수입니까, 짝수입니까?`,
+      parity(total-visits),`${span}은 ${hard?days(month)+'+'+days(month+1)+'=':''}${total}일입니다. ${total}−${visits}=${total-visits}일로 ${parity(total-visits)}입니다.`);
+  }
+  const a=3+n,b=18+Math.floor(n/2)%4,want=parity(Math.floor(n/2));
+  if(easy)return ask(`${first}는 ${a}번이고 ${other}는 ${b}번입니다. 두 사람의 번호를 더하면 홀수입니까, 짝수입니까?`,
+    parity(a+b),`${a}+${b}=${a+b}입니다. 따라서 합은 ${parity(a+b)}입니다.`);
+  const known=a+(hard?b:0);
+  return ask(`${first}는 ${a}번입니다. ${hard?'하늘이는 '+b+'번입니다. ':''}${other}의 번호까지 더한 ${hard?'세':'두'} 사람의 번호의 합이 ${want}라면 ${other}의 번호는 홀수입니까, 짝수입니까?`,
+    parity(known)===want?'짝수':'홀수',`${hard?`${a}+${b}=${known}입니다. 두 번호의 합은`:`${first}의 번호는`} ${parity(known)}입니다. ${want}가 되려면 ${parity(known)===want?'짝수':'홀수'}를 더해야 합니다.`);
+}
 function puzzle(code,n,d){
+  if(dedicated.has(code))return dedicatedPractice(code,n,d);
   if(entries[code])return extraVariant(code,n,d);
   if(digitTopics[code])return digitVariant(code,n,d);
   if(ancientTopics[code])return ancientVariant(code,n,d);
@@ -243,7 +294,7 @@ export function fieldPool(row,tier='same'){
     const key=v.prompt+'|'+v.visual;
     if(seen.has(key))continue;
     seen.add(key);
-    pool.push({...v,ref:row.id+d+n.toString(16).padStart(5,'0'),source:row.id,kind:v.kind||'유사문제',tier,version:1,canSwap:true});
+    pool.push({...v,ref:row.id+(dedicated.has(row.code)?d+3:d)+n.toString(16).padStart(5,'0'),source:row.id,kind:v.kind||'유사문제',tier,version:1,canSwap:true});
   }
   return pool;
 }
@@ -251,7 +302,7 @@ export function fieldPool(row,tier='same'){
 // The label must match the sheet before a family is selected.
 const kinds=new Map();
 export function practiceKind(row){
-  if(!entries[row.code])return '유사문제';
+  if(dedicated.has(row.code)||!entries[row.code])return '유사문제';
   if(!kinds.has(row.code)){
     for(let n=0;n<24;n++){
       const variant=extraVariant(row.code,n,1);

@@ -1,4 +1,4 @@
-import {practiceKind} from './fields_bank.js';
+import {practiceKind} from './fields_bank.js?v=direct1';
 import {drawVisual} from './visual.js?v=fb463';
 
 const el=(tag,cls='',value='')=>{
