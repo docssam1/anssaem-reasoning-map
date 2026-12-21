@@ -91,7 +91,7 @@ for(const [code,key] of Object.entries(keys)){
   const seen=new Set([JSON.stringify(orig)]);
   for(const [d,level] of ['easy','same','hard'].entries()){
     const pool=fieldPool(row,level);
-    assert.equal(pool.length,10,code);
+    assert.equal(pool.length,['u201','u202','u203','u205','u206','u208','u209','u216','u807'].includes(code)?20:10,code);
     for(const [n,v] of pool.entries()){
       const values=digitInputs(code,n,d);
       assert(!seen.has(JSON.stringify(values)),code+' '+n);
@@ -113,5 +113,5 @@ for(const [code,key] of Object.entries(keys)){
     }
   }
 }
-assert.equal(count,630);
+assert.equal(count,900);
 console.log('상 2단원 및 리뷰',Object.keys(keys).length,'답안 일치, 신규 변형',count,'검산 통과');

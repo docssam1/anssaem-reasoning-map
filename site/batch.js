@@ -1,4 +1,4 @@
-import {practiceKind} from './fields_bank.js?v=direct1';
+import {practiceKind} from './fields_bank.js?v=cont1';
 import {drawVisual} from './visual.js?v=fb463';
 
 const el=(tag,cls='',value='')=>{
@@ -16,6 +16,17 @@ const where=r=>[r.code&&r.book,r.chapter && r.chapter+'단원',r.page+'쪽',r.nu
 
 export function batchPicker(api,course){
   const lists=new Map(),seen=new Map();
+  const remember=id=>{
+    if(!seen.has(id)){
+      let saved=[];
+      try{
+        const refs=JSON.parse(sessionStorage.getItem('gmap-recent:'+id));
+        if(Array.isArray(refs))saved=refs.filter(x=>typeof x==='string'&&/^[0-9a-f]{24}$/.test(x)).slice(-768);
+      }catch{}
+      seen.set(id,new Set(saved));
+    }
+    return seen.get(id);
+  };
   let chosen,scope;
   function useBook(book){
     scope=book;
@@ -98,8 +109,9 @@ export function batchPicker(api,course){
       refresh();
     };
   }
-  async function draw(entries,skip=[],page){
+  async function draw(entries,skip=[],page,excludeRecent=true){
     const request={ids:entries.map(e=>e.row.id),seed:seed(),skip,level,generate:true};
+    if(excludeRecent)request.recent=entries.map(e=>[...remember(e.row.id)]);
     const results=await api('/api/variants',request);
     if(!page.isConnected)return [];
     results.forEach((data,i)=>{
@@ -107,11 +119,11 @@ export function batchPicker(api,course){
       const entry=entries[i];
       if(data.source!==entry.row.id)throw Error('문항 번호를 다시 확인해 주세요.');
       entry.data=data;entry.request=request;entry.index=i;
-      if(!seen.has(data.source))seen.set(data.source,new Set());
-      const recent=seen.get(data.source);
+      const recent=remember(data.source);
       recent.delete(data.ref);
       recent.add(data.ref);
-      if(recent.size>150)recent.delete(recent.values().next().value);
+      if(recent.size>768)recent.delete(recent.values().next().value);
+      try{sessionStorage.setItem('gmap-recent:'+data.source,JSON.stringify([...recent]))}catch{}
     });
     return results;
   }
@@ -141,32 +153,34 @@ export function batchPicker(api,course){
       for(let i=0;i<copies;i++){
         const round=entries.filter((_,index)=>index%copies===i);
         const visible=entries.filter(e=>e.data).map(e=>e.data.ref);
-        const recent=round.flatMap(e=>[...(seen.get(e.row.id)||[])].slice(-copies));
-        await draw(round,visible.concat(recent),page);
+        await draw(round,visible,page);
         if(!page.isConnected)return;
         const missing=round.filter(e=>!e.data);
-        if(missing.length)await draw(missing,entries.filter(e=>e.data).map(e=>e.data.ref),page);
+        for(const entry of missing)await recycle(entry,entries.map(e=>e.data?.ref).filter(Boolean));
         if(!page.isConnected)return;
         if(round.some(e=>!e.data))throw Error('서로 다른 문제를 충분히 찾지 못했어요. 문제당 개수를 줄여 주세요.');
       }
     }catch(e){note.textContent=e.message;return}
+    async function recycle(entry,visible){
+      // Release the least recently used off-sheet item first, never another tier.
+      const history=[...remember(entry.row.id)].filter(ref=>!visible.includes(ref));
+      let lo=1,hi=history.length;
+      const request={ids:[entry.row.id],level,generate:true,seed:seed(),skip:visible};
+      while(page.isConnected&&lo<hi){
+        const mid=(lo+hi)>>1;
+        const [available]=await api('/api/variants',{...request,recent:[history.slice(mid)]});
+        if(available)hi=mid;
+        else lo=mid+1;
+      }
+      return (await draw([entry],visible.concat(history.slice(lo)),page,false))[0];
+    }
     const keys=new WeakMap();
     async function swap(entry,button){
       busy(true);note.textContent='이 문제만 바꾸고 있어요.';
       try{
         const skip=new Set(entries.map(e=>e.data.ref));
-        for(const ref of seen.get(entry.row.id))skip.add(ref);
         let [data]=await draw([entry],[...skip],page);
-        // Narrow parameter ranges may run out. Keep the visible sheet distinct.
-        if(page.isConnected&&!data&&entry.data.kind==='반복 생성'){
-          const visible=entries.map(e=>e.data.ref);
-          // Try older off-sheet problems first, even after the pool cycles.
-          const history=[...seen.get(entry.row.id)].filter(ref=>!visible.includes(ref));
-          while(page.isConnected&&!data&&history.length){
-            history.splice(0,Math.ceil(history.length/2));
-            [data]=await draw([entry],visible.concat(history),page);
-          }
-        }
+        if(page.isConnected&&!data&&entry.data.canSwap)data=await recycle(entry,[...skip]);
         if(!page.isConnected)return;
         if(!data){note.textContent=where(entry.row)+' · 더 바꿀 문제가 없어 지금 문제를 유지했어요.';entry.data.canSwap=false;button.hidden=true;return}
         const next=question(entry,entries.indexOf(entry));

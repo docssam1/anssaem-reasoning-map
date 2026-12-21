@@ -1,4 +1,4 @@
-import {fieldPool,practiceKind} from './fields_bank.js?v=direct1';
+import {fieldPool,practiceKind} from './fields_bank.js?v=cont1';
 import {drawVisual} from './visual.js?v=fb463';
 
 export function fieldsReader(root,group,row){
@@ -49,7 +49,16 @@ export function fieldsReader(root,group,row){
   function generate(){
     const options=choices.get(tier)||fieldPool(row,tier);
     choices.set(tier,options);
-    const i=((last.get(tier)??(Math.floor(Math.random()*options.length)-1))+1)%options.length;
+    const key='gmap-reader:'+row.id+':'+tier;
+    let previous=last.get(tier);
+    if(previous===undefined){
+      try{
+        const stored=sessionStorage.getItem(key);
+        if(stored!==null&&/^\d+$/.test(stored))previous=Number(stored);
+      }catch{}
+    }
+    const i=((previous??(Math.floor(Math.random()*options.length)-1))+1)%options.length;
+    try{sessionStorage.setItem(key,String(i))}catch{}
     last.set(tier,i);
     const data=options[i];
     const tools=make('div','fb-new-tools');

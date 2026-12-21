@@ -1,4 +1,4 @@
-import {samePractice} from './fields_same.js';
+import {samePractice} from './fields_same.js?v=cont1';
 import {paperVariant} from './fields_paper.js';
 import {focusedCodes,focusedPractice} from './fields_practice.js';
 import {specificPuzzle} from './fields_puzzles.js';

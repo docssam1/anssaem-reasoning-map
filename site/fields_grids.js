@@ -12,10 +12,20 @@ const grids={
   l42a:['8..','569','314','.27'],l43a:['..93','..07','.24.','561.','..8.'],
   l98a:['598','76.']
 };
+// A bijection preserves Sudoku constraints and distinct Kakuro entries.
+function remap(size,n){
+  const digits=seq(size);
+  return seq(size,()=>{
+    const j=n%digits.length;
+    n=Math.floor(n/digits.length);
+    return digits.splice(j,1)[0];
+  });
+}
 function kakuro(c,n,d,ask){
   const layout=grids[c],rows=layout.length,cols=layout[0].length;
-  const mirrored=n%2,offset=1+Math.floor(n/2)+d*5;
-  const a=layout.map(row=>Array.from(row,x=>x==='.'?null:+x+offset));
+  const mirrored=n%2,offset=1+Math.floor(n%10/2)+d*5;
+  const digits=n<10?seq(10):remap(10,n*7919);
+  const a=layout.map(row=>Array.from(row,x=>x==='.'?null:digits[+x]+offset));
   if(mirrored)a.forEach(r=>r.reverse());
   const flat=a.flat().filter(Boolean),numbers=[...flat].sort((a,b)=>a-b);
   const rs=a.map(sum),cs=seq(cols,j=>sum(a.map(r=>r[j])));
@@ -45,7 +55,8 @@ function kakuro(c,n,d,ask){
 function sudoku(c,n,d,ask){
   const [[tag,w,h]]=entries[c].fig,[a,k]=diagrams[tag];
   const len=c==='u55a'?9:5,shift=(n+1)%len;
-  const convert=x=>String((Number(x)-1+shift)%len+1);
+  const digits=n<10?seq(len,i=>(i+shift)%len):remap(len,n*37);
+  const convert=x=>String(digits[Number(x)-1]+1);
   const texts=[...a,...k].filter(o=>o[0]==='t');
   const rows=seq(len,i=>[...texts].sort((a,b)=>a[5]-b[5]).slice(i*len,i*len+len).sort((a,b)=>a[4]-b[4]).map(o=>convert(o[3])).join(''));
   const givens=k.filter(o=>o[0]==='t').slice(0,d===0?4:d===1?1:0);
