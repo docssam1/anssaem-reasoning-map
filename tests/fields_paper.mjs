@@ -13,6 +13,22 @@ for(const r of paper){
   const figures=[fieldData('/api/item',r).visual,...lesson.inkSteps.map(s=>s.figure)];
   assert.equal(new Set(figures).size,4,code);
   for(const s of figures)assert.doesNotMatch(s,/<image|data:image|assets\//);
+  if(['m1','m11b','m12a','m13a','m13b','m16a','m16b','m17a','m17b','m18a','m18b','m19b','m94b','m95b'].includes(code)){
+    for(const [idx,svg] of figures.entries()){
+      assert.equal(svg.split('<g>')[0],figures[0].split('<g>')[0],code);
+      const layers=[...svg.matchAll(/class="fb-unfold-(\d)"/g)].map(m=>+m[1]);
+      assert.deepEqual([...new Set(layers)].sort(),[1,2,3].slice(0,idx),code);
+    }
+  }
+  if(code==='m16a'){
+    assert.match(figures[0],/M0 50H100.*M50 25V75/);
+    assert.match(figures[2],/translate\(100 0\) scale\(-1 1\)/);
+    assert.doesNotMatch(figures[2],/translate\(0 100\) scale\(1 -1\)/);
+    assert.match(figures[3],/translate\(0 100\) scale\(1 -1\)/);
+    assert.match(figures[3],/M0 0H100V25H75V75H100V100H0V75H25V25H0Z/);
+    assert.match(lesson.inkSteps[1].text,/왼쪽/);
+    assert.match(lesson.inkSteps[2].text,/위로/);
+  }
   if(standard[code])assert.equal(lesson.answer,standard[code]);
   for(const level of ['easy','same','hard'])for(const v of fieldPool(r,level)){
     count++;
@@ -27,7 +43,12 @@ for(const r of paper){
       const holes=(visual.match(/<circle /g)||[]).length;
       const expected=holes*(code==='m18b'?8:4);
       assert.equal(answer,expected+'개');
-      assert.equal((solpic.match(/<circle /g)||[]).length,expected+holes);
+      // Original holes and the overlay on the folded panel, then each
+      // intermediate doubling and a separate final answer.
+      const ink=solpic.split(/class="fb-unfold-\d">/).slice(1);
+      const marks=ink.map(x=>(x.match(/<circle /g)||[]).length).filter(Boolean);
+      assert.deepEqual(marks,code==='m18b'?[8,4,2,1,8].map(x=>x*holes):[4,2,1,4].map(x=>x*holes));
+      assert.equal(marks.at(-1),expected);
     }
     if(code==='m19a'){
       const [a,b,c,d]=numeric(visual);

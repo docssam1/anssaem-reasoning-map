@@ -183,6 +183,24 @@ export function mountLesson(host,item,{api,back,next,add,reviewInk=false}={}){
         }
       }
       if(animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        // Unfold on the printed panels in reverse order. Earlier marks
+        // stay still, including when replaying a single step.
+        const panels=angleOverlay.querySelectorAll('.fb-unfold-'+(idx+1));
+        if(panels.length){
+          panels.forEach(panel=>{
+            for(const mark of panel.querySelectorAll('path,circle')){
+              const colour=mark.getAttribute('stroke');
+              if(colour!=='#195eb3'&&colour!=='#c6265b')continue;
+              const length=mark.getTotalLength();
+              if(!length)continue;
+              const delay=colour==='#c6265b'?260:0;
+              mark.animate([{strokeDasharray:String(length),strokeDashoffset:length,opacity:0},
+                {strokeDasharray:String(length),strokeDashoffset:0,opacity:1}],
+                {duration:360/speed,delay:delay/speed,fill:'backwards'});
+            }
+          });
+          return;
+        }
         const previous=visible.at(-2)?.figure || '';
         const skip=(previous.match(/<text[ >]/g)||[]).length-(item.visual.match(/<text[ >]/g)||[]).length;
         const labels=[...angleOverlay.querySelectorAll('text')];
