@@ -1,3 +1,5 @@
+import {focusedCodes} from '../site/fields_practice.js';
+import {checkPractice} from './fields_practice.mjs';
 import assert from 'node:assert/strict';
 import {entries} from '../site/fields_full_data.js';
 import {fieldsRows,fieldData} from '../site/fields_lessons.js';
@@ -171,7 +173,7 @@ for(const r of fieldsRows.filter(r=>entries[r.code])){
   }
   for(const tier of ['easy','same','hard'])for(const v of fieldPool(r,tier)){
     eq(v.kind,practiceKind(r));
-    try{verify(v,unit);count++}catch(err){console.error(r.code,v.ref,v.prompt,v.answer);throw err}
+    try{if(focusedCodes.has(r.code))checkPractice(r.code,v);else verify(v,unit);count++}catch(err){console.error(r.code,v.ref,v.prompt,v.answer);throw err}
   }
 }
 console.log('신규 문제은행 정답 검산',count);
