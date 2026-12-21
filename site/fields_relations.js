@@ -15,12 +15,14 @@ function relation(c,n,d,ask){
   if(['u83a','u85b','u86b','u107a'].includes(c)){
     const offset=n+d,cat={u83a:0,u85b:1,u86b:2,u107a:3}[c];
     const rows=shift(pairs[cat],offset),take=2+Number(d===2);
+    // Keep the example pair fixed while varying the relation to complete.
+    rows.splice(1,3,...shift(rows.slice(1),Math.floor(n/4)));
     const pic=sol=>frame('낱말 사이의 관계',take*70+8,join(take,i=>rect(86,7+70*i,146,55)+rect(310,7+70*i,146,55)+label(271,41+70*i,'→')+label(159,41+70*i,rows[i][0])+label(383,41+70*i,i===0||sol?rows[i][1]:'?',i?red:blue)));
     return ask('첫째 줄과 같은 관계가 되도록 물음표에 알맞은 낱말을 쓰세요.',rows.slice(1,take).map(p=>p[1]).join(', '),['일하는 장소와 사람','몸의 부분과 거기에 착용하는 물건','동물과 그 새끼','동물과 그 동물에게서 얻는 것','전체와 그 일부분'][cat]+'의 관계입니다.',pic(false),pic(true));
   }
   if(['u86a','u81a','u106a'].includes(c)){
     const categories=['과일','동물','학용품','악기','탈것'],sets=[['사과','배','포도','수박','복숭아'],['사자','곰','다람쥐','기린','고래'],['연필','필통','자','공책','지우개'],['피아노','바이올린','북','기타','나팔'],['버스','기차','자동차','자전거','비행기']];
-    const len=3+d,idx=n%len,out=sets[b][n%5],row=shift(sets[a],n).slice(0,len);
+    const len=3+d,idx=(n+Math.floor(n/5))%len,out=sets[b][(n+Math.floor(n/5))%5],row=shift(sets[a],n).slice(0,len);
     row[idx]=out;
     if(c==='u81a')return ask(sets[a][0]+', '+sets[a][1]+'은 ‘나리’이고 '+sets[b][0]+', '+sets[b][1]+'은 ‘나리’가 아닙니다. '+sets[n%2?a:b][3]+'도 나리입니까?',n%2?'예':'아니요','‘나리’는 '+categories[a]+'에 붙인 이름입니다.');
     if(c==='u106a')return ask('분류가 잘못된 짝을 찾으세요. '+row.map((v,i)=>signs[i]+' '+categories[a]+'과 '+v).join('　'),signs[idx],out+'의 분류는 '+categories[b]+'입니다.');

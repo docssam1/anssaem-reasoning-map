@@ -1,10 +1,12 @@
+import {extraIds} from './extra_ids.js';
+import {dynamicItem,limit} from './continuous.js';
 // Public, read-only snapshot. A linked exercise can be previewed and printed,
 // but it cannot become a course, a search result or a generation source.
-import {replacements} from './replacements.js';
-import {variants} from './public_variants.js?v=renew1';
+import {replacements} from './replacements.js?v=cont1';
+import {variants} from './public_variants.js?v=cont1';
 import {search, recognize} from './public_search.js?v=volumes';
 import {fieldsRows,fieldsById,fieldData} from './fields_lessons.js';
-import {fieldPool} from './fields_bank.js?v=direct1';
+import {fieldPool} from './fields_bank.js?v=cont1';
 let searchable;
 
 const memo = new Map();
@@ -34,7 +36,7 @@ async function read(path,body){
     searchable ??= [...fieldsRows,...(await load('search')).filter(r=>!fieldsById.has(r.id))];
     return search(body.query,searchable);
   }
-  if(route==='/api/variants')return variants(body,k=>fieldsById.has(k)?fieldPool(fieldsById.get(k),body.level):load('variants/'+k),k=>load('q/'+k));
+  if(route==='/api/variants')return variants(body,k=>fieldsById.has(k)?fieldPool(fieldsById.get(k),body.level):load('variants/'+k),k=>load('q/'+k),k=>extraIds.has(k)?load('extra/'+k):null);
   if(!identifier.test(id))return missing();
   if(route==='/api/book')return load('book/'+id);
   const field=fieldsById.get(id);
@@ -63,19 +65,19 @@ async function read(path,body){
   // Keep existing guided comparisons on other sources intact.
   const practice=params.get('practice');
   const tier=route==='/api/practice'?params.get('level'):practice?.split('-')[0];
-  if(doc.maps && ['62b792a0af4f373271','8b447c7f3faa3dea25','9828cabd6532726e9b'].includes(id)
+  if(doc.maps && (limit(id)||['62b792a0af4f373271','8b447c7f3faa3dea25','9828cabd6532726e9b'].includes(id))
       && ['easy','same','hard'].includes(tier)){
     const pool=replacements(id,tier);
-    const at=index=>pool[Math.floor(index*pool.length/3)];
+    const at=index=>limit(id)?dynamicItem(id,tier,Math.floor((index+.2)*limit(id)/3)):pool[Math.floor(index*pool.length/3)];
     if(route==='/api/practice')return {items:[0,1,2].map(index=>{
       const {prompt,visual}=at(index);
       return {index,prompt,visual};
     })};
     if(/^(easy|same|hard)-[0-2]$/.test(practice)){
-      const {prompt,visual,solpic,answer,solution,ref,comparison}=at(Number(practice.at(-1)));
+      const {prompt,visual,solpic,answer,solution,ref,comparison,hint}=at(Number(practice.at(-1)));
       const key={answer,solution,visual:solpic};
       if(route==='/api/item')return {...doc.modes[practice].item,prompt,visual,row:doc.row,
-        fingerprint:ref,hints:[solution.split('\n')[0]],draw:!!visual};
+        fingerprint:ref,hints:[hint||solution.split('\n')[0]],draw:!!visual};
       if(route==='/api/teacher-key')return key;
       if(route==='/api/lesson')return {...key,comparison,lines:solution.split('\n')};
     }

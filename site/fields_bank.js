@@ -1,7 +1,7 @@
 import {paperVariant} from './fields_paper.js';
-import {extraVariant} from './fields_extra_bank.js';
+import {extraVariant} from './fields_extra_bank.js?v=cont1';
 import {entries} from './fields_full_data.js';
-import {digitTopics,digitVariant} from './fields_digits.js';
+import {digitTopics,digitVariant} from './fields_digits.js?v=cont1';
 import {ancientTopics,ancientVariant} from './fields_ancient.js';
 import {label,rect,dot,line,frame,segments,match,shape,trail,maze,tower,bag} from './fields_figures.js';
 
@@ -284,11 +284,29 @@ export function mazeRoutes(nums){
   }
   walk([0]);return routes;
 }
+// Extend only families whose constraints remain valid beyond the first ten.
+const ranges=new Map();
+for(const [count,codes] of [
+  [20,'u201 u202 u203 u205 u206 u208 u209 u216 u807'],
+  [12,'u83a u85b u86b u107a'],
+  [25,'u86a u106a'],
+  [15,'l83a'],
+  [16,'l90b'],
+  [144,'m60a m61a m61b m63b m64a m65a m67a m103a'],
+  [96,'u52b u54a u55a l34a l35a l35b l39a l42a l43a l98a'],
+  [72,'u36a u36b u37a u37b u39a u39b u41b u42a u42b u99a'],
+  [50,'l57a l58a l58b l60a l60b l61a l62a l63b l64a l65a l65b l66a l67a l102a l103a'],
+  [25,'m69a m71a m71b m72a m73a m73b m74a m74b m75a m75b m76a m76b m77b m78a m78b m79a m79b m104a m104b m105b'],
+  [32,'l36a l39b l41a l99b l37b l38a l37a l99a l38b l41b l40b'],
+  [60,'l21a u2 u2c u3 m6 m8 l1 l8'],
+])for(const code of codes.split(' '))ranges.set(code,count);
+
 // Stable candidate order is also used when re-opening the answer sheet.
 export function fieldPool(row,tier='same'){
   const d=['easy','same','hard'].indexOf(tier), seen=new Set(), pool=[];
   if(d<0)return pool;
-  for(let n=0;n<24&&pool.length<10;n++){
+  const count=ranges.get(row.code);
+  for(let n=0;n<(count||24)&&pool.length<(count||10);n++){
     const v=puzzle(row.code,n,d);
     if(!v)continue;
     const key=v.prompt+'|'+v.visual;

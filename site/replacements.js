@@ -1,6 +1,6 @@
 // Each family preserves the unknown and the relation in the source. The tier
 // changes what has to be inferred, not just the range of the operands.
-import {division, polygons} from './replacement_figures.js';
+import {division, polygons} from './replacement_figures.js?v=cont1';
 const families=new Map([
   ['5d27f45b4d3b681e4b',coins], ['361ea8ed0de58586d1',mirrors],
   ['618b3de23c16d22f37',milk], ['455f9e3c1c467ebf23',dice],
@@ -18,7 +18,8 @@ export function replacements(source,tier){
   const prefix=source+({easy:'d',same:'e',hard:'f'})[tier];
   if(!cache.has(prefix)){
     const pool=[],seen=new Set();
-    for(let i=0;i<120;i++){
+    const count=make===polygons?14:make===division?120:480;
+    for(let i=0;i<count;i++){
       const item=make({i,e:tier==='easy',h:tier==='hard',name:['지우','민재','유나','수아','준서'][i%5]});
       if(!item)continue;
       const key=item.prompt.replace(/^(지우|민재|유나|수아|준서)는 /,'')+(item.visual||'');
@@ -41,7 +42,7 @@ function steps(prompt,answer,difference,assume,compare,divide){
 
 function coins({i,e,h,name}){
   const month=[3,4,6,7,9,10][i%6],days=[4,6,9].includes(month)?30:31;
-  const bonus=h?2+i%5:0,n=e?12+i%9:days+bonus,x=3+i%(e?8:23),a=e?100:[50,100][i%2],d=500-a;
+  const bonus=h?2+i%5:0,n=e?12+i%9+Math.floor(i/120)*9:days+bonus,x=3+i%(e?8:23),a=e?100:[50,100][i%2],d=500-a;
   return steps(`${name}는 ${e?n+'일 동안':month+'월 한 달 동안'} 매일 ${a}원짜리와 500원짜리 동전 중 한 개를 골라 저금했습니다.${h?' 그중 '+bonus+'일은 이 두 종류 중 한 개씩 더 넣었습니다.':''} 모두 ${n*a+x*d}원을 모았다면 500원짜리 동전은 몇 개입니까?`,
     x+'개',`500−${a}=${d}원`,
     `${e?'':month+'월은 '+days+'일입니다. '}${h?days+'+'+bonus+'='+n+'개를 넣었습니다. ':''}모두 ${a}원짜리라면 ${a}×${n}=${a*n}원입니다.`,
@@ -58,7 +59,7 @@ function mirrors({i,e,h}){
 }
 
 function milk({i,e,h}){
-  const n=e?1:2+i%3,a=e?300:310+10*(i%11),b=a+(e?100:30+10*(i%4)),x=2+i%27,d=(b-a)*n;
+  const n=e?1:2+i%3,a=e?300+50*Math.floor(i/120):310+10*(i%11),b=a+(e?100:30+10*(i%4)),x=2+i%27,d=(b-a)*n;
   const total=a*30*n+x*d,off=h?100*(i%6+1):0;
   return steps(`4월 한 달 동안 매일 우유를 ${n}팩씩 샀습니다. 한 팩에 ${a}원이던 우유값이 ${b}원으로 올랐습니다. ${h?'한 달치 우유값에서 '+off+'원을 할인받아 ':''}모두 ${total-off}원을 냈다면 4월 며칠부터 우유값이 올랐습니까?`,
     (31-x)+'일',`하루에 더 내는 돈은 (${b}−${a})×${n}=${d}원입니다.`,
@@ -68,7 +69,7 @@ function milk({i,e,h}){
 }
 
 function dice({i,e,h}){
-  const a=e?1:2+i%3,b=a+1+i%4,d=a+b,k=2+i%7,n=d*k,x=k*a,tie=h?2+i%5:0;
+  const a=e?1+Math.floor(i/120):2+i%3,b=a+1+i%4,d=a+b,k=2+i%7,n=d*k,x=k*a,tie=h?2+i%5:0;
   return steps(`형과 동생이 주사위 놀이를 ${n+tie}번 했습니다. 동생이 이기면 형에게서 연필 ${b}자루를 받고, 지면 형에게 ${a}자루를 줍니다. ${h?'비긴 '+tie+'번은 연필을 주고받지 않았습니다.':'비긴 적은 없습니다.'} 놀이가 끝난 뒤 동생의 연필 수가 처음과 같았습니다. ${e?'모두 졌다면 연필을 '+n*a+'자루 잃었을 것입니다. ':''}동생은 몇 번 이겼습니까?`,
     x+'번',`진 판을 이긴 판으로 바꾸면 ${a}+${b}=${d}자루가 늘어납니다.`,
     `${h?'승부가 난 판은 '+(n+tie)+'−'+tie+'='+n+'판입니다. ':''}모두 졌다면 ${n}×${a}=${n*a}자루를 잃습니다.`,
@@ -76,7 +77,7 @@ function dice({i,e,h}){
 }
 
 function animals({i,e,h}){
-  const n=(e?7:25)+i%(e?8:21),x=2+i%(e?5:19),out=h?1+i%4:0;
+  const n=(e?7+Math.floor(i/120)*8:25)+i%(e?8:21),x=2+i%(e?5:19),out=h?1+i%4:0;
   return steps(`농장에 돼지와 닭이 모두 ${n}마리 있습니다. ${h?'닭 '+out+'마리가 밖으로 나간 뒤 남은 동물의 ':''}다리를 세어 보니 모두 ${2*(n-out)+2*x}개였습니다. ${e?'모두 닭이라면 다리는 '+2*n+'개입니다. ':''}돼지는 몇 마리입니까?`,
     x+'마리','돼지는 닭보다 다리가 4−2=2개 더 많습니다.',
     `모두 닭이라면 다리는 ${n}×2=${n*2}개입니다.`,
@@ -85,7 +86,7 @@ function animals({i,e,h}){
 }
 
 function pens({i,e,h}){
-  const a=e?100:250+10*(i%5),d=e?100:150+50*(i%3),b=a+d,x=2+i%(e?6:13),y=3+i%(e?7:14),n=x+y;
+  const a=e?100+50*Math.floor(i/120):250+10*(i%5),d=e?100:150+50*(i%3),b=a+d,x=2+i%(e?6:13),y=3+i%(e?7:14),n=x+y;
   const total=a*n+d*y,change=h?100*(i%8+1):0;
   return steps(`색연필은 한 자루에 ${a}원, 펜은 한 자루에 ${b}원입니다. 두 종류를 합하여 ${n}자루 사고 ${total+change}원을 냈습니다. ${h?'거스름돈으로 '+change+'원을 받았습니다. ':''}${e?'펜은 몇 자루 샀습니까?':'색연필과 펜을 각각 몇 자루씩 샀습니까?'}`,
     e?y+'자루':`색연필 ${x}자루, 펜 ${y}자루`,`${b}−${a}=${d}원`,
@@ -95,7 +96,7 @@ function pens({i,e,h}){
 }
 
 function quiz({i,e,h,name}){
-  const a=e?10:20+10*(i%4),b=a+10*(1+i%3),d=a+b,k=1+i%5,n=d*k/10,x=a*k/10,skip=h?1+i%6:0;
+  const a=e?10+10*Math.floor(i/120):20+10*(i%4)+10*Math.floor(i/120),b=a+10*(1+i%3),d=a+b,k=1+i%5,n=d*k/10,x=a*k/10,skip=h?1+i%6:0;
   return steps(`${name}는 ${n+skip}문제가 나온 퀴즈 대회에 참가했습니다. 0점에서 시작하여 맞히면 ${b}점을 얻고 틀리면 ${a}점을 잃습니다. ${h?'풀지 않은 '+skip+'문제는 점수가 그대로입니다.':'모든 문제를 풀었습니다.'} ${e?'모두 틀리면 '+a*n+'점을 잃습니다. ':''}마지막 점수가 0점이라면 몇 문제를 맞혔습니까?`,
     x+'문제',`틀린 문제를 맞힌 것으로 바꾸면 ${a}+${b}=${d}점이 늘어납니다.`,
     `${h?'푼 문제는 '+(n+skip)+'−'+skip+'='+n+'문제입니다. ':''}모두 틀리면 ${n}×${a}=${n*a}점을 잃습니다.`,
@@ -103,7 +104,7 @@ function quiz({i,e,h,name}){
 }
 
 function points({i,e,h,name}){
-  const a=e?2:3,b=e?4:5,d=b-a,x=3+i%8,y=x+1+i%6,c=1+i%3,w=c+1+i%4,n=x+y,score=a*x+b*y,max=score+a*c+b*w;
+  const a=(e?2:3)+Math.floor(i/120),b=a+2,d=b-a,x=3+i%8,y=x+1+i%6,c=1+i%3,w=c+1+i%4,n=x+y,score=a*x+b*y,max=score+a*c+b*w;
   return steps(`수학 대회에 ${a}점짜리와 ${b}점짜리 문제가 나왔습니다. ${e?'':'전체 '+(n+c+w)+'문제를 모두 맞히면 '+max+'점입니다. '}${name}는 ${e?n+'문제를 맞혀':(c+w)+'문제를 틀려'} ${score}점을 받았습니다. 맞힌 문제의 배점을 서로 바꾸면 몇 점입니까?${h?' 틀린 문제 중 '+b+'점짜리는 몇 문제입니까?':''}`,
     (b*x+a*y)+'점'+(h?', '+w+'문제':''),`${b}−${a}=${d}점`,
     `${e?'':'맞힌 문제는 '+(n+c+w)+'−'+(c+w)+'='+n+'문제입니다. '}모두 ${a}점짜리라면 ${a}×${n}=${a*n}점입니다.`,
@@ -112,7 +113,7 @@ function points({i,e,h,name}){
 }
 
 function potatoes({i,e,h}){
-  const p=3+i%5,x=2+i%4,n=p*x,a=5+i%6,d=p*(2+i%3),b=a+d,total=b*n-x*d,g=h?3+i%7:0;
+  const p=3+i%5,x=2+i%4,n=p*x,a=5+i%6+Math.floor(i/120)*6,d=p*(2+i%3),b=a+d,total=b*n-x*d,g=h?3+i%7:0;
   return steps(`비가 오는 날에는 하루에 감자를 ${a}상자씩, 맑은 날에는 ${b}상자씩 캤습니다. ${e?n+'일 동안 ':'하루 평균 '+total/n+'상자씩 '}${h?'캐서 '+g+'상자를 이웃에 나누어 주고 '+(total-g)+'상자가 남았습니다.':'모두 '+total+'상자를 캤습니다.'} 비가 온 날은 며칠입니까?`,
     x+'일',`하루에 ${b}−${a}=${d}상자 차이가 납니다.`,
     `${h?'모두 '+(total-g)+'+'+g+'='+total+'상자를 캤습니다. ':''}${e?'':'감자를 캔 날은 '+total+'÷'+total/n+'='+n+'일입니다. '}날마다 맑았다면 ${b}×${n}=${b*n}상자입니다.`,
@@ -147,7 +148,7 @@ function stairs({i,e,h}){
 }
 
 function toss({i,e,h}){
-  const n=(e?8:15)+i%7,a=e?1:1+i%2,b=a+2+i%3,d=a+b,x=n-2-i%(e?2:5),goal=d*x-a*n-(h?1+i%(d-1):0);
+  const n=(e?8+Math.floor(i/120)*7:15)+i%7,a=e?1:1+i%2,b=a+2+i%3,d=a+b,x=n-2-i%(e?2:5),goal=d*x-a*n-(h?1+i%(d-1):0);
   return steps(`동전을 던져 앞면이 나오면 앞으로 ${b}걸음, 뒷면이 나오면 뒤로 ${a}걸음 갑니다. ${n}번 던진 뒤 출발점보다 앞으로 ${goal}걸음 이상 가려면 앞면이 최소 몇 번 나와야 합니까?${e?' 모두 뒷면이면 출발점에서 '+a*n+'걸음 뒤에 있습니다.':''}`,
     x+'번',`뒷면을 앞면으로 바꾸면 ${b}+${a}=${d}걸음 더 갑니다.`,
     `모두 뒷면이라면 ${a}×${n}=${a*n}걸음 뒤에 있습니다.`,

@@ -56,7 +56,9 @@ function nim(code,n,d,ask){
   return ask('두 사람이 번갈아 게임을 합니다. '+where+' 먼저 시작한 사람이 항상 이기려면 첫 차례에 몇 '+u+'을 '+(u==='개'?'가져가야':'사용해야')+' 합니까?'+(!d?' 둘이 합쳐 '+(max+1)+u+'씩 맞춰 보세요.':''),r+u,'처음에 '+r+u+'을 쓰면 '+(total-r)+u+'이 남습니다. 그다음부터 두 사람이 합쳐 '+(max+1)+u+'씩 쓰면 마지막 차례가 돌아옵니다.',track(total,code==='m79a'));
 }
 function venn(c,n,d,ask){
-  const x=3+n+d,y=1+n%4,z=4+n%5+d,a=x+y,b=y+z,total=x+y+z;
+  // Vary the three disjoint regions, then derive the two totals.
+  const x=3+d+(n<10?n:n%12),y=1+(n<10?n%4:Math.floor(n/12)%6),
+    z=4+d+(n<10?n%5:(n+Math.floor(n/72))%8),a=x+y,b=y+z,total=x+y+z;
   const nums=['m60a','m61a','m61b','m63b','m64a','m65a','m67a','m103a'];
   const pic=(left,right,values)=>frame('겹치는 곳은 한 번만',200,dot(208,109,87,'#d9f4fc',blue,1.8)+dot(332,109,87,'#d3fbe963',mint,1.8)+label(164,20,left,blue,17)+label(369,20,right,mint,17)+values.map((t,i)=>label(166+i*104,117,t,red,20)).join(''));
   if(c==='m60a'||c==='m103a'){
@@ -79,7 +81,7 @@ function venn(c,n,d,ask){
     return ask('각 친구가 좋아하는 간식을 보고 세 원 안에 이름을 쓰세요. '+lst.map((s,i)=>people[i]+'('+s.replaceAll('와 ', ', ')+')').join(', '),lst.map((s,i)=>people[i]+' → '+s.replaceAll('와 ','·')).join(' / '),'한 가지면 그 원에만, 두 가지면 두 원이 겹치는 곳에, 세 가지면 한가운데에 씁니다.',diagram(false),diagram(true));
   }
   if(nums.includes(c)){
-    const both=c==='m64a'||c==='m61a',neither=c==='m67a',only=c==='m63b',alone=c==='m61b',outside=n+2+d;
+    const both=c==='m64a'||c==='m61a',neither=c==='m67a',only=c==='m63b',alone=c==='m61b',outside=n%10+2+d;
     const p=only?'두 운동 중 한 가지 이상을 좋아하는 학생이 '+total+'명입니다. 수영을 좋아하는 학생이 '+a+'명이면 달리기만 좋아하는 학생은 몇 명입니까?':
       alone?'수영만 좋아하는 학생은 '+x+'명, 달리기를 좋아하는 학생은 '+b+'명입니다. 둘 중 한 가지 이상을 좋아하는 학생은 몇 명입니까?':
       '수영을 좋아하는 학생은 '+a+'명, 달리기를 좋아하는 학생은 '+b+'명입니다. '+(both?'한 가지 이상을 좋아하는 학생이 '+total+'명이면 둘 다 좋아하는 학생은 몇 명입니까?':'두 가지 모두 좋아하는 학생은 '+y+'명입니다. '+(neither?'전체 '+(total+outside)+'명 중 둘 다 좋아하지 않는 학생은 몇 명입니까?':'한 가지 이상 좋아하는 학생은 몇 명입니까?'));

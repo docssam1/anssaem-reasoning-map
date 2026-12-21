@@ -1,4 +1,5 @@
-import {replacements} from './replacements.js';
+import {dynamicItem,limit} from './continuous.js';
+import {replacements} from './replacements.js?v=cont1';
 import {capacity,numbered} from './number_variants.js';
 import {levelPool} from './variant_levels.js?v=graded2';
 // The teacher sheet repeats the student's request. Select from the same ordered
@@ -33,18 +34,32 @@ function generated(id,seed,ref,used){
 const validRef=ref=>typeof ref==='string'&&/^[0-9a-f]{24}$/.test(ref);
 const validList=list=>Array.isArray(list)&&list.length<=900&&list.every(validRef);
 
-export async function variants(body,load,loadSource){
-  const {ids,seed,skip=[],avoid=[],refs,progress,level}=body||{};
+export async function variants(body,load,loadSource,loadMore){
+  const {ids,seed,skip=[],avoid=[],recent,refs,progress,level}=body||{};
   if((level!==undefined&&!['easy','same','hard'].includes(level))||!Array.isArray(ids)||!ids.length||ids.length>20||new Set(ids).size!==ids.length||
      !ids.every(id=>typeof id==='string'&&/^[0-9a-f]{18}$/.test(id))||
+     (recent!==undefined&&(!Array.isArray(recent)||recent.length!==ids.length||!recent.every(validList)))||
      !validList(skip)||!validList(avoid)||
      (refs===undefined ? typeof seed!=='string'||!/^[0-9a-f]{16}$/.test(seed)
                        : !Array.isArray(refs)||refs.length!==ids.length||!refs.every(validRef))){
     throw Error('선택한 문항과 문제지 정보를 다시 확인해 주세요.');
   }
 
+  const used=new Set([...skip,...avoid,...(recent||[]).flat()]);
   let loaded=0;
   const pools=await Promise.all(ids.map(async (id,i)=>{
+    const size=level&&limit(id);
+    if(size && (body.generate===true||refs)){
+      const ref=refs?.[i],first=ref?parseInt(ref.slice(-5),16):Math.floor(fraction(seed,id)*size);
+      for(let j=0;j<(ref?1:Math.min(used.size+1,size));j++){
+        const item=dynamicItem(id,level,(first+j)%size);
+        if((!ref||item.ref===ref)&&!used.has(item.ref)){
+          progress?.(++loaded,ids.length);
+          return {pool:[item],preferred:1,continuous:true};
+        }
+      }
+      if(!ref)return {pool:[],preferred:0};
+    }
     const rows=await load(id);
     if(!Array.isArray(rows)||!rows.length||rows.some(row=>row?.source!==id||!validRef(row.ref))){
       throw Error('유사문제 자료를 확인할 수 없어요. 다시 골라 주세요.');
@@ -58,12 +73,22 @@ export async function variants(body,load,loadSource){
     }
     const result=rows.some(row=>row.tier) ? levelPool(rows,null,level??'same') :
       level ? levelPool(rows,await loadSource(id),level) : {pool:rows,preferred:rows.length};
+    // Fetch the checked extension only after the initial set is exhausted.
+    // An explicit reference may refer to an older printed sheet.
+    if(loadMore && level && (refs||body.generate===true) &&
+       !result.pool.some(r=>refs?r.ref===refs[i]:!used.has(r.ref))){
+      const more=await loadMore(id);
+      if(more){
+        if(!Array.isArray(more)||more.some(r=>r.source!==id||!validRef(r.ref)))throw Error('문항 정보를 다시 확인해 주세요.');
+        result.pool.push(...more.filter(r=>r.tier===level));
+      }
+    }
     progress?.(++loaded,ids.length);
     return result;
   }));
 
-  const used=new Set([...skip,...avoid]);
-  return pools.map(({pool:rows,preferred},i)=>{
+
+  return pools.map(({pool:rows,preferred,continuous},i)=>{
     const available=rows.filter(row=>!used.has(row.ref));
     const first=rows.slice(0,preferred).filter(row=>!used.has(row.ref));
     const id=ids[i];
@@ -77,7 +102,7 @@ export async function variants(body,load,loadSource){
     }
     const {source,ref,kind,prompt,visual,version}=item;
     used.add(ref);
-    const canSwap=item.canSwap&&rows.some(row=>row.ref!==ref);
+    const canSwap=item.canSwap&&(continuous||rows.some(row=>row.ref!==ref));
     const question={source,ref,kind,canSwap,prompt,visual,version};
     if(body.key===true||body.teacher===true){
       const {answer,solution,solpic}=item;

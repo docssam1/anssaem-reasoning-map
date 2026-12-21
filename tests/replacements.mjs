@@ -106,7 +106,7 @@ let count=0;
 for(const level of ['easy','same','hard']){
   for(const [i,id] of ids.entries()){
     const items=replacements(id,level),seen=new Set();
-    assert(items.length>=8);
+    assert(items.length>=(i===15?14:i===14?36:40));
     for(const v of items){
       if(i===9){
         const [a,x,b,y]=nums(v.answer);

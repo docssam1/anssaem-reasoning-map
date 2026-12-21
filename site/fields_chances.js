@@ -120,10 +120,11 @@ function order(c,n,d,ask){
   }
   if(['l83a','l84b','l86b','l89a','l90b'].includes(c)){
     const coins=c==='l90b',digit=c==='l84b',color=c==='l86b',town=c==='l83a',first=n%4;
-    const a=coins?['10원','50원','100원','500원']:digit?[1+n%5,6+n%2,8+n%2].map(String):town?shift(['가','나','다','라','마'],n).slice(0,3):color?shift(['파랑','노랑','빨강','초록','보라'],n).slice(0,2):ways(['가위','바위','보'])[n%6];
-    const all=ways(a).filter(v=>coins?v[first]===a[(n+d)%4]:town?v[0]===a[0]:c==='l89a'?v[Math.floor(n/3)%2]!==a[0]:true);
-    const prompt=coins?a.join(', ')+' 동전을 네 칸에 하나씩 놓습니다. '+a[(n+d)%4]+'을 '+(first+1)+'번째 칸에 놓는 방법은 모두 몇 가지입니까?':town?a.join(', ')+' 마을을 한 번씩 방문합니다. '+a[0]+' 마을에서 출발하는 순서를 모두 쓰세요.':digit?a.join(', ')+'을 한 번씩 사용하여 만들 수 있는 세 자리 수를 나뭇가지 그림으로 나타내세요.':color?a.join(', ')+' 두 색을 한 번씩만 써서 두 칸을 칠하는 방법은 모두 몇 가지입니까?':'세 번에 걸쳐 '+a.join(', ')+'를 한 번씩 냅니다. '+(Math.floor(n/3)%2+1)+'번째에 '+a[0]+'를 내지 않는다면 가능한 순서를 모두 쓰세요.';
-    const pic=frame('놓을 자리',93,join(a.length,i=>rect(270+97*(i-a.length/2),11,96,69)+(coins&&i===first?label(318+97*(i-a.length/2),55,a[(n+d)%4],blue,19):'')));
+    const a=coins?['10원','50원','100원','500원']:digit?[1+n%5,6+n%2,8+n%2].map(String):town?shift(['가','나','다','라','마'],n).slice(0,3):color?shift(['파랑','노랑','빨강','초록','보라'],n).filter((_,i)=>!i||i===1+Math.floor(n/5)%2):ways(['가위','바위','보'])[n%6];
+    const fixed=(n+d+Math.floor(n/4))%4,depart=Math.floor(n/5)%3,excluded=Math.floor(n/3)%3;
+    const all=ways(a).filter(v=>coins?v[first]===a[fixed]:town?v[0]===a[depart]:c==='l89a'?v[excluded]!==a[0]:true);
+    const prompt=coins?a.join(', ')+' 동전을 네 칸에 하나씩 놓습니다. '+a[fixed]+'을 '+(first+1)+'번째 칸에 놓는 방법은 모두 몇 가지입니까?':town?a.join(', ')+' 마을을 한 번씩 방문합니다. '+a[depart]+' 마을에서 출발하는 순서를 모두 쓰세요.':digit?a.join(', ')+'을 한 번씩 사용하여 만들 수 있는 세 자리 수를 나뭇가지 그림으로 나타내세요.':color?a.join(', ')+' 두 색을 한 번씩만 써서 두 칸을 칠하는 방법은 모두 몇 가지입니까?':'세 번에 걸쳐 '+a.join(', ')+'를 한 번씩 냅니다. '+(excluded+1)+'번째에 '+a[0]+'를 내지 않는다면 가능한 순서를 모두 쓰세요.';
+    const pic=frame('놓을 자리',93,join(a.length,i=>rect(270+97*(i-a.length/2),11,96,69)+(coins&&i===first?label(318+97*(i-a.length/2),55,a[fixed],blue,19):'')));
     const draw=frame('순서대로 나누기',all.length*39+13,all.map((v,i)=>v.map((s,j)=>label(270+102*(j-(v.length-1)/2),32+i*39,s,blue,17)+(j?line(`M${205+102*(j-(v.length-1)/2)} ${26+39*i}h30`,teal,1):'')).join('')).join(''));
     return ask(prompt,coins||color?all.length+'가지':all.map(v=>v.join(digit?'':'→')).join(', '),'고정된 자리가 있으면 먼저 채우고, 그다음 빈자리에 놓을 수 있는 것을 하나씩 바꿉니다. 모두 '+all.length+'가지입니다.',pic,draw);
   }
