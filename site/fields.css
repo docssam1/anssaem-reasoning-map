@@ -259,3 +259,24 @@
  #study.fields-study .fb-result:not(:empty){display:flex;align-items:center;gap:10px;flex:none;margin-top:3px;padding:4px 10px;border-radius:10px;background:#fff9dc;color:#244b87;font:clamp(16px,2.9dvh,24px)/1.25 GaeguLesson,sans-serif;overflow-wrap:anywhere}
  #study.fields-study .fb-result:not(:empty)::before{content:"답";color:#655626;font:bold 13px sans-serif;flex:none}
 }
+
+@media screen{
+  .fb-intro-open{display:inline-flex;align-items:center;gap:10px;background:#102443;color:white;border:0;border-radius:32px;font-weight:700;padding:12px 18px;margin:18px auto 26px;font-size:clamp(14px,1.55vw,18px)}
+  .fb-intro-open span{color:#58edc8}
+  .fb-intro-open small{font-size:.82em;color:#ffda55}
+  .fb-intro-open:hover{background:#085b58}
+  .fb-intro{width:min(96vw,1280px,calc((100dvh - 82px)*16/9));max-width:none;max-height:none;padding:0;border:none;border-radius:16px;background:#0e203e;color:white}
+  .fb-intro::backdrop{background:#071833db}
+  .fb-intro form{display:flex;align-items:center;justify-content:space-between;padding:4px 14px 4px 20px}
+  .fb-intro form button{background:none;color:white;font-weight:700;border:none;padding:11px 9px}
+  .fb-intro video{display:block;width:100%;aspect-ratio:16/9}
+}
+@media screen and (orientation:landscape) and (max-height:650px){
+  .fb-landing header{display:flex;align-items:center;justify-content:center;gap:3vw}
+  .fb-landing header h1{font-size:clamp(18px,3vw,27px)}
+  .fb-intro-open{margin:0;padding:8px 12px;font-size:13px}
+}
+@media screen and (max-width:550px){
+ .fb-intro-open{padding:10px 12px;gap:6px;margin:13px auto 18px}
+ .fb-intro form{font-size:14px}
+}
