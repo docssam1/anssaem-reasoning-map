@@ -159,7 +159,13 @@ export function batchPicker(api,course){
         let [data]=await draw([entry],[...skip],page);
         // Narrow parameter ranges may run out. Keep the visible sheet distinct.
         if(page.isConnected&&!data&&entry.data.kind==='반복 생성'){
-          [data]=await draw([entry],entries.map(e=>e.data.ref),page);
+          const visible=entries.map(e=>e.data.ref);
+          // Try older off-sheet problems first, even after the pool cycles.
+          const history=[...seen.get(entry.row.id)].filter(ref=>!visible.includes(ref));
+          while(page.isConnected&&!data&&history.length){
+            history.splice(0,Math.ceil(history.length/2));
+            [data]=await draw([entry],visible.concat(history),page);
+          }
         }
         if(!page.isConnected)return;
         if(!data){note.textContent=where(entry.row)+' · 더 바꿀 문제가 없어 지금 문제를 유지했어요.';entry.data.canSwap=false;button.hidden=true;return}

@@ -61,6 +61,13 @@ for(const lookup of [{...options,key:true},{ids,level:'same',refs:selected,key:t
 const swaps=await variants({...options,skip:selected},rows);
 swaps.forEach((s,i)=>assert.notEqual(s.prompt,students[i].prompt));
 for(const level of ['easy','hard']){
-  assert((await variants({...options,level},rows)).every(i=>i.prompt===level));
+  const draws=await variants({...options,level},rows);
+  draws.forEach((q,i)=>{
+    if([1,2,3].includes(i)){
+      assert.equal(q.ref.slice(0,19),ids[i]+(level==='easy'?'d':'f'));
+      assert(q.prompt.length>20 && q.canSwap);
+    }else assert.equal(q.prompt,level);
+  });
+  assert((await variants({...options,level,generate:false},rows)).every(i=>i.prompt===level));
   await assert.rejects(variants({ids,level,refs:selected},rows));
 }

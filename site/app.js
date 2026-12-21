@@ -16,7 +16,7 @@ import {mountLesson} from './lesson.js?v=ink1';
 import {mountConnections} from './connections.js?v=docssam3';
 import {mountSelection} from './selection.js?v=books1';
 import {mountMap} from './map.js?v=docssam3';
-import {batchPicker} from './batch.js?v=books1';
+import {batchPicker} from './batch.js?v=renew1';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -42,7 +42,7 @@ function api(path,body){
   return navigation.get(path);
 }
 async function request(path,body){
-  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=books1')).request(path,body);
+  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=renew1')).request(path,body);
   const headers={'X-Study':'1'};
   const args={headers};
   if(body!==undefined){
