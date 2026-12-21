@@ -15,7 +15,14 @@ const answer=a=>Array.isArray(a)?a.join(', '):a && typeof a==='object'?Object.en
 const where=r=>[r.code&&r.book,r.chapter && r.chapter+'단원',r.page+'쪽',r.number].filter(Boolean).join(' · ');
 
 export function batchPicker(api,course){
-  const chosen=new Map(),seen=new Map();
+  const lists=new Map(),seen=new Map();
+  let chosen,scope;
+  function useBook(book){
+    scope=book;
+    if(!lists.has(book))lists.set(book,new Map());
+    chosen=lists.get(book);
+  }
+  useBook('olympiad');
   const dock=el('aside','selection-dock batch-dock');
   const count=el('strong',''),status=el('span','batch-warning');
   status.setAttribute('role','status');
@@ -58,15 +65,15 @@ export function batchPicker(api,course){
   form.onsubmit=e=>{
     e.preventDefault();level=form.elements.level.value;copies=Number(form.elements.copies.value);
     settings.close();
-    if(location.hash==='#variants')show(document.querySelector('#app'));
-    else location.hash='variants';
+    if(location.hash.startsWith('#variants'))show(document.querySelector('#app'));
+    else location.hash='variants/'+scope;
   };
   window.addEventListener('hashchange',()=>settings.close());
   const open=btn('유사문제 만들기',configure,'batch-main');
   dock.append(count,status,btn('선택 해제',()=>{chosen.clear();refresh()}),open);
   document.body.append(dock);
   function refresh(){
-    const paper=location.hash==='#variants'||location.hash==='#paper';
+    const paper=location.hash.startsWith('#variants')||location.hash.startsWith('#paper');
     dock.hidden=!chosen.size||paper;
     document.body.classList.toggle('batch-active',!dock.hidden);
     count.textContent=chosen.size+'문제 선택';
@@ -114,7 +121,7 @@ export function batchPicker(api,course){
     const note=el('p','batch-note','문제를 만들고 있어요.');
     note.setAttribute('role','status');
     const output=el('div','worksheet-output');output.id='worksheet-output';
-    const back=btn('← 다시 고르기',()=>chosen.size?history.back():location.replace('#chapters'));
+    const back=btn('← 다시 고르기',()=>chosen.size?history.back():location.replace('#bank/'+scope));
     const toggle=btn('교사용 풀이',()=>render(!teacher));
     const print=btn('문제지 인쇄',()=>window.print(),'batch-main');
     const edit=btn('설정 변경',configure);
@@ -221,5 +228,5 @@ export function batchPicker(api,course){
     }
     await render(false);
   }
-  return {bind,show,refresh};
+  return {bind,show,refresh,useBook};
 }

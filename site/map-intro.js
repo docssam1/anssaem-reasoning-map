@@ -47,7 +47,7 @@ export function addIntro(host,home=false){
   <div class="gm-guide">
    <article><span aria-hidden="true">✎</span><h3>그림 위에서 한 단계씩</h3><p>색종이를 펼치면 잘라 낸 자리는 어디로 갈까요? 독쌤의 목소리와 손필기를 따라가다 잠깐 멈추고, 아이가 다음 선을 직접 그어 보게 하세요.</p><a href="#q/fb210000000000011b/play">색종이 접기 손필기 보기 →</a></article>
    <article><span aria-hidden="true">×3</span><h3>다른 문제로 다시 확인하기</h3><p>풀이를 들은 뒤에는 비슷한 문제를 혼자 풀어 보세요. 교재에서 여러 문제를 골라 난이도와 문제당 개수를 정하면 한 장씩 뽑아 쓸 수 있는 시험지가 만들어져요.</p><a href="#fields/upper/2">수와 숫자 유사문제 만들기 →</a></article>
-   <article><span aria-hidden="true">✓</span><h3>우리 아이에게 맞춘 시험지</h3><p>교재와 단원이 달라도 함께 연습할 문제를 한 시험지에 담을 수 있어요. 아이에게 줄 문제지와 채점할 때 볼 정답·풀이를 따로 인쇄하세요.</p><a href="#bank">통합 문제은행 열기 →</a></article>
+   <article><span aria-hidden="true">✓</span><h3>우리 아이에게 맞춘 시험지</h3><p>한 교재에서 복습할 단원을 골라 시험지에 담으세요. 아이에게 줄 문제지와 채점할 때 볼 정답·풀이를 따로 인쇄하세요.</p><a href="#bank/fields">필즈 베이직 문제은행 →</a>${home?'<a href="#bank/olympiad">3% 올림피아드 1과정 문제은행 →</a>':''}</article>
   </div>
   ${home?'<a class="gm-watch" href="#fields">필즈 베이직 소개 영상 보기 →</a>':''}
  </div></div>`;

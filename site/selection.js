@@ -13,7 +13,16 @@ const queryFor = (id, mode) => '/api/item?' + new URLSearchParams({ id, ...(mode
 const itemKey = (id, mode) => `${id}::${mode}`;
 
 export function mountSelection({ api, review = false } = {}) {
-  const items = [];
+  const lists = new Map();
+  let items, scope, title, courseName;
+  function useBook(book, name, course) {
+    courseName = course;
+    scope = book;
+    title = name;
+    if (!lists.has(book)) lists.set(book, []);
+    items = lists.get(book);
+  }
+  useBook('search', '문제 찾기');
   const pending = new Set();
   const bound = new WeakSet();
   const dock = el('aside', 'selection-dock');
@@ -26,25 +35,31 @@ export function mountSelection({ api, review = false } = {}) {
       const isSelected = selected.has(button.dataset.selectionKey);
       button.setAttribute('aria-pressed', String(isSelected));
       if (!button.dataset.selectionLabel) button.dataset.selectionLabel = button.textContent.trim() || '담기';
-      button.textContent = isSelected ? '담김 · 빼기' : button.dataset.selectionLabel;
+      if (!button.hasAttribute('data-preview')) button.textContent = isSelected ? '담김 · 빼기' : button.dataset.selectionLabel;
       button.disabled = pending.has(button.dataset.selectionKey) || (!isSelected && items.length >= 20);
       button.classList.toggle('is-selected', isSelected);
     });
-    dock.hidden = items.length === 0 || location.hash.split('/')[0] === '#paper';
+    dock.hidden = items.length === 0 || ['#paper','#variants'].includes(location.hash.split('/')[0]);
     dock.replaceChildren();
     dock.append(el('span', 'selection-dock-count', `${items.length}문항 선택`));
     const link = el('a', 'selection-dock-link', '선택한 문항 보기');
-    link.href = '#paper'; dock.append(link);
+    link.href = '#paper/' + scope; dock.append(link);
   }
 
   function add(button, row, mode = 'main') {
     if (!button || !row?.id) return;
+    if (scope === 'olympiad' && (row.linkedBook || row.book && row.book !== courseName)) {
+      button.hidden = true;
+      return;
+    }
+    if (['solve','play','lesson','map'].includes(mode)) mode = 'main';
     const key = itemKey(row.id, mode);
     button.dataset.selectionKey = key;
     button.dataset.selectionLabel ||= button.textContent.trim() || '담기';
     if (bound.has(button)) { refresh(); return; }
     bound.add(button);
     button.addEventListener('click', async () => {
+      const items = lists.get(scope);
       const existing = items.findIndex(item => item.key === key);
       if (existing >= 0) { items.splice(existing, 1); refresh(); return; }
       if (items.length >= 20 || pending.has(key)) return;
@@ -61,7 +76,7 @@ export function mountSelection({ api, review = false } = {}) {
       } catch (error) { button.setAttribute('title', error.message || '문항을 담지 못했어요.'); }
       finally { pending.delete(key); refresh(); }
     });
-    refresh();
+    if (button.isConnected) refresh();
   }
 
   function show(host) {
@@ -69,7 +84,7 @@ export function mountSelection({ api, review = false } = {}) {
     const page = el('section', 'page selection-page');
     const header = el('header', 'selection-header');
     const back = el('button', 'selection-back', '← 돌아가기'); back.type = 'button'; back.addEventListener('click', () => history.back());
-    header.append(back, el('p', 'selection-eyebrow', 'GMap 통합 문제은행'), el('h1', '', '선택한 문항'));
+    header.append(back, el('p', 'selection-eyebrow', title), el('h1', '', '선택한 문항'));
     header.append(el('p', 'selection-description', '교재 문항과 유형 연습을 골라 한 장의 문제지로 구성해 보세요.'));
     page.append(header);
     const list = el('ol', 'selection-list');
@@ -109,5 +124,5 @@ export function mountSelection({ api, review = false } = {}) {
   }
 
   refresh();
-  return { add, show, refresh };
+  return { add, show, refresh, useBook };
 }

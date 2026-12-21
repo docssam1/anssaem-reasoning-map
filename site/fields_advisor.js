@@ -1,4 +1,4 @@
-import {addIntro,routeArt} from './map-intro.js';
+import {addIntro,routeArt} from './map-intro.js?v=books1';
 import {solutionAction} from './fields-cues.js';
 import {unitVideos,videoLinks} from './fields_videos.js';
 import {cover} from './covers.js';
@@ -38,7 +38,7 @@ export function fieldsHome(host){
       <nav aria-label="필즈 베이직 교재 선택">${volumes.map(v=>`<a class="fb-${v.slug}" href="#fields/${v.slug}" aria-label="필즈 베이직 ${v.label}">
         ${cover(v.art)}<strong>${v.label}</strong><span>${v.areas.join(' · ')}</span><small>${fieldsRows.filter(r=>r.volume===v.slug).length}문항</small><b aria-hidden="true">→</b>
       </a>`).join('')}</nav>
-      <a class="fb-bank" href="#bank">통합 문제은행에서 시험지 만들기 ↗</a>
+      <a class="fb-bank" href="#bank/fields">필즈 베이직 문제은행 ↗</a>
     </div>
   </section>`;
   addIntro(host);
