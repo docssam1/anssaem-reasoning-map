@@ -1,3 +1,4 @@
+import {replacements} from './replacements.js';
 import {capacity,numbered} from './number_variants.js';
 import {levelPool} from './variant_levels.js?v=graded2';
 // The teacher sheet repeats the student's request. Select from the same ordered
@@ -43,10 +44,17 @@ export async function variants(body,load,loadSource){
   }
 
   let loaded=0;
-  const pools=await Promise.all(ids.map(async id=>{
+  const pools=await Promise.all(ids.map(async (id,i)=>{
     const rows=await load(id);
     if(!Array.isArray(rows)||!rows.length||rows.some(row=>row?.source!==id||!validRef(row.ref))){
       throw Error('유사문제 자료를 확인할 수 없어요. 다시 골라 주세요.');
+    }
+    // Keep numbered same-level generators and allow exact replay of older sheets.
+    const renewed=level && (body.generate===true||refs) && !(level==='same'&&capacity(id))
+      ? replacements(id,level) : null;
+    if(renewed && (!refs || renewed.some(r=>r.ref===refs[i]))){
+      progress?.(++loaded,ids.length);
+      return {pool:renewed,preferred:renewed.length};
     }
     const result=rows.some(row=>row.tier) ? levelPool(rows,null,level??'same') :
       level ? levelPool(rows,await loadSource(id),level) : {pool:rows,preferred:rows.length};
