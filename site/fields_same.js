@@ -2,7 +2,7 @@ import {relationPractice} from './fields_relations.js?v=cont1';
 import {chancePractice} from './fields_chances.js?v=cont1';
 import {mathPractice} from './fields_math.js';
 import {logicPractice} from './fields_logic.js';
-import {movePractice,turnPractice} from './fields_moves.js';
+import {movePractice,turnPractice} from './fields_moves.js?v=more68';
 import {gridPractice} from './fields_grids.js?v=cont1';
 import {groupPractice} from './fields_groups.js?v=cont1';
 import {entries} from './fields_full_data.js';

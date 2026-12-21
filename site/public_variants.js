@@ -1,4 +1,4 @@
-import {dynamicItem,limit} from './continuous.js';
+import {dynamicItem,limit} from './continuous.js?v=more68';
 import {replacements} from './replacements.js?v=cont1';
 import {capacity,numbered} from './number_variants.js';
 import {levelPool} from './variant_levels.js?v=graded2';

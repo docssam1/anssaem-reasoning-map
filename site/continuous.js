@@ -1,3 +1,4 @@
+import {newLimits,buildMore} from './olympiad_more.js';
 import {small,sizes,shortTopics} from './short_ranges.js';
 import {topics} from './continuous_ids.js';
 
@@ -219,6 +220,7 @@ function quiz(i,e,h){
 }
 
 export function limit(id){
+  if(newLimits.has(id))return newLimits.get(id);
   const k=topics[id]||shortTopics[id];
   if(sizes[k])return sizes[k];
   if(!k)return 0;
@@ -231,8 +233,8 @@ export function limit(id){
 }
 export function dynamicItem(id,tier,i){
   const k=topics[id]||shortTopics[id],d=['easy','same','hard'].indexOf(tier);
-  if(!k||d<0||!Number.isInteger(i)||i<0||i>=limit(id))return null;
-  const build=k==='1c2'?quiz:k==='20t5'?nested:k.startsWith('20')?overlap:null;
-  const item=sizes[k]?small(k,i,d===0,d===2):build?build(i,d===0,d===2,k==='20t10'):k.startsWith('14')?lengths(k,i,d===0,d===2):frequency(k,i,d===0,d===2);
+  if((!k&&!newLimits.has(id))||d<0||!Number.isInteger(i)||i<0||i>=limit(id))return null;
+  const build=newLimits.has(id)?null:k==='1c2'?quiz:k==='20t5'?nested:k.startsWith('20')?overlap:null;
+  const item=newLimits.has(id)?buildMore(id,i,d):sizes[k]?small(k,i,d===0,d===2):build?build(i,d===0,d===2,k==='20t10'):k.startsWith('14')?lengths(k,i,d===0,d===2):frequency(k,i,d===0,d===2);
   return {visual:'',solpic:'',...item,source:id,tier,ref:id+(d+7)+i.toString(16).padStart(5,'0'),version:'continuous1',kind:'반복 생성',canSwap:true};
 }

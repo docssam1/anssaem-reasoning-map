@@ -138,7 +138,11 @@ export function turnPractice(code,n,d,ask){
   const row=entries[code],[[tag,w,h]]=row.fig;
   const [base,ink]=nativeFigure(tag,3,0,0,1);
   // A rigid motion of both the sticks and the solution preserves joins and lengths.
+  // Exclude the unchanged book pose. In the reverse task pupils identify
+  // the fixed pieces by eliminating the pieces marked on the solution.
   if(n%8===3)return null;
+  const fixed=n>=8;
+  if(n>=16)return null;
   const angles=[180,0,180,0,90,-90,90,-90],a=angles[n%8],mirror=n%4<2?-1:1;
   const off=code==='m91b'?25:0,extra=off*2;
   const portrait=Math.abs(a)===90,ww=(portrait?h:w+extra)+20,hh=(portrait?w+extra:h)+20;
@@ -149,10 +153,16 @@ export function turnPractice(code,n,d,ask){
     const [hint,why,extra,value]={
       m87b:['한쪽 가장자리부터 살펴보세요.','×표 한 과자 세 개를 빼면 같은 크기의 삼각형 네 개가 남습니다.','남은 삼각형의 변을 각각 세어 모두 더하면 몇 개입니까?',12],
       m88b:['가장 큰 사각형을 남겨 보세요.','테두리를 남기고 안쪽에서 서로 만나는 두 개만 남기면 작은 사각형 한 개가 완성됩니다.','남은 작은 사각형과 큰 사각형의 한 변은 각각 성냥개비 몇 개 길이입니까?','1개, 2'],
-      m90b:['가운데 의자의 등받이를 살펴보세요.','가운데 의자의 등받이와 그 아래 다리, 탁자의 윗부분 한 개를 옮기면 가운데가 탁자입니다.','옮기기 전과 뒤의 의자 수를 더하면 몇 개입니까?',4],
+      m90b:['가운데 의자의 등받이를 살펴보세요.','두 의자 중 탁자에 가까운 의자의 등받이와 같은 선에 놓인 다리, 탁자 윗면의 막대 한 개를 옮기면 가운데가 탁자입니다.','옮기기 전과 뒤의 의자 수를 더하면 몇 개입니까?',4],
       m91b:['가로와 세로뿐 아니라 비스듬한 줄도 살펴보세요.','○에 금화를 놓으면 가로, 세로, 비스듬한 줄에 네 개씩 놓입니다. 세 모서리의 금화를 두 줄에서 함께 셉니다.','두 줄에 함께 놓인 금화는 몇 개입니까?',3]
     }[code];
-    return ask(row.prompt+(!d?' '+hint:d===2?' '+extra:''),'풀이 그림 참고'+(d===2?' / '+value+'개':''),why,frame(row.title,hh,place(base),'',ww),frame(row.title,hh,place(base),place(ink),ww));
+    const check=d===2?({m87b:' 네 삼각형의 변을 각각 세면 4×3＝12개입니다.',m88b:' 작은 정사각형의 한 변은 막대 1개, 큰 정사각형은 2개입니다.',m90b:' 의자는 전과 후에 두 개씩이므로 2＋2＝4개입니다.',m91b:' 두 줄이 만나는 꼭짓점은 세 곳입니다.'})[code]:'';
+    if(fixed){
+      const action=code==='m91b'?'옮기지 않은 금화 8개를 모두 표시하세요.':code==='m87b'?'먹지 않고 남긴 빼빼로를 모두 표시하세요.':code==='m88b'?'없애지 않고 남긴 막대를 모두 표시하세요.':'옮기지 않은 막대를 모두 표시하세요.';
+      const stem=row.prompt.split('. ').slice(0,-1).join('. ')+'. ';
+      return ask(stem+action+(!d?' '+hint:d===2?' '+extra:''),'풀이에서 ×표가 없는 원래 자리'+(d===2?' / '+value+'개':''),why+check+' 처음 그림에서 ×표가 없는 것을 고릅니다.',frame(row.title,hh,place(base),'',ww),frame(row.title,hh,place(base),place(ink),ww));
+    }
+    return ask(row.prompt+(!d?' '+hint:d===2?' '+extra:''),'풀이 그림 참고'+(d===2?' / '+value+'개':''),why+check,frame(row.title,hh,place(base),'',ww),frame(row.title,hh,place(base),place(ink),ww));
   }
   const loc=portrait?(a*mirror>0?'위':'아래'):(mirror*(a? -1:1)>0?'왼쪽':'오른쪽');
   const other={위:'아래',아래:'위',왼쪽:'오른쪽',오른쪽:'왼쪽'}[loc];
@@ -164,6 +174,13 @@ export function turnPractice(code,n,d,ask){
   const hint=code==='m91a'?'삼각형 두 개를 겹쳐 보세요.':build?'한 변에 성냥개비가 두 개씩 옵니다.':'두 그림의 같은 부분부터 찾아보세요.';
   const key=code==='m91a'?'작은 삼각형 6개와 큰 삼각형 2개로 모두 8개입니다.':build?'바깥쪽 변을 남기고 안쪽 막대를 빈 변으로 옮깁니다.':'두 그림을 포개면 서로 다른 막대가 보입니다. ×표 한 막대를 빠진 곳으로 옮깁니다.';
   const total={m84a:10,m85a:9,m87a:8,m88a:10,m107a:6,m107b:8,m91a:3}[code];
+  if(fixed){
+    const reverse=code==='m91a'?'완성한 그림에서 처음부터 있던 삼각형에 색을 칠하세요.':'처음 그림에서 옮기지 않는 성냥개비를 모두 표시하세요.';
+    const stem=prompt.slice(0,prompt.indexOf('.')+1);
+    return ask(stem+' '+reverse+(d===0?' '+hint:d===2?' 그렇게 표시한 까닭도 쓰세요.':''),
+      code==='m91a'?'처음 삼각형의 세 변':'×표가 없는 원래 막대 '+(total-count)+'개',key+(code==='m91a'?' 서로 반대 방향인 두 삼각형 중 처음과 방향이 같은 것을 고릅니다.':' '+total+'개 중 '+count+'개를 옮기므로 '+(total-count)+'개를 그대로 둡니다.'),
+      frame(row.title,hh,place(base),'',ww),frame(row.title,hh,place(base),place(ink),ww));
+  }
   const more=code==='m91a'?'작은 삼각형은 몇 개인지도 쓰세요.':'제자리에 남는 성냥개비는 몇 개인지도 쓰세요.';
   return ask(prompt+(d===0?' '+hint:d===2?' '+more:''),'풀이 그림 참고'+(d===2?' · '+(code==='m91a'?6:total-count)+'개':''),key+(d===2&&code!=='m91a'?' '+total+'−'+count+'＝'+(total-count)+'개가 남습니다.':''),frame(row.title,hh,place(base),'',ww),frame(row.title,hh,place(base),place(ink),ww));
 }

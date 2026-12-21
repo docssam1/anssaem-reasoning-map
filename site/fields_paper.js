@@ -190,6 +190,15 @@ function paper(code,n=0,mode=null){
       assign('색종이를 점선을 따라 두 번 접었다 펼쳤습니다. 접힌 선을 모두 그려 보세요.','두 번 접힌 자국','마지막에 접힌 선을 먼저 짚습니다. 처음 접은 선을 따라 펼치고 반대쪽에도 자국을 그립니다.',
         backtrack([sq()+fold(x,45),plane('M0 100H100V0Z')+dash(line2),sq()],
           [slot(2,sq()+dash(x)+inverse(c=>pen(line2,c),'diag')),slot(1,pen(line2))],pen(x)+pen(line2,pink)+mirror(pen(line2,pink),'diag')));
+    }else if(three && !book && t%2){
+      // Fold to a quarter, then fold the outer corner to the centre.
+      const diamond='M50 0L100 50L50 100L0 50Z';
+      const guide=d===0?dash(v+h):d===1?dash(v):'';
+      assign('색종이를 반으로 두 번 접고 모서리를 한 번 더 접었습니다. 펼쳐서 접힌 선을 따라 자릅니다. 삼각형은 모두 몇 개입니까?',
+        '8개','먼저 펼치면 작은 정사각형에 대각선이 하나 생깁니다. 같은 정사각형 네 곳이 각각 삼각형 두 개로 나뉘므로 4×2＝8개입니다.',
+        backtrack([sq()+fold(v,180),left+dash('M0 50H50'),quarter+dash('M0 50L50 0'),plane('M0 50H50V0Z'),sq()+guide],
+          [slot(3,pen(v+h)+pen(diamond,pink)),slot(2,pen('M0 50H50')+pen('M50 0L0 50L50 100',pink)),slot(1,pen('M0 50L50 0')),slot(1,pen('M0 50L50 0'))],
+          pen(v+h)+pen(diamond,pink)+numbered([[15,15],[35,35],[65,35],[85,15],[85,85],[65,65],[35,65],[15,85]])));
     }else if(three){
 
       const creaseHint=book||d===2?'':d===0?dash(x+y):dash(x);
@@ -263,6 +272,19 @@ function paper(code,n=0,mode=null){
   }else if(code==='m19b'){
     const top=50,height=86.6;
     const shape=plane(`M${top} 0L0 ${height}H100Z`,lilac);
+    if(!book && t%2){
+      const last='M50 64.95H87.5',middle='M25 43.3H75';
+      const traces='M12.5 64.95H87.5M37.5 21.65H62.5';
+      const guide=d===0?dash(middle+'M50 0V86.6'):d===1?dash(middle):'';
+      assign('삼각형 종이를 점선을 따라 차례로 세 번 접었습니다. 다시 펼쳤을 때 접힌 선을 모두 그리세요.',
+        '첫 접힌 선과 평행한 선 두 개, 꼭짓점과 밑변의 가운데를 이은 선',
+        '마지막에 접은 선을 반대편까지 잇습니다. 처음 접은 선을 따라 꼭짓점 쪽으로 펼치면 이와 평행한 짧은 선이 하나 더 생깁니다. 가운데 선도 꼭짓점까지 잇습니다.',
+        backtrack([shape+dash(middle),plane('M0 86.6L25 43.3H75L100 86.6Z',lilac)+dash('M50 43.3V86.6'),
+          plane('M50 86.6V43.3H75L100 86.6Z',lilac)+dash(last),plane('M50 86.6V64.95H87.5L100 86.6Z',lilac)+line('M87.5 64.95L75 86.6',edge,1),shape+guide],
+          [slot(3,pen(middle+'M50 0V86.6')+pen(traces,pink)),slot(2,pen('M50 43.3V86.6')+pen('M12.5 64.95H87.5',pink)),slot(1,pen(last)),slot(1,pen(last))],
+          pen(middle+'M50 0V86.6')+pen(traces,pink)));
+      return {prompt,answer,solution,art};
+    }
     const seg=[`M${top/2} ${height/2}h50`,`M50 ${height}L${top/2} ${height/2}`,`M50 ${height}L${top/2+50} ${height/2}`];
     const panels=[shape+dash(seg[0]),plane(`M0 ${height}L${top/2} ${height/2}h50L100 ${height}Z`,lilac)+dash(`M50 ${height/2}V${height}`),
       plane(`M50 ${height}V${height/2}H${top/2+50}L100 ${height}Z`,lilac)+dash(seg[2]),plane(`M50 ${height}L${top/2+50} ${height/2}L100 ${height}Z`,lilac)+line('M50 86.6L87.5 64.95',edge,1),shape];
