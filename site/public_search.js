@@ -38,8 +38,8 @@ function indexFor(rows) {
 function parse(query) {
   let text = normalize(String(query ?? '').slice(0, 2400));
   const books = [];
-  text=text.replace(/필즈\s*베이직(?:\s*[(（]?([상중하])[)）]?(?:권)?(?=\s|$|\d))?/g,(_,part)=>{
-    books.push('필즈베이직'+(part||''));
+  text=text.replace(/필즈\s*(베이직|입문)(?:\s*[(（]?([상중하])[)）]?(?:권)?(?=\s|$|\d))?/g,(_,series,part)=>{
+    books.push('필즈'+series+(part||''));
     return ' ';
   });
   text = text.replace(/(?<!\d)3\s*(?:%|퍼센트)(?=\s|올림|$)|올림\s*피아드|(?<!\d)\d+\s*과정/g, term => {
@@ -47,7 +47,7 @@ function parse(query) {
     return ' ';
   });
   let chapter, page, section;
-  text = text.replace(/대표\s*문제|확인\s*문제|심화\s*문제|리뷰|경시(?:\s*기출\s*유형)?|예제|핵심(?:\s*문제)?|유제|(?:특강(?:\s*탐구)?|탐구)(?:\s*문제)?|나도\s*수학자/, label => {
+  text = text.replace(/도입\s*활동|대표\s*문제|확인\s*문제|심화\s*문제|리뷰|경시(?:\s*기출\s*유형)?|예제|핵심(?:\s*문제)?|유제|(?:특강(?:\s*탐구)?|탐구)(?:\s*문제)?|나도\s*수학자/, label => {
     section = compact(label).replace('특강문제', '특강탐구문제').replace('경시기출유형','경시');
     return ' ';
   });

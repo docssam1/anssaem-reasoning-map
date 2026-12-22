@@ -1,12 +1,12 @@
 import {extraIds} from './extra_ids.js';
 import {dynamicItem,limit} from './continuous.js?v=more68';
-// Public, read-only snapshot. A linked exercise can be previewed and printed,
-// but it cannot become a course, a search result or a generation source.
+// Promote only reviewed course entries. Keep the original linked IDs for older maps.
 import {replacements} from './replacements.js?v=cont1';
 import {variants} from './public_variants.js?v=more68';
-import {search, recognize} from './public_search.js?v=volumes';
+import {search, recognize} from './public_search.js?v=intro1';
 import {fieldsRows,fieldsById,fieldData} from './fields_lessons.js';
-import {fieldPool} from './fields_bank.js?v=more68';
+import {fieldPool} from './fields_bank.js?v=intro1';
+import {introRows,introById,introData} from './fields_intro.js';
 let searchable;
 
 const memo = new Map();
@@ -33,12 +33,16 @@ async function read(path,body){
     return (await load('search')).filter(row=>row.bid===id && row.play);
   }
   if(route==='/api/find'){
-    searchable ??= [...fieldsRows,...(await load('search')).filter(r=>!fieldsById.has(r.id))];
+    searchable ??= [...fieldsRows,...introRows,...(await load('search')).filter(r=>!introById.has(r.id)&&!fieldsById.has(r.id))];
     return search(body.query,searchable);
   }
-  if(route==='/api/variants')return variants(body,k=>fieldsById.has(k)?fieldPool(fieldsById.get(k),body.level):load('variants/'+k),k=>load('q/'+k),k=>extraIds.has(k)?load('extra/'+k):null);
+  if(route==='/api/variants')return variants(body,k=>introById.has(k)||fieldsById.has(k)?fieldPool(introById.get(k)||fieldsById.get(k),body.level):load('variants/'+k),k=>load('q/'+k),k=>extraIds.has(k)?load('extra/'+k):null);
   if(!identifier.test(id))return missing();
   if(route==='/api/book')return load('book/'+id);
+  const entry=introById.get(id);
+  if(entry && !['similar','practice','example'].some(k=>params.has(k)) && ['/api/item','/api/lesson','/api/teacher-key'].includes(route)){
+    return introData(route,entry,entry.legacy?await load('q/'+id):null);
+  }
   const field=fieldsById.get(id);
   if(field && !['similar','practice','example'].some(k=>params.has(k)) && ['/api/item','/api/lesson','/api/teacher-key'].includes(route)){
     const row=route==='/api/item'&&field.volume==='upper'&&!id.startsWith('fb')?

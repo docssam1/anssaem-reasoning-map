@@ -26,6 +26,7 @@ function hub(s){
     <em>과정 선택 ${arrow}</em></a>`).join('');
   const levels=s?.levels.map((level,i)=>{
     const name=levelName(s,level);
+    if(s.id==='fields'&&level==='입문')return `<a href="#fields-intro"><strong>${name}</strong><b>어드바이저 열기 ${arrow}</b></a>`;
     return i===s.advisor
       ? `<a href="#${s.route}"><strong>${name}</strong><b>어드바이저 열기 ${arrow}</b></a>`
       : `<div><strong>${name}</strong><small>준비 중</small></div>`;
@@ -37,7 +38,7 @@ function hub(s){
     `<section class="hub"><header><div><p>독쌤과 함께하는 사고력 지도</p><h1>${heading}</h1></div>
     <img src="./docssam.webp" alt=""></header>
     <nav class="series-row" aria-label="교재 시리즈">${shelf}</nav>
-    <div class="gm-hub-actions"><button type="button" class="fb-intro-jump">계통맵으로 진단해 보기 ↓</button><nav class="bank-shortcuts" aria-label="교재별 문제은행"><a href="#bank/olympiad">3% 올림피아드 1과정 문제은행 ${arrow}</a><a href="#bank/fields">필즈 베이직 문제은행 ${arrow}</a></nav></div></section>`;
+    <div class="gm-hub-actions"><button type="button" class="fb-intro-jump">계통맵으로 진단해 보기 ↓</button><nav class="bank-shortcuts" aria-label="교재별 문제은행"><a href="#bank/olympiad">3% 올림피아드 1과정 문제은행 ${arrow}</a><a href="#bank/fields">필즈 베이직 문제은행 ${arrow}</a><a href="#bank/fields-intro">필즈 입문 문제은행 ${arrow}</a></nav></div></section>`;
   if(!s){
     addIntro(app,true);
     app.querySelector('.fb-intro-jump').onclick=()=>app.querySelector('.gm-intro').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
@@ -59,7 +60,7 @@ async function navigate(){
   document.body.classList.remove('portal');
   if(!advisor){
     document.querySelector('#app').innerHTML='<div class="route-progress" role="status" aria-label="교재를 불러오는 중"></div>';
-    try{advisor=await import('./app.js?v=more68')}
+    try{advisor=await import('./app.js?v=intro1')}
     catch{
       if(current===revision&&hash===location.hash)document.querySelector('#app').innerHTML='<p class="notice">교재를 불러오지 못했어요. <a href="#home">전체 교재로 돌아가기</a></p>';
       return;

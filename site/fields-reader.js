@@ -1,4 +1,4 @@
-import {fieldPool,practiceKind} from './fields_bank.js?v=more68';
+import {fieldPool,practiceKind} from './fields_bank.js?v=intro1';
 import {drawVisual} from './visual.js?v=fb463';
 
 export function fieldsReader(root,group,row){

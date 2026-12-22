@@ -62,28 +62,29 @@ export function fieldsHome(host){
     for(const button of chapters)button.classList.toggle('is-here',film.currentTime<34.5&&active===button);
   };
 }
-export function fieldsBook(host,vol,rows,chapter,esc){
+export function fieldsBook(host,vol,rows,chapter,esc,collection){
+  const intro=!!collection, base=intro?'fields-intro':'fields', name=intro?'필즈 입문':'필즈 베이직';
   const chapterRows=n=>rows.filter(r=>Number(r.chapter)===n);
-  const clips=n=>unitVideos(vol.slug,n).length;
+  const clips=n=>intro?0:unitVideos(vol.slug,n).length;
   const available=n=>chapterRows(n).length||clips(n);
   const selected=available(+chapter)?+chapter:Number(rows[0]?.chapter)||vol.units.findIndex((_,i)=>clips(i+1))+1;
   const group=chapterRows(selected);
   const units=vol.units.map((u,i)=>{
     const count=chapterRows(i+1).length;
-    const text=`<span>${i+1}단원</span><strong>${u}</strong><small>${i===7?93:8+i*12}쪽</small>`;
+    const text=`<span>${i+1}단원</span><strong>${u}</strong><small>${intro?(i===7?91:6+i*12):i===7?93:8+i*12}쪽</small>`;
     const videos=clips(i+1);
     const status=[count&&count+'문항',videos&&`<span class="fb-video-count" aria-label="강의 ${videos}편"><i aria-hidden="true">▶</i> ${videos}편</span>`].filter(Boolean).join(' ');
-    return status?`<a href="#fields/${vol.slug}/${i+1}" ${selected===i+1?'aria-current="page"':''}>${text}<b>${status}</b></a>`:
+    return status?`<a href="#${base}/${vol.slug}/${i+1}" ${selected===i+1?'aria-current="page"':''}>${text}<b>${status}</b></a>`:
       `<div>${text}<small>준비 중</small></div>`;
   });
   host.innerHTML=`<section class="fb-volume fb-${vol.slug}">
-    <header><a href="#fields">← 교재 선택</a>
-    <nav aria-label="권 선택">${volumes.map(v=>`<a href="#fields/${v.slug}" aria-label="필즈 베이직 ${v.label}" ${v===vol?'aria-current="page"':''}>${v.label}</a>`).join('')}</nav></header>
-    <h1>필즈 베이직 ${vol.label}</h1>
+    <header><a href="#${base}">← 교재 선택</a>
+    <nav aria-label="권 선택">${(collection||volumes).map(v=>`<a href="#${base}/${v.slug}" aria-label="${name} ${v.label}" ${v===vol?'aria-current="page"':''}>${v.label}</a>`).join('')}</nav></header>
+    <h1>${name} ${vol.label}</h1>
     <div class="fb-layout${group.length>6?' fb-long':''}"><div class="fb-toc">${vol.areas.map((area,i)=>`<h2>${area}</h2>${units.slice(i*4,i*4+4).join('')}`).join('')}</div>
     <div class="fb-questions"><h2>${selected}단원　${vol.units[selected-1]}</h2>
-    ${group.length?`<div class="fb-idea"><b>${selected===8?'다시 생각해 보기':'개념 익히기'}</b><p>${esc(concept(group[0]))}</p></div>`:''}
-    ${videoLinks(vol.slug,selected)}
+    ${group.length?`<div class="fb-idea"><b>${selected===8?'다시 생각해 보기':'개념 익히기'}</b><p>${esc(intro?group[0].idea:concept(group[0]))}</p></div>`:''}
+    ${intro?'':videoLinks(vol.slug,selected)}
     ${group.length?`<div class="rows">${group.map((r,i)=>`${group.length>6&&r.section!==group[i-1]?.section&&['확인문제','심화문제','경시'].includes(r.section)?'<h3>'+esc(r.section==='경시'?'경시 기출 유형':r.section)+'</h3>':''}<div class="fb-choice"><a href="#q/${r.id}" data-preview="${r.id}"><div><small>${esc(r.page)}쪽 · ${esc(r.number)}</small><strong>${esc(r.caption)}</strong></div><b aria-hidden="true">›</b></a>${solutionAction(r)}<button type="button" class="fb-pick" data-fb="${r.id}">유사문제 선택</button></div>`).join('')}</div>
     <aside class="glance"></aside>`:'<p class="fb-wait">이 단원은 문항을 준비하고 있어요.</p>'}</div></div></section>`;
 }
