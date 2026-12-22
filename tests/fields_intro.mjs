@@ -11,7 +11,9 @@ assert.equal(introVolumes.flatMap(v=>v.units).length,24);
 assert.equal(introRows.length,introById.size);
 const chapterTwo=introRows.filter(row=>row.chapter==='2');
 assert.deepEqual(introVolumes.map(v=>chapterTwo.filter(r=>r.volume===v.slug).length),[19,18,19]);
-for(const row of chapterTwo){
+const chapterThree=introRows.filter(row=>row.chapter==='3');
+assert.deepEqual(introVolumes.map(v=>chapterThree.filter(r=>r.volume===v.slug).length),[19,19,18]);
+for(const row of [...chapterTwo,...chapterThree]){
  const item=introData('/api/item',row);
  const lesson=introData('/api/lesson',row);
  const key=introData('/api/teacher-key',row);
@@ -153,7 +155,7 @@ for(const row of introRows){
      for(let x=1;x<vertical;x++)for(let y=1;y<horizontal;y++)count+=(vertical-x)*(horizontal-y);
      assert.equal(ans[0],count+vertical-2+horizontal-2);break;
     }
-    default:if(/^2[abc]/.test(code)){
+    default:if(/^[23][abc]/.test(code)){
       assert(v.visual.startsWith('<svg')&&v.solpic.startsWith('<svg')&&v.visual!==v.solpic);
       assert.equal(pool.length,4);
       break;
