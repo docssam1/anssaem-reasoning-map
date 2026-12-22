@@ -11,3 +11,5 @@
 필즈 입문은 `#fields-intro`에서 시작합니다. 상·중·하는 `#fields-intro/upper`, `#fields-intro/middle`, `#fields-intro/lower`이며 문제은행은 `#bank/fields-intro`입니다.
 
 교재 데이터 `site/fields_intro_lessons.js`는 베이직 자료와 같은 방식으로 별도 보관합니다. 문항을 등록하면 `site/fields_intro.js`의 판서, `site/intro_pool.js`의 난이도별 변형, `site/intro_map.js`의 앞뒤 문항과 교과 단원도 함께 갱신합니다. 상권 마방진과 중권 도형의 개수에서 추가한 문항은 `site/intro_unit.js`와 `site/intro_count.js`에서 원문과 변형에 같은 그림 규칙을 씁니다. `tests/intro_first_checks.js`는 학생용 그림의 점과 선, 풀이 그림의 수를 읽어 정답을 다시 계산합니다. 기존 관련 문항은 `connected`에 유지합니다. `node tests/fields_intro.mjs`로 교재 위치 중복, 경로 누락, 정답, 문제 교체와 답안 재현을 검사한 뒤 실제 화면에서 양방향 이동과 인쇄를 확인합니다.
+
+필즈 입문 2단원은 상권 조건에 맞는 수 19문항, 중권 도형 붙이기 18문항, 하권 연속수의 합 19문항입니다. 풀이 단계는 같은 좌표계를 쓰는 그림으로 저장합니다. 새 문항은 난이도별 4개씩 검산한 유사문제를 제공하며 학생용 응답에는 정답과 풀이 그림을 포함하지 않습니다. 중권은 길이가 같은 변 전체가 맞닿아야 하며 회전이나 뒤집기로 겹치는 모양은 한 가지로 셉니다.
