@@ -5,6 +5,23 @@ import {introPool} from '../site/intro_pool.js';
 import {routesById} from '../site/intro_map.js';
 import {variants} from '../site/public_variants.js';
 import {fieldsById} from '../site/fields_lessons.js';
+function checkCards(code,visual,answer,original=false){
+ if(code!=='8c09'&&code!=='8c10')return;
+ const lines=[...visual.matchAll(/>([^<>]+)→\s*(\d+)<\/text>/gu)];
+ const equations=answer.split(', ');
+ assert.equal(lines.length,code==='8c09'?1:2);
+ assert.equal(equations.length,lines.length);
+ if(original)assert.deepEqual(lines.map(m=>+m[2]),code==='8c09'?[10]:[11,4]);
+ for(const [i,[,cards,target]] of lines.entries()){
+  const [lhs,rhs]=equations[i].split('＝');
+  assert.match(lhs,/^\d+(?:[＋−]\d+)+$/);
+  const terms=[...lhs.matchAll(/([＋−]?)(\d+)/g)];
+  const digits=terms.map(m=>m[2]);
+  assert.deepEqual(code==='8c09'?digits:digits.sort(),cards.match(/\d+/g));
+  assert.equal(terms.reduce((sum,[,op,v])=>sum+(op==='−'?-1:1)*Number(v),0),+target);
+  assert.equal(+rhs,+target);
+ }
+}
 const firstItems=new Set();
 const ids=new Set(),sources=new Set();
 assert.equal(introVolumes.flatMap(v=>v.units).length,24);
@@ -13,10 +30,17 @@ const chapterTwo=introRows.filter(row=>row.chapter==='2');
 assert.deepEqual(introVolumes.map(v=>chapterTwo.filter(r=>r.volume===v.slug).length),[19,18,19]);
 const chapterThree=introRows.filter(row=>row.chapter==='3');
 assert.deepEqual(introVolumes.map(v=>chapterThree.filter(r=>r.volume===v.slug).length),[19,19,18]);
-for(const row of [...chapterTwo,...chapterThree]){
+const chapterFour=introRows.filter(row=>row.chapter==='4');
+assert.deepEqual(introVolumes.map(v=>chapterFour.filter(r=>r.volume===v.slug).length),[17,19,18]);
+assert.deepEqual(introVolumes.map(v=>introRows.filter(r=>r.chapter==='5'&&r.volume===v.slug).length),[19,19,18]);
+assert.deepEqual(introVolumes.map(v=>introRows.filter(r=>r.chapter==='6'&&r.volume===v.slug).length),[19,19,18]);
+assert.deepEqual(introVolumes.map(v=>introRows.filter(r=>r.chapter==='7'&&r.volume===v.slug).length),[19,19,19]);
+assert.deepEqual(introVolumes.map(v=>introRows.filter(r=>r.chapter==='8'&&r.volume===v.slug).length),[23,26,24]);
+for(const row of introRows.filter(r=>+r.chapter>=2&&!r.legacy)){
  const item=introData('/api/item',row);
  const lesson=introData('/api/lesson',row);
  const key=introData('/api/teacher-key',row);
+ checkCards(row.code,item.visual,key.answer,true);
  assert.equal(key.answer,lesson.answer);
  assert.equal(key.visual,lesson.inkSteps.at(-1).figure);
  assert.equal(key.solution,lesson.inkSteps.map(s=>s.text).join('\n'));
@@ -43,12 +67,15 @@ for(const row of introRows){
  }
  for(const k of row.connected)assert(network.some(o=>o.ids[2]===k));
  if(/^[MG]/.test(code))checkOriginal(row);
+ const item=introData('/api/item',row);
  const keys=new Set();
  for(const tier of ['easy','same','hard']){
   const pool=introPool(row,tier);
   assert(pool.length>=4);
   for(const v of pool){
    total++;
+   checkCards(code,v.visual,v.answer);
+   if(+row.chapter>=2&&!row.legacy)assert(v.prompt!==item.prompt||v.visual!==item.visual,code);
    assert.equal(v.source,id);assert.equal(v.tier,tier);
    assert(v.answer&&v.prompt&&v.solution);
    if(/^[MG]/.test(code)){
@@ -155,7 +182,7 @@ for(const row of introRows){
      for(let x=1;x<vertical;x++)for(let y=1;y<horizontal;y++)count+=(vertical-x)*(horizontal-y);
      assert.equal(ans[0],count+vertical-2+horizontal-2);break;
     }
-    default:if(/^[23][abc]/.test(code)){
+    default:if(/^[2-8][abc]\d{2}$/.test(code)){
       assert(v.visual.startsWith('<svg')&&v.solpic.startsWith('<svg')&&v.visual!==v.solpic);
       assert.equal(pool.length,4);
       break;
