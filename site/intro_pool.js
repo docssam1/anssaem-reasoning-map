@@ -1,3 +1,4 @@
+import {introPractice} from './fields_intro.js';
 import {unitVariant} from './intro_unit.js';
 import {svg,label,line,ladder} from './intro_draw.js';
 const list=(n,fn)=>Array.from({length:n},(_,i)=>fn(i));
@@ -181,6 +182,8 @@ function geometry(code,i,d){
 export function introPool(row,tier='same'){
  const d=['easy','same','hard'].indexOf(tier),pool=[],seen=new Set();
  if(d<0)return pool;
+ const prepared=introPractice(row.id,d);
+ if(prepared)return prepared.map((item,i)=>({...item,kind:'유사문제',tier,source:row.id,canSwap:true,version:1,ref:row.id+(d+1)+i.toString(16).padStart(5,'0')}));
  const first=/^[MG]\d{2}$/.test(row.code);
  for(let i=0;i<(first?6:row.volume==='middle'?8:12);i++){
   const result=first?unitVariant(row.code,i,d):({lower:reverse,upper:arithmetic,middle:geometry})[row.volume](row.code,i,d);

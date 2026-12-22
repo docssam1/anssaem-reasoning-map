@@ -7,6 +7,9 @@ export const introVolumes=[
   {slug:'lower',label:'하',art:0,areas:['수와 연산의 활용','경우의 수와 논리'],units:['어떤 수 구하기 1','연속수의 합','수 만들기','어떤 수 구하기 2','길의 가짓수','리그와 토너먼트','논리 추리','리뷰']}
 ];
 const ideas={
+ '조건에 맞는 수':'각 자리의 조건을 살펴보고 먼저 알 수 있는 숫자부터 써 보세요.',
+ '도형 붙이기':'길이가 같은 변을 끝까지 맞붙여요. 돌리거나 뒤집어 겹치는 모양은 한 가지예요.',
+ '연속수의 합':'양 끝에서 하나씩 짝지어 보세요. 안쪽으로 옮겨도 두 수의 합은 같아요.',
  '마방진':'가로, 세로, 대각선의 합이 같아요. 두 줄에 공통으로 들어 있는 칸을 가려 보세요.',
  '곱셈구구':'같은 곱이 되는 두 수를 짝지어 보세요. 두 수의 순서를 바꾸어도 곱은 같아요.',
  '수 배열의 규칙':'앞줄의 어떤 수들이 다음 줄의 한 수를 만드는지 찾아보세요.',
@@ -20,6 +23,8 @@ export const introRows=records.map(({code,caption,prompt,volume,page,number,id,b
 });
 export const introById=new Map(introRows.map(r=>[r.id,r]));
 const sources=new Map(records.map(r=>[r.id,r]));
+export const introPractice=(id,d)=>sources.get(id)?.practice?.[d];
+export const introPath=id=>sources.get(id)?.path;
 const tables={
  '004':[['지호','예원'],['나중',20,20],['처음',30,10]],
  '005':[['지한','민서','수아'],['나중',12,12,12],['처음',24,6,6]],
@@ -61,7 +66,7 @@ function board(c,m,n,total){
 }
 export function introData(route,row,doc){
  const {answer,steps,hint,anchors}=sources.get(row.id);
- const draw=n=>board(row.code,doc?.modes.main,n,steps.length);
+ const draw=n=>sources.get(row.id).frames?.[n]??board(row.code,doc?.modes.main,n,steps.length);
  if(route==='/api/item')return {row,prompt:row.prompt,draw:row.volume==='middle',review:true,visual:draw(0),hints:[row.idea,hint],concept:row.idea};
  const key={answer,solution:steps.join('\n'),visual:draw(steps.length)};
  if(route==='/api/teacher-key')return key;

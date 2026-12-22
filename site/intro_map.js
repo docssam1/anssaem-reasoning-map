@@ -1,4 +1,4 @@
-import {introRows,introVolumes} from './fields_intro.js';
+import {introRows,introVolumes,introPath} from './fields_intro.js';
 import {fieldsRows} from './fields_lessons.js';
 import {cover} from './covers.js';
 import {drawVisual} from './visual.js?v=fb463';
@@ -69,8 +69,9 @@ const sum='초등 2학년 1학기 · 덧셈과 뺄셈',times='초등 2학년 2�
 };
 export const routesById=new Map();
 for(const row of introRows){
- if(!links[row.code])continue;
- const [before,after,school,ask,related]=links[row.code];
+ const path=links[row.code]||introPath(row.id);
+ if(!path)continue;
+ const [before,after,school,ask,related]=path;
  const base=fieldsRows.find(r=>r.code===before);
  if(!base)continue;
  for(const target of new Set([after,...row.connected])){

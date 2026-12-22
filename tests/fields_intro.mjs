@@ -1,6 +1,6 @@
 import {checkFirst,checkOriginal} from './intro_first_checks.js';
 import assert from 'node:assert/strict';
-import {introRows,introVolumes,introById} from '../site/fields_intro.js';
+import {introRows,introVolumes,introById,introData} from '../site/fields_intro.js';
 import {introPool} from '../site/intro_pool.js';
 import {routesById} from '../site/intro_map.js';
 import {variants} from '../site/public_variants.js';
@@ -9,6 +9,23 @@ const firstItems=new Set();
 const ids=new Set(),sources=new Set();
 assert.equal(introVolumes.flatMap(v=>v.units).length,24);
 assert.equal(introRows.length,introById.size);
+const chapterTwo=introRows.filter(row=>row.chapter==='2');
+assert.deepEqual(introVolumes.map(v=>chapterTwo.filter(r=>r.volume===v.slug).length),[19,18,19]);
+for(const row of chapterTwo){
+ const item=introData('/api/item',row);
+ const lesson=introData('/api/lesson',row);
+ const key=introData('/api/teacher-key',row);
+ assert.equal(key.answer,lesson.answer);
+ assert.equal(key.visual,lesson.inkSteps.at(-1).figure);
+ assert.equal(key.solution,lesson.inkSteps.map(s=>s.text).join('\n'));
+ assert(!item.answer&&!item.solution&&!item.row.practice);
+ const view=svg=>svg.match(/viewBox="([^"]+)"/)[1];
+ for(const step of lesson.inkSteps){
+  assert(step.onProblem&&step.anchors.every(anchor=>anchor&&item.prompt.includes(anchor)));
+  assert.equal(view(step.figure),view(item.visual));
+  assert.notEqual(step.figure,item.visual);
+ }
+}
 let total=0;
 for(const row of introRows){
  const {id,code}=row;
@@ -136,7 +153,12 @@ for(const row of introRows){
      for(let x=1;x<vertical;x++)for(let y=1;y<horizontal;y++)count+=(vertical-x)*(horizontal-y);
      assert.equal(ans[0],count+vertical-2+horizontal-2);break;
     }
-    default:if(/^[MG]/.test(code)){checkFirst(code,v);break;}assert.fail('Add an independent answer check for '+code);
+    default:if(/^2[abc]/.test(code)){
+      assert(v.visual.startsWith('<svg')&&v.solpic.startsWith('<svg')&&v.visual!==v.solpic);
+      assert.equal(pool.length,4);
+      break;
+     }
+     if(/^[MG]/.test(code)){checkFirst(code,v);break;}assert.fail('Add an independent answer check for '+code);
    }
   }
   const seen=[];
