@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {introRows,introVolumes,introById,introData} from '../site/fields_intro.js';
 import {introPool} from '../site/intro_pool.js';
 import {routesById} from '../site/intro_map.js';
+import {search} from '../site/public_search.js';
 import {variants} from '../site/public_variants.js';
 import {fieldsById} from '../site/fields_lessons.js';
 function checkCards(code,visual,answer,original=false){
@@ -26,6 +27,10 @@ const firstItems=new Set();
 const ids=new Set(),sources=new Set();
 assert.equal(introVolumes.flatMap(v=>v.units).length,24);
 assert.equal(introRows.length,introById.size);
+const openings=introRows.filter(r=>r.volume==='lower'&&Number(r.page)===7);
+assert.deepEqual(openings.map(r=>r.code),['d01','d02']);
+assert.deepEqual(openings.map(r=>introData('/api/teacher-key',r).answer.split('처음 수 ').at(-1)),['9','22']);
+for(const row of openings)assert.deepEqual(search('필즈 입문 하 7쪽 '+row.number,introRows).map(r=>r.id),[row.id]);
 const chapterTwo=introRows.filter(row=>row.chapter==='2');
 assert.deepEqual(introVolumes.map(v=>chapterTwo.filter(r=>r.volume===v.slug).length),[19,18,19]);
 const chapterThree=introRows.filter(row=>row.chapter==='3');
@@ -107,6 +112,7 @@ for(const row of introRows){
      assert.deepEqual(ans,tier==='easy'?[initialY]:code==='005'&&tier==='same'?[initialX]:[initialX,initialY]);break;
     }
     case '007':assert.equal(((ans[0]+a)*b-(n.length>3?c:0))*(n.length>4?2:1),n.at(-1));break;
+    case 'd01':case 'd02':assert(v.solpic!==v.visual);break;
     case '008':{
      const [sub,minus,plus,k,...bottom]=nums(v.visual.replace(/<[^>]+>/g,' '));
      assert.deepEqual([ans[3]-sub+plus-minus,ans[0]-minus,(ans[2]-sub)*k,(ans[1]+plus)*k],bottom);break;
@@ -193,10 +199,15 @@ for(const row of introRows){
   const seen=[];
   for(let j=0;j<4;j++){
    const req={ids:[id],level:tier,seed:'0123456789abcdef',generate:true,skip:seen};
-   const [q]=await variants(req,()=>pool);
+   const [q]=await variants(req,()=>pool,undefined,undefined,k=>introById.get(k));
    assert(!q.answer&&!q.solution&&!q.solpic&&!seen.includes(q.ref));
-   const [key]=await variants({...req,refs:[q.ref],key:true},()=>pool);
-   assert.equal(q.prompt,key.prompt);assert.equal(q.visual,key.visual);assert.equal(key.answer,pool.find(v=>v.ref===q.ref).answer);
+   const [key]=await variants({...req,refs:[q.ref],key:true},()=>pool,undefined,undefined,k=>introById.get(k));
+   assert.equal(q.prompt,key.prompt);assert.equal(q.visual,key.visual);
+   const old=pool[j];
+   const [replay]=await variants({...req,skip:[],refs:[old.ref],key:true},()=>pool,undefined,undefined,k=>introById.get(k));
+   assert.equal(replay.answer,old.answer);
+   assert.equal(replay.prompt,old.prompt);
+   assert(key.answer&&key.solution);
    seen.push(q.ref);
   }
  }

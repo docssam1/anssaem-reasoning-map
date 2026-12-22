@@ -1,12 +1,12 @@
 import {introRows,introById,introVolumes} from './fields_intro.js';
 import {introHome,connectIntro} from './intro_map.js';
-import {bookBank} from './book-bank.js?v=intro1';
+import {bookBank} from './book-bank.js?v=fi2';
 import {fieldsRows} from './fields_lessons.js';
-import {fieldsReader} from './fields-reader.js?v=intro1';
+import {fieldsReader} from './fields-reader.js?v=fi2';
 import {attachPen} from './fields_pen.js';
 import {rowVideos} from './fields-cues.js';
 import {basicBook} from './fields_basic.js?v=volumes';
-import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=intro1';
+import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=fi2';
 import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
@@ -16,9 +16,9 @@ import {advisor} from './advisor.js';
 import {mountPlayer} from './player.js';
 import {mountLesson} from './lesson.js?v=ink1';
 import {mountConnections} from './connections.js?v=docssam3';
-import {mountSelection} from './selection.js?v=intro1';
+import {mountSelection} from './selection.js?v=fi2';
 import {mountMap} from './map.js?v=docssam3';
-import {batchPicker} from './batch.js?v=intro1';
+import {batchPicker} from './batch.js?v=fi2';
 let batch;
 const app=document.querySelector('#app'), modal=document.querySelector('#map');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -44,7 +44,7 @@ function api(path,body){
   return navigation.get(path);
 }
 async function request(path,body){
-  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=intro1')).request(path,body);
+  if(document.documentElement.dataset.public)return (await import('./public_api.js?v=fi2')).request(path,body);
   const headers={'X-Study':'1'};
   const args={headers};
   if(body!==undefined){

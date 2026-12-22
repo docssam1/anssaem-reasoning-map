@@ -33,7 +33,7 @@ const ideas={
 export const introRows=records.map(({code,caption,prompt,volume,page,number,id,bid,legacy,connected})=>{
  const v=introVolumes[volume],chapter=+page>=91?8:1+Math.floor((+page-6)/12),unit=v.units[chapter-1];
  return {id,bid,code,caption,prompt,volume:v.slug,chapter:String(chapter),book:'필즈 입문 '+v.label,page,number,
-   unit,idea:ideas[unit],section:number==='도입 활동'?number:number.split(' ')[0],intro:true,legacy,connected,original:true,play:true,types:[caption,unit]};
+   unit,idea:ideas[unit],section:number.startsWith('도입 활동')?'도입 활동':number.split(' ')[0],intro:true,legacy,connected,original:true,play:true,types:[caption,unit]};
 });
 export const introById=new Map(introRows.map(r=>[r.id,r]));
 const sources=new Map(records.map(r=>[r.id,r]));
