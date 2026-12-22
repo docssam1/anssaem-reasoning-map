@@ -1,12 +1,12 @@
-import {search} from './public_search.js?v=books1';
+import {search} from './public_search.js?v=intro1';
 
 const filters=new Map();
 export function bookBank(host,{scope,title,rows,volumes,batch,selection,api,esc}){
-  const fields=scope==='fields';
+  const fields=scope==='fields'||scope==='fields-intro';
   const state=filters.get(scope)||{volume:'',chapter:'',term:'',mode:'similar'};
   filters.set(scope,state);
   host.innerHTML=`<section class="page book-bank ${fields?'bb-fields':'bb-olympiad'}">
-    <a class="hub-back" href="#${fields?'fields':'olympiad/1'}">← 어드바이저로 돌아가기</a>
+    <a class="hub-back" href="#${fields?scope:'olympiad/1'}">← 어드바이저로 돌아가기</a>
     <header><h1>${esc(title)}</h1><span>총 ${rows.length}문항</span></header>
     <div class="bb-modes" role="group" aria-label="시험지에 넣을 문제">
       <button data-mode="similar">유사문제 만들기</button><button data-mode="original">교재 문제 담기</button>

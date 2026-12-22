@@ -25,6 +25,7 @@ export function linkedBookLabel(row, fallback = '연계 문항') {
 }
 
 export function sourceLabel(row, mode) {
+  if (row.intro && (!mode || mode === 'main')) return '필즈 입문 교재 문제';
   if (mode === 'similar') return '같은 출처 · 유사문항';
   if (mode?.startsWith('easy-')) return '난이도 연습 · 더 쉽게';
   if (mode?.startsWith('same-')) return '난이도 연습 · 같은 난이도';

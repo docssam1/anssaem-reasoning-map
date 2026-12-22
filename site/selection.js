@@ -1,5 +1,5 @@
 import { drawVisual } from './visual.js?v=fb463';
-import { mountWorksheet, sourceLabel } from './worksheet.js';
+import { mountWorksheet, sourceLabel } from './worksheet.js?v=intro1';
 
 const el = (tag, cls = '', text) => {
   const node = document.createElement(tag);
