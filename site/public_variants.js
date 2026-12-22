@@ -1,3 +1,4 @@
+import {introGenerated,introLimit} from './intro_generate.js';
 import {dynamicItem,limit} from './continuous.js?v=more68';
 import {replacements} from './replacements.js?v=cont1';
 import {capacity,numbered} from './number_variants.js';
@@ -34,7 +35,7 @@ function generated(id,seed,ref,used){
 const validRef=ref=>typeof ref==='string'&&/^[0-9a-f]{24}$/.test(ref);
 const validList=list=>Array.isArray(list)&&list.length<=900&&list.every(validRef);
 
-export async function variants(body,load,loadSource,loadMore){
+export async function variants(body,load,loadSource,loadMore,resolveIntro){
   const {ids,seed,skip=[],avoid=[],recent,refs,progress,level}=body||{};
   if((level!==undefined&&!['easy','same','hard'].includes(level))||!Array.isArray(ids)||!ids.length||ids.length>20||new Set(ids).size!==ids.length||
      !ids.every(id=>typeof id==='string'&&/^[0-9a-f]{18}$/.test(id))||
@@ -48,6 +49,20 @@ export async function variants(body,load,loadSource,loadMore){
   const used=new Set([...skip,...avoid,...(recent||[]).flat()]);
   let loaded=0;
   const pools=await Promise.all(ids.map(async (id,i)=>{
+    const entry=level&&(body.generate===true||refs)?resolveIntro?.(id):undefined;
+    const count=introLimit(entry,level);
+    const requested=refs?.[i];
+    if(count&&(!refs||requested.startsWith(id+({easy:'a',same:'b',hard:'c'})[level]))){
+      const start=refs?parseInt(requested.slice(-5),16):Math.floor(fraction(seed,id)*count);
+      for(let j=0;j<(refs?1:Math.min(count,used.size+1));j++){
+        const item=introGenerated(entry,level,refs?start:(start+j)%count);
+        if(item&&!used.has(item.ref)&&(!refs||item.ref===requested)){
+          progress?.(++loaded,ids.length);
+          return {pool:[item],preferred:1,continuous:true};
+        }
+      }
+      return {pool:[],preferred:0};
+    }
     const size=level&&limit(id);
     if(size && (body.generate===true||refs)){
       const ref=refs?.[i],first=ref?parseInt(ref.slice(-5),16):Math.floor(fraction(seed,id)*size);

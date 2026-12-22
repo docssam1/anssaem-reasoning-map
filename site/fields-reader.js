@@ -1,3 +1,4 @@
+import {introLimit,introGenerated} from './intro_generate.js';
 import {fieldPool,practiceKind} from './fields_bank.js?v=intro1';
 import {drawVisual} from './visual.js?v=fb463';
 
@@ -47,7 +48,8 @@ export function fieldsReader(root,group,row){
   let tier='same',shown=false;
   const choices=new Map(),last=new Map();
   function generate(){
-    const options=choices.get(tier)||fieldPool(row,tier);
+    const size=introLimit(row,tier);
+    const options=size?null:choices.get(tier)||fieldPool(row,tier);
     choices.set(tier,options);
     const key='gmap-reader:'+row.id+':'+tier;
     let previous=last.get(tier);
@@ -57,10 +59,11 @@ export function fieldsReader(root,group,row){
         if(stored!==null&&/^\d+$/.test(stored))previous=Number(stored);
       }catch{}
     }
-    const i=((previous??(Math.floor(Math.random()*options.length)-1))+1)%options.length;
+    const length=size||options.length;
+    const i=((previous??(Math.floor(Math.random()*length)-1))+1)%length;
     try{sessionStorage.setItem(key,String(i))}catch{}
     last.set(tier,i);
-    const data=options[i];
+    const data=size?introGenerated(row,tier,i):options[i];
     const tools=make('div','fb-new-tools');
     for(const [key,name] of [['easy','더 쉽게'],['same','같은 난이도'],['hard','더 어렵게']]){
       const button=make('button','',name);button.setAttribute('aria-pressed',String(key===tier));

@@ -29,7 +29,7 @@ function grids(c,n,i,d){
  const orig=d<0,shift=orig?0:i+1+d*7,mul=d===2?2:1;
  const data=matrices[c].map(g=>g.map(v=>v*mul+shift));
  const change=c==='M17',targets=c==='M11';
- const swap=orig?[2,3]:[[0,4],[1,5],[2,7],[1,6],[3,8],[0,5]][i];
+ const swap=orig?[2,3]:[[0,4],[1,5],[2,7],[1,6],[3,8],[0,5]][i%6];
  let base='',ink='',notes=[];
  data.forEach((g,j)=>{
   const values=g.slice(),total=3*g[4],x0=j*199+29;
@@ -203,12 +203,12 @@ function network(c,n,i,d){
   if(n&&(!stars||panels===1||j===n-1)&&paths.length)ink+=draw(paths[(n-1)%paths.length],red,3.5);
   P.forEach(([x,y],k)=>{
    const given=fixed.includes(k)||stars&&d===0&&!j&&!k;
-   const cell=(fill,stroke)=>overlap?rect(x-12,y-12,24,24,fill,stroke):square?rect(x-16,y-16,32,32,fill,stroke):dot(x,y,16,fill,stroke);
+   const cell=(fill,stroke)=>overlap?rect(x-16,y-13,32,26,fill,stroke):square?rect(x-16,y-16,32,32,fill,stroke):dot(x,y,16,fill,stroke);
    const front=cell(stars&&!k?'#fff2bb':'white','#64889c')+(given?label(x,y+6,a[k],navy):'');
    base+=front;
    if(!n)return;
    const show=stars?(panels===1||j<n):n===3||(overlap?n>=2&&[1,3].includes(k):ring?n===2&&!k:n===2&&(c==='M13'?[1,2,3]:[0,3,5]).includes(k));
-   ink+=given?front:cell(show?'#edf6ff':'white',show?blue:'#64889c')+(show?label(x,y+6,a[k],blue):'');
+   ink+=given?front:cell(show?(stars&&!k?'#fff2bb':'#edf6ff'):'white',show?blue:'#64889c')+(show?label(x,y+6,a[k],blue):'');
   });
  }
  return {picture:frame(w,dy+(overlap?168:181),base,ink),prompt,answer,solution};
