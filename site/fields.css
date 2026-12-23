@@ -441,3 +441,7 @@
 @media(max-width:480px){
  .fb-questions .fb-choice .fb-board-short{min-height:32px}
 }
+
+.fb-real-lecture{padding-bottom:12px}.fb-real-meta{font-size:13px;color:var(--fb-accent,#145752);margin:6px 0 12px}.fb-real-navigation{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}.fb-real-navigation label{min-width:0;display:grid;gap:4px}.fb-real-label{font-size:12px;font-weight:650}.fb-real-navigation select{font:inherit;font-size:14px;width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:8px;background:white;padding:6px}.fb-real-navigation button{font:inherit;font-size:13px;background:var(--fb-bg,#dbf5ef);color:var(--fb-accent,#145752);border:1px solid var(--line);border-radius:8px;height:42px;padding:0 8px;white-space:nowrap}.fb-real-navigation button:disabled{opacity:.45}
+
+.fb-real-lecture .fb-player{box-shadow:none}.fb-real-navigation{margin-top:14px}

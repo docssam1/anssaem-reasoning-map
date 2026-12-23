@@ -27,6 +27,8 @@ assert.equal(lesson.inkSteps.at(-1).figure,parityData('/api/teacher-key').visual
 // Lesson counts must stay independent of the playable question count.
 import {unitVideos,videoLinks} from '../site/fields_videos.js';
 import {solutionCue,solutionLink,rowVideos} from '../site/fields-cues.js';
+import {hasRealLecture,realChapterFor,realChapters} from '../site/real-lecture.js';
+import {statSync} from 'node:fs';
 const videoIDs=new Set(),offsets=new Set();
 const counts=[[2,1,1,1,1,1,1,0],[1,3,1,1,1,1,1,0],[1,1,1,1,1,1,1,0]];
 for(const [i,v] of volumes.entries()){
@@ -36,9 +38,10 @@ for(const [i,v] of volumes.entries()){
     const clips=unitVideos(v.slug,chapter);
     assert.equal(clips.length,n);
     const items=rows.filter(r=>Number(r.chapter)===chapter);
-    const links=items.filter(solutionCue);
+    const links=items.filter(r=>solutionCue(r)||realChapterFor(r));
     for(const r of items){
-      const cue=solutionCue(r);
+      const cue=solutionCue(r),real=realChapterFor(r);
+      if(real){assert(rowVideos(r).includes(real.src));assert(statSync(new URL(real.src.replace('./','../site/'),import.meta.url)).size>0);if(!cue)continue;}
       if(!cue){
         assert.equal(solutionLink(r),'');
         assert(!rowVideos(r).includes('풀이 영상'));
@@ -50,7 +53,7 @@ for(const [i,v] of volumes.entries()){
       const key=cue.id+'&amp;t='+cue.seconds+'s';
       assert(!offsets.has(key),r.code);
       offsets.add(key);
-      assert(rowVideos(r).includes(key)&&rowVideos(r).includes(r.page+'쪽 '+r.number));
+      if(!real)assert(rowVideos(r).includes(key)&&rowVideos(r).includes(r.page+'쪽 '+r.number));
       if(r.code==='m2')assert.equal(key,'CyqHI0g6W7Q&amp;t=831s');
     }
     if(!n)assert.equal(videoLinks(v.slug,chapter),'');
@@ -59,8 +62,9 @@ for(const [i,v] of volumes.entries()){
     assert.ok(host.innerHTML.includes('href="#fields/'+v.slug+'/'+chapter+'" aria-current="page"'));
     assert.equal((host.innerHTML.match(/target="_blank"/g)||[]).length,n+links.length);
     assert.equal((host.innerHTML.match(/data-solution-video=/g)||[]).length,links.length);
+    if(hasRealLecture(v.slug,chapter)){assert.equal(items.length,18);assert.equal(links.length,18);assert.equal((host.innerHTML.match(/<option /g)||[]).length,realChapters.length);assert(host.innerHTML.includes('기존 유튜브 강의'));}
     for(const r of links)assert(host.innerHTML.includes(solutionLink(r,true)));
-    for(const r of items)assert.equal(host.innerHTML.includes('#q/'+r.id+'/play'),!solutionCue(r));
+    for(const r of items)assert.equal(host.innerHTML.includes('#q/'+r.id+'/play'),!solutionCue(r)&&!realChapterFor(r));
     assert.equal(host.innerHTML.includes('class="glance"'),rows.some(r=>Number(r.chapter)===chapter));
     for(const [id,title] of clips){
       assert.match(id,/^[\w-]{11}$/);
