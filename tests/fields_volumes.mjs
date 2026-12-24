@@ -113,9 +113,14 @@ for(const [code,id,seconds] of [['m21a','08HejEEBAIg',396],['u87b','gEAA-02zVI8'
   assert.equal(cue.id,id);
   assert.equal(cue.seconds,seconds);
 }
-for(const code of ['u42a','l53a','l57a','l62a','u71a','u201']){
+for(const code of ['u42a','l53a','l57a','l62a','u71a']){
   assert.equal(rowVideos(byCode(code)),'',code);
 }
+assert.match(rowVideos(byCode('u201')), /unit02\/u201-handwritten\.mp4/);
+const secondUnit={}; fieldsBook(secondUnit,volumes[0],fieldsRows.filter(r=>r.volume==='upper'),'2',String);
+assert.match(secondUnit.innerHTML,/수 하나에 쓰인 숫자 판서 영상/);
+assert.match(secondUnit.innerHTML,/unit02\/u201-handwritten\.mp4/);
+assert.equal((secondUnit.innerHTML.match(/<video /g)||[]).length,1);
 const pattern=fieldData('/api/lesson',byCode('u89b'));
 assert.match(pattern.answer,/사각형 4개.*삼각형 9개/);
 assert.match(pattern.inkSteps[2].text,/삼각형.*9개/);

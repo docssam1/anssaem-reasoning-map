@@ -20,8 +20,18 @@ const topics=[
 ];
 export const realChapters=topics.map(([code,title],i)=>({code,title,no:i+1,src:'./videos/fields-basic/upper/unit01/ch'+String(i+1).padStart(2,'0')+'.mp4'}));
 export const hasRealLecture=(volume,chapter)=>volume==='upper'&&Number(chapter)===1;
+export const additionalLecture={code:"u201",title:"21쪽 · 개념 · 수 하나에 쓰인 숫자",src:"./videos/fields-basic/upper/unit02/u201-handwritten.mp4"};
+export const hasAdditionalLecture=(volume,chapter)=>volume==="upper"&&Number(chapter)===2;
 export function realChapterFor(row){
+  if(hasAdditionalLecture(row.volume,row.chapter)&&row.code===additionalLecture.code)return additionalLecture;
   return hasRealLecture(row.volume,row.chapter)?realChapters.find(c=>c.code===row.code)||null:null;
+}
+export function additionalLecturePanel(){
+  return '<section class="fb-clips fb-real-lecture" aria-label="수와 숫자 판서 강의">'+
+    '<h3>독쌤 손글씨 판서 · 수와 숫자</h3>'+
+    '<p class="fb-real-meta">21쪽 개념 · 수 하나에 쓰인 숫자 · 1편</p>'+
+    '<div class="fb-player"><video playsinline preload="none" controls aria-label="수 하나에 쓰인 숫자 판서 영상" src="'+additionalLecture.src+'"></video></div>'+
+    '<p class="fb-real-meta">다른 문항은 기존 강의와 단계별 풀이를 이용할 수 있습니다.</p></section>';
 }
 export function realLecture(){
   return '<section class="fb-clips fb-real-lecture" aria-label="고대의 수 실사 강의">'+
