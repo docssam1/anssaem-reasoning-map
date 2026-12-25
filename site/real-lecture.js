@@ -56,6 +56,14 @@ export const additionalLectures=[
   {
     "code": "u207",
     "title": "25쪽 · 예제 2 · 숫자 4가 있는 칸"
+  },
+  {
+    "code": "u208",
+    "title": "26쪽 · 확인문제 1 · 짝수와 짝수에 쓰인 숫자"
+  },
+  {
+    "code": "u209",
+    "title": "26쪽 · 확인문제 2 · 두 자리 수를 쓰는 데 필요한 숫자"
   }
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
 export const additionalLecture=additionalLectures[0];
