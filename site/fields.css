@@ -554,3 +554,15 @@
 .fb-think-bar[data-state="thinking"]{background:#e8f7f0;border-color:#acd6c8;color:#07584b}
 @media screen and (orientation:landscape) and (max-height:600px){#study.fb-video-mode .fb-think-bar{padding:3px 6px;margin-bottom:3px;font-size:12px;gap:3px}#study.fb-video-mode .fb-think-actions{gap:4px}}
 @media print{.fb-think-bar{display:none!important}}
+
+/* Show exactly the unsolved source problem, not a tiny or unloaded frame of the solution. */
+.fb-player:has(.fb-thinking-problem:not([hidden])){position:relative;background:#fff;min-height:0;display:block!important;overflow:hidden}
+.fb-player:has(.fb-thinking-problem:not([hidden]))>video{position:absolute!important;inset:0;height:100%!important;width:100%!important;opacity:0;pointer-events:none;aspect-ratio:auto!important}
+.fb-thinking-problem[hidden]{display:none!important}
+.fb-thinking-problem{box-sizing:border-box;padding:clamp(10px,2vw,22px);width:100%;height:100%;min-height:0;max-height:100%;overflow:auto;overscroll-behavior:contain;background:white;color:#173351;border:1px solid #d5e5df;border-radius:8px}
+.fb-thinking-problem h4{margin:0 0 8px;color:#16665b;font-size:clamp(14px,2vw,20px);font-weight:700}
+.fb-thinking-prompt{font-size:clamp(16px,2vw,24px);line-height:1.5;margin:0 0 9px;overflow-wrap:anywhere;word-break:keep-all;white-space:pre-wrap}
+.fb-thinking-visual{max-width:760px;margin:0 auto}
+@media screen and (orientation:landscape) and (max-height:600px){.fb-thinking-problem{padding:10px 14px}.fb-thinking-prompt{font-size:clamp(16px,2.1vw,21px);line-height:1.4;margin-bottom:6px}.fb-thinking-problem h4{font-size:14px;margin-bottom:4px}}
+@media screen and (max-width:699px),screen and (orientation:portrait){.fb-thinking-problem{height:auto;max-height:none;min-height:150px;padding:12px}.fb-thinking-prompt{font-size:16px}}
+@media print{.fb-thinking-problem{display:none!important}}

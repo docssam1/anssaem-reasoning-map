@@ -1,4 +1,5 @@
-import {fieldsRows} from './fields_lessons.js';
+import {fieldsRows,fieldData} from './fields_lessons.js';
+import {drawVisual} from './visual.js?v=fb463';
 import {practiceKind} from './fields_bank.js?v=intro1';
 const topics=[
 ['u101','9쪽 · 개념 · 몸으로 세는 수'],
@@ -102,19 +103,30 @@ function endActions(){
   return '<aside class="fb-post-lecture" data-lecture-end hidden aria-label="강의 완료 후 학습 선택"><strong>강의 완료!</strong><p>이제 직접 풀어 볼까요?</p><a data-lecture-practice>유사문제 풀기</a><a data-lecture-next>다음 문제 →</a></aside>';
 }
 function player(chapter){
-  return '<div class="fb-think-bar" data-lecture-think><div class="fb-think-copy"><strong data-think-label>먼저 생각해 보세요!</strong><span role="timer" data-think-clock>20초</span></div><div class="fb-think-actions"><button type="button" data-think-start>생각 시간 시작</button><button type="button" data-think-skip>바로 풀이 보기</button></div></div><div class="fb-lesson-media"><div class="fb-player"><video playsinline preload="metadata" controls aria-label="'+chapter.title+' 판서 영상" src="'+chapter.src+'"></video></div>'+endActions()+'</div>';
+  return '<div class="fb-think-bar" data-lecture-think><div class="fb-think-copy"><strong data-think-label>먼저 생각해 보세요!</strong><span role="timer" data-think-clock>20초</span></div><div class="fb-think-actions"><button type="button" data-think-start>생각 시간 시작</button><button type="button" data-think-skip>바로 풀이 보기</button></div></div><div class="fb-lesson-media"><div class="fb-player"><section class="fb-thinking-problem" data-thinking-problem hidden aria-label="풀이 전 원문 문제"></section><video playsinline preload="metadata" controls aria-label="'+chapter.title+' 판서 영상" src="'+chapter.src+'"></video></div>'+endActions()+'</div>';
 }
 // Give children a deliberate, skippable thinking pause, not slowed speech.
-function bindThinkingTime(video,section){
+function bindThinkingTime(video,section,current){
   const bar=section.querySelector('[data-lecture-think]');if(!bar)return {cancel(){},reset(){}};
   const label=bar.querySelector('[data-think-label]'),clock=bar.querySelector('[data-think-clock]'),start=bar.querySelector('[data-think-start]'),skip=bar.querySelector('[data-think-skip]');
   const waitMs=20000;let state='ready',remaining=waitMs,interval=null,previous=0;
+  const paper=section.querySelector('[data-thinking-problem]');
+  function showPaper(){
+    if(!paper)return;const row=fieldsRows.find(r=>r.code===current()?.code);if(!row)return;
+    const item=fieldData('/api/item',row);
+    const title=document.createElement('h4');title.textContent=[row.number,row.page+'쪽'].join(' · ');
+    const prompt=document.createElement('p');prompt.className='fb-thinking-prompt';prompt.textContent=item.visual?item.prompt.replace(/오른쪽 그림/g,'아래 그림'):item.prompt;
+    paper.replaceChildren(title,prompt);
+    if(item.visual){const visual=document.createElement('div');visual.className='fb-thinking-visual';drawVisual(visual,item.visual);paper.append(visual)}
+    paper.hidden=false;paper.scrollTop=0;video.setAttribute('aria-hidden','true');video.tabIndex=-1;
+  }
+  function hidePaper(){if(paper)paper.hidden=true;video.removeAttribute('aria-hidden');video.removeAttribute('tabindex')}
   function clear(){if(interval!==null){clearInterval(interval);interval=null}}
   function display(){clock.textContent=Math.ceil(remaining/1000)+'초';bar.dataset.state=state;}
-  function reset(){clear();state='ready';remaining=waitMs;bar.hidden=false;label.textContent='먼저 생각해 보세요!';start.textContent='생각 시간 시작';start.hidden=false;skip.textContent='바로 풀이 보기';video.controls=true;display()}
-  function release(){clear();state='done';bar.hidden=true;video.controls=true;video.play().catch(()=>{if(!section.isConnected||section.hidden)return;bar.hidden=false;label.textContent='이제 풀이를 볼까요?';clock.textContent='';start.hidden=true;skip.textContent='풀이 재생';})}
+  function reset(){clear();state='ready';remaining=waitMs;bar.hidden=false;label.textContent='먼저 생각해 보세요!';start.textContent='생각 시간 시작';start.hidden=false;skip.textContent='바로 풀이 보기';video.controls=true;showPaper();display()}
+  function release(){clear();state='done';bar.hidden=true;hidePaper();video.controls=true;video.play().catch(()=>{if(!section.isConnected||section.hidden)return;bar.hidden=false;label.textContent='이제 풀이를 볼까요?';clock.textContent='';start.hidden=true;skip.textContent='풀이 재생';})}
   function tick(){if(!section.isConnected){clear();return}const now=performance.now();if(!document.hidden&&!section.hidden)remaining=Math.max(0,remaining-(now-previous));previous=now;display();if(remaining===0&&!document.hidden&&!section.hidden)release()}
-  function begin(){if(state==='done')return;video.pause();if(video.readyState&&video.currentTime>0)video.currentTime=0;video.controls=false;
+  function begin(){if(state==='done')return;video.pause();if(video.readyState&&video.currentTime>0)video.currentTime=0;video.controls=false;showPaper();
     state='thinking';remaining=waitMs;previous=performance.now();bar.hidden=false;label.textContent='스스로 풀어 보는 시간';start.textContent='+20초 더 생각';start.hidden=false;skip.textContent='바로 풀이 보기';display();clear();interval=setInterval(tick,200);
   }
   start.onclick=()=>{if(state==='thinking'){remaining+=waitMs;display()}else begin()};skip.onclick=release;
@@ -146,7 +158,7 @@ export function mountQuestionLecture(host,row){
   const section=document.createElement('section');section.className='fb-clips fb-question-lecture';
   section.innerHTML='<h3>독쌤 실사 판서 강의</h3>'+player(real);
   host.prepend(section);
-  const video=section.querySelector('video');bindEndActions(video,section,()=>real);const thinking=bindThinkingTime(video,section);
+  const video=section.querySelector('video');bindEndActions(video,section,()=>real);const thinking=bindThinkingTime(video,section,()=>real);
   let starting=false;
   video.addEventListener('play',()=>{
     starting=true;host.closest('#study')?.dispatchEvent(new Event('stop-lesson'));starting=false;
@@ -178,7 +190,7 @@ export function mountRealLecture(host,chapters=realChapters){
  const prev=section.querySelector('[data-prev]'),next=section.querySelector('[data-next]');
  if(!video||!select||!prev||!next||!chapters.length)return;
  let index=0;
- const hideEnd=bindEndActions(video,section,()=>chapters[index]);const thinking=bindThinkingTime(video,section);
+ const hideEnd=bindEndActions(video,section,()=>chapters[index]);const thinking=bindThinkingTime(video,section,()=>chapters[index]);
  const change=(n,play)=>{
    if(n<0||n>=chapters.length)return;
    const chapter=chapters[n];index=n;hideEnd();
