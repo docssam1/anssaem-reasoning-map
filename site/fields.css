@@ -464,3 +464,48 @@
 @media(min-width:900px){.fb-real-lecture .fb-lesson-media:has(.fb-post-lecture:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,24%);gap:10px;align-items:stretch}.fb-real-lecture .fb-post-lecture{margin-top:0}}
 @media(max-width:899px){.fb-post-lecture{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-post-lecture>strong,.fb-post-lecture>p{grid-column:1/-1}}
 @media print{.fb-post-lecture,.fb-question-lecture{display:none!important}}
+
+/* One study desk: scrollable/collapsible question list, original, then explanation. */
+#study.fb-advisor-view .fb-list-toggle{background:#fff;color:#07675b;border:1px solid #a1c9be;border-radius:9px;font-weight:700;flex:none}
+#study.fb-advisor-view .fb-rail{margin:0;min-width:0;gap:6px;background:#f7faf9;border:1px solid #dce8e4;border-radius:12px;padding:6px;box-sizing:border-box;overflow:hidden}
+#study.fb-advisor-view .fb-rail-heading{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 4px;color:#145752;font-size:14px;white-space:nowrap}
+#study.fb-advisor-view .fb-rail-heading small{font-size:11px;font-variant-numeric:tabular-nums;color:#587168}
+#study.fb-advisor-view .fb-strip a{display:flex;flex-direction:column;gap:3px;line-height:1.3;border:1px solid transparent;background:white}
+#study.fb-advisor-view .fb-strip a[aria-current]{background:#07675b;color:white;border-color:#07675b}
+#study.fb-advisor-view .fb-strip a:not([aria-current]):hover{border-color:#a1c9be}
+#study.fb-advisor-view .fb-rail-caption{font-size:11px;font-weight:500;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+#study.fb-advisor-view .fb-rail-moves{display:flex;gap:5px;justify-content:space-between;align-items:center;flex:none}
+#study.fb-advisor-view .fb-post-lecture{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:6px}
+#study.fb-advisor-view .fb-post-lecture>strong,#study.fb-advisor-view .fb-post-lecture>p{grid-column:1/-1}
+#study.fb-advisor-view .fb-question-lecture{margin:0 0 8px;padding:0 0 8px}
+#study.fb-advisor-view .fb-question-lecture h3{margin:2px 0 8px;font-size:15px}
+#study.fb-advisor-view .fb-question-lecture video{width:100%;height:auto;display:block;object-fit:contain;aspect-ratio:16/9;max-height:48dvh}
+@media screen and (min-width:700px) and (orientation:landscape){
+ #study.fields-study.fb-advisor-view{max-width:1800px;padding-inline:clamp(8px,1.25vw,20px)}
+ #study.fields-study.fb-advisor-view .lesson-columns{grid-template-columns:clamp(124px,16vw,212px) minmax(0,1.05fr) minmax(0,1fr);gap:clamp(6px,1vw,16px);transition:grid-template-columns .22s ease}
+ #study.fields-study.fb-advisor-view.fb-list-closed .lesson-columns{grid-template-columns:0 minmax(0,1.05fr) minmax(0,1fr)}
+ #study.fields-study.fb-advisor-view .fb-rail{grid-column:1;grid-row:1;height:100%;min-height:0;flex-direction:column;align-items:stretch;transition:opacity .18s ease;position:relative}
+ #study.fb-advisor-view.fb-list-closed .fb-rail{opacity:0;visibility:hidden;pointer-events:none;padding:0;border:0}
+ #study.fb-advisor-view .fb-strip{display:flex;flex-direction:column;align-items:stretch;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-snap-type:none;min-height:0}
+ #study.fb-advisor-view .fb-strip a{padding:8px;white-space:normal;min-height:43px;justify-content:center;font-size:13px}
+ #study.fb-advisor-view .fb-rail-moves .fb-direction{width:48%;border-radius:8px;min-height:30px}
+ #study.fields-study.fb-advisor-view .lesson-problem{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;overflow:auto}
+ #study.fields-study.fb-advisor-view .lesson-help{grid-column:3;grid-row:1;padding:clamp(7px,1vw,16px);background:#f4f8fa;border:1px solid #dce5ea}
+ #study.fb-advisor-view .fb-new-solution{grid-column:3;grid-row:1}
+}
+@media screen and (max-width:699px),screen and (orientation:portrait){
+ #study.fields-study.fb-advisor-view .fb-rail{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;padding:5px}
+ #study.fields-study.fb-advisor-view .fb-rail-heading{grid-column:1;grid-row:1;justify-content:flex-start;gap:8px;padding:2px 4px}
+ #study.fields-study.fb-advisor-view .fb-rail-moves{grid-column:2;grid-row:1}
+ #study.fields-study.fb-advisor-view .fb-strip{grid-column:1/-1;grid-row:2;overflow-x:auto;max-width:100%;padding-bottom:3px}
+ #study.fields-study.fb-advisor-view .fb-strip a{padding:8px;font-size:13px;min-height:34px}
+ #study.fb-advisor-view .fb-rail-caption{display:none}
+ #study.fields-study.fb-advisor-view.fb-list-closed .fb-rail{display:none}
+ #study.fb-advisor-view .fb-question-lecture video{max-height:none}
+}
+@media screen and (orientation:landscape) and (min-width:560px) and (max-width:699px){
+ #study.fields-study.fb-advisor-view .lesson-columns{grid-template-rows:auto minmax(0,1fr)}
+ #study.fields-study.fb-advisor-view.fb-list-closed .lesson-columns{grid-template-rows:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){#study.fb-advisor-view .lesson-columns,#study.fb-advisor-view .fb-rail{transition:none!important}}
+@media print{#study.fb-advisor-view .fb-list-toggle,#study.fb-advisor-view .fb-rail{display:none!important}}

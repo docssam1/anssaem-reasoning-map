@@ -88,7 +88,7 @@ export function lectureActionsFor(code){
   if(!row)return null;
   const group=fieldsRows.filter(r=>r.volume===row.volume);
   const next=group[group.findIndex(r=>r.id===row.id)+1];
-  return {practice:'#q/'+row.id+'/practice',practiceLabel:practiceKind(row)==='유사문제'?'유사문제 풀기':'단원 연습 풀기',next:next?'#q/'+next.id+'/solve':'#fields/'+row.volume+'/'+row.chapter,nextLabel:next?'다음 문제 →':'단원으로 돌아가기'};
+  return {practice:'#q/'+row.id+'/practice',practiceLabel:practiceKind(row)==='유사문제'?'유사문제 풀기':'단원 연습 풀기',next:next?'#q/'+next.id+'/solve':'#fields/'+row.volume+'/'+row.chapter+'/list',nextLabel:next?'다음 문제 →':'단원으로 돌아가기'};
 }
 function endActions(){
   return '<aside class="fb-post-lecture" data-lecture-end hidden aria-label="강의 완료 후 학습 선택"><strong>강의 완료!</strong><p>이제 직접 풀어 볼까요?</p><a data-lecture-practice>유사문제 풀기</a><a data-lecture-next>다음 문제 →</a></aside>';

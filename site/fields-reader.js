@@ -12,6 +12,15 @@ export function fieldsReader(root,group,row,{initialPractice=false}={}){
   const current=group.findIndex(r=>r.id===row.id);
   const top=q('.lesson-topline'),paper=q('.lesson-problem'),help=q('.lesson-help');
   const rail=make('nav','fb-rail'),strip=make('div','fb-strip');
+  root.classList.add('fb-advisor-view');
+  rail.id='fb-problem-list';
+  const heading=make('div','fb-rail-heading');
+  heading.append(make('strong','','문제 목록'),make('small','',`${current+1} / ${group.length}`));
+  const railToggle=make('button','fb-list-toggle','');railToggle.type='button';railToggle.setAttribute('aria-controls',rail.id);
+  const preference='gmap:fields:problem-list';
+  let closed=false;try{closed=sessionStorage.getItem(preference)==='closed'}catch{}
+  const setClosed=(value)=>{closed=value;root.classList.toggle('fb-list-closed',closed);rail.inert=closed;railToggle.setAttribute('aria-expanded',String(!closed));railToggle.textContent=closed?'☰ 문제 목록':'‹ 목록 접기';try{sessionStorage.setItem(preference,closed?'closed':'open')}catch{}};
+  railToggle.onclick=()=>setClosed(!closed);top.insertBefore(railToggle,top.querySelector('.lesson-locator'));setClosed(closed);
   rail.setAttribute('aria-label',row.chapter+'단원 문항 번호');
   const prev=make('button','fb-direction','‹'),next=make('button','fb-direction','›');
   prev.setAttribute('aria-label','이전 문제');next.setAttribute('aria-label','다음 문제');
@@ -20,22 +29,26 @@ export function fieldsReader(root,group,row,{initialPractice=false}={}){
   prev.onclick=()=>go(-1);next.onclick=()=>go(1);
   for(const item of group){
     const prefix=group.some(x=>x.id!==item.id&&x.number===item.number)?item.page+'쪽 ':'';
-    const link=make('a','',prefix+item.number.replace('경시 기출 유형','경시').replace('문제 ',' '));
+    const link=make('a','');
+    link.append(make('strong','fb-rail-number',prefix+item.number.replace('경시 기출 유형','경시').replace('문제 ',' ')),make('small','fb-rail-caption',item.caption));
     link.title=item.page+'쪽 · '+item.number+' · '+item.caption;
     link.setAttribute('aria-label',link.title);link.href='#q/'+item.id+'/solve';
     if(item.id===row.id)link.setAttribute('aria-current','page');
     strip.append(link);
   }
   strip.onkeydown=e=>{
-    if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-    e.preventDefault();const link=e.key==='ArrowLeft'?e.target.previousElementSibling:e.target.nextElementSibling;
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+    e.preventDefault();const link=['ArrowLeft','ArrowUp'].includes(e.key)?e.target.previousElementSibling:e.target.nextElementSibling;
     link?.focus();
   };
-  rail.append(prev,strip,next);
-  q('.lesson-next')?.remove();paper.prepend(rail);
+  const moves=make('div','fb-rail-moves');moves.append(prev,next);
+  rail.append(heading,strip,moves);
+  q('.lesson-next')?.remove();q('.lesson-columns').prepend(rail);
   const locate=()=>{
-    const active=strip.children[current];
-    strip.scrollLeft=active.offsetLeft+(active.offsetWidth-strip.clientWidth)/2;
+    const active=strip.children[current];if(!active||closed)return;
+    const vertical=matchMedia('(min-width:700px) and (orientation:landscape)').matches;
+    if(vertical)strip.scrollTop=active.offsetTop+(active.offsetHeight-strip.clientHeight)/2;
+    else strip.scrollLeft=active.offsetLeft+(active.offsetWidth-strip.clientWidth)/2;
   };
   const resize=new ResizeObserver(locate);resize.observe(strip);
   const actions=make('div','fb-reader-actions'),open=make('button','fb-now',practiceKind(row));

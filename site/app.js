@@ -2,12 +2,12 @@ import {introRows,introById,introVolumes} from './fields_intro.js';
 import {introHome,connectIntro} from './intro_map.js';
 import {bookBank} from './book-bank.js?v=fi2';
 import {fieldsRows} from './fields_lessons.js';
-import {fieldsReader} from './fields-reader.js?v=end12';
+import {fieldsReader} from './fields-reader.js?v=desk13';
 import {attachPen} from './fields_pen.js';
-import {rowVideos} from './fields-cues.js?v=real12';
-import {mountQuestionLecture} from './real-lecture.js?v=12';
+import {rowVideos} from './fields-cues.js?v=real13';
+import {mountQuestionLecture} from './real-lecture.js?v=13';
 import {basicBook} from './fields_basic.js?v=volumes';
-import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=real12';
+import {volumes,basicVolume,fieldsHome,fieldsBook,volumeRows} from './fields_advisor.js?v=real13';
 import { linkedBookLabel } from './worksheet.js';
 import {typeFor} from './types.js';
 import {strategyFor} from './strategy16.js';
@@ -252,8 +252,9 @@ async function question(id,mode,token){
         if(previous==='bank')location.hash='bank/'+base;
         else if(previous==='search')location.hash='search';
         else if(fromOlympiad)history.back();
-        else location.hash=base+'/'+volume+'/'+r.chapter;
+        else location.hash=base+'/'+volume+'/'+r.chapter+'/list';
       }});
+    if(previous!=='bank'&&previous!=='search'&&!fromOlympiad)app.querySelector('.lesson-back').textContent='← 단원';
     const detachPen=attachPen(app.firstElementChild),disposeLesson=removePlayer;
     removePlayer=()=>{detachPen();disposeLesson()};
     const pick=document.createElement('button');
@@ -414,6 +415,9 @@ export async function render(){
       if(!volume){if(intro)introHome(app);else fieldsHome(app);return}
       const rows=intro?introRows.filter(r=>r.volume===volume.slug):await volumeRows(volume.slug,api);
       if(rev!==epoch)return;
+      // Chapter links open the same focused learning workspace as the HS advisor.
+      // /list preserves the full unit overview and legacy reference links.
+      if(!intro&&b&&view!=='list'){const first=rows.find(r=>Number(r.chapter)===Number(b));if(first){location.replace('#q/'+first.id+'/solve');return}}
       fieldsBook(app,volume,rows,b,esc,intro?introVolumes:null);
       for(const btn of app.querySelectorAll('[data-fb]'))batch.bind(btn,rows.find(r=>r.id===btn.dataset.fb));
       batch.refresh();
