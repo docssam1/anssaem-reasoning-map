@@ -21,10 +21,30 @@ const topics=[
 export const realChapters=topics.map(([code,title],i)=>({code,title,no:i+1,src:'./videos/fields-basic/upper/unit01/ch'+String(i+1).padStart(2,'0')+'.mp4?v=young1'}));
 export const hasRealLecture=(volume,chapter)=>volume==='upper'&&Number(chapter)===1;
 export const additionalLectures=[
- {code:"u201",title:"21쪽 · 개념 · 수 하나에 쓰인 숫자"},
- {code:"u2",title:"22쪽 · 대표문제 1 · 수와 숫자의 개수"},
- {code:"u202",title:"22쪽 · 개념 연습 · 한 자리 수와 두 자리 수"},
- {code:"u203",title:"23쪽 · 예제 1 · 여러 수에 쓰인 숫자"}
+  {
+    "code": "u201",
+    "title": "21쪽 · 개념 · 수 하나에 쓰인 숫자"
+  },
+  {
+    "code": "u2",
+    "title": "22쪽 · 대표문제 1 · 수와 숫자의 개수"
+  },
+  {
+    "code": "u202",
+    "title": "22쪽 · 개념 연습 · 한 자리 수와 두 자리 수"
+  },
+  {
+    "code": "u203",
+    "title": "23쪽 · 예제 1 · 여러 수에 쓰인 숫자"
+  },
+  {
+    "code": "u204",
+    "title": "23쪽 · 예제 2 · 여행 날짜에 쓰인 숫자"
+  },
+  {
+    "code": "u2b",
+    "title": "24쪽 · 대표문제 2 · 숫자 3을 쓴 횟수"
+  }
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
 export const additionalLecture=additionalLectures[0];
 export const hasAdditionalLecture=(volume,chapter)=>volume==="upper"&&Number(chapter)===2;
