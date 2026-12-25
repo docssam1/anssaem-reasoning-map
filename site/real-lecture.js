@@ -81,6 +81,10 @@ export const additionalLectures=[
     "title": "28쪽 · 확인문제 5 · 숫자를 인쇄하는 시간"
   },
   {
+    "code": "u212",
+    "title": "28쪽 · 확인문제 6 · 달력에 적힌 수와 숫자"
+  },
+  {
     "code": "u213",
     "title": "29쪽 · 확인문제 7 · 두 숫자를 쓴 횟수의 차"
   },
