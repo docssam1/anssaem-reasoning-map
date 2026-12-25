@@ -1,5 +1,5 @@
 import {unitVideos} from './fields_videos.js';
-import {realChapterFor} from './real-lecture.js?v=27';
+import {realChapterFor} from './real-lecture.js?v=28';
 
 // Transcript cues are keyed by exercise, not by the repeated labels on a spread.
 // Keep the video ID with each group so reordering unit videos cannot retarget it.
