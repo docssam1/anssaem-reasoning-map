@@ -64,6 +64,14 @@ export const additionalLectures=[
   {
     "code": "u209",
     "title": "26쪽 · 확인문제 2 · 두 자리 수를 쓰는 데 필요한 숫자"
+  },
+  {
+    "code": "u210",
+    "title": "27쪽 · 확인문제 3 · 조건에 맞는 수 고르기"
+  },
+  {
+    "code": "u211",
+    "title": "27쪽 · 확인문제 4 · 숫자 자판을 누른 횟수"
   }
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
 export const additionalLecture=additionalLectures[0];
