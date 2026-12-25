@@ -2,7 +2,7 @@ import {introLimit,introGenerated} from './intro_generate.js';
 import {fieldPool,practiceKind} from './fields_bank.js?v=intro1';
 import {drawVisual} from './visual.js?v=fb463';
 
-export function fieldsReader(root,group,row){
+export function fieldsReader(root,group,row,{initialPractice=false}={}){
   const q=s=>root.querySelector(s);
   const make=(tag,cls,text)=>{
     const node=document.createElement(tag);node.className=cls;
@@ -95,6 +95,7 @@ export function fieldsReader(root,group,row){
     if(shown)generate();
   }
   open.onclick=toggle;
+  if(initialPractice)toggle();
   root.querySelectorAll('a[href*="youtube.com"],a[href*="youtu.be"]').forEach(link=>{
     link.addEventListener('click',()=>root.dispatchEvent(new Event('stop-lesson')));
   });

@@ -1,3 +1,5 @@
+import {fieldsRows} from './fields_lessons.js';
+import {practiceKind} from './fields_bank.js?v=intro1';
 const topics=[
 ['u101','9쪽 · 개념 · 몸으로 세는 수'],
 ['u102','10쪽 · 대표문제 1 · 이집트 수 쓰기'],
@@ -80,12 +82,54 @@ export function realChapterFor(row){
   if(hasAdditionalLecture(row.volume,row.chapter))return additionalLectures.find(c=>c.code===row.code)||null;
   return hasRealLecture(row.volume,row.chapter)?realChapters.find(c=>c.code===row.code)||null:null;
 }
+// After a real video, continue with the exact source exercise, not merely the next available clip.
+export function lectureActionsFor(code){
+  const row=fieldsRows.find(r=>r.code===code);
+  if(!row)return null;
+  const group=fieldsRows.filter(r=>r.volume===row.volume);
+  const next=group[group.findIndex(r=>r.id===row.id)+1];
+  return {practice:'#q/'+row.id+'/practice',practiceLabel:practiceKind(row)==='유사문제'?'유사문제 풀기':'단원 연습 풀기',next:next?'#q/'+next.id+'/solve':'#fields/'+row.volume+'/'+row.chapter,nextLabel:next?'다음 문제 →':'단원으로 돌아가기'};
+}
+function endActions(){
+  return '<aside class="fb-post-lecture" data-lecture-end hidden aria-label="강의 완료 후 학습 선택"><strong>강의 완료!</strong><p>이제 직접 풀어 볼까요?</p><a data-lecture-practice>유사문제 풀기</a><a data-lecture-next>다음 문제 →</a></aside>';
+}
+function player(chapter){
+  return '<div class="fb-lesson-media"><div class="fb-player"><video playsinline preload="none" controls aria-label="'+chapter.title+' 판서 영상" src="'+chapter.src+'"></video></div>'+endActions()+'</div>';
+}
+function bindEndActions(video,section,current){
+  const actions=section.querySelector('[data-lecture-end]');
+  const hide=()=>{actions.hidden=true;};
+  video.addEventListener('play',hide);
+  video.addEventListener('seeking',()=>{if(!video.ended&&video.currentTime<video.duration-.1)hide()});
+  video.addEventListener('loadstart',hide);
+  video.addEventListener('ended',()=>{
+    const target=lectureActionsFor(current().code);if(!target)return;
+    const practice=actions.querySelector('[data-lecture-practice]'),next=actions.querySelector('[data-lecture-next]');
+    practice.href=target.practice;practice.textContent=target.practiceLabel;
+    next.href=target.next;next.textContent=target.nextLabel;actions.hidden=false;
+  });
+  return hide;
+}
+export function mountQuestionLecture(host,row){
+  const real=realChapterFor(row);if(!real)return ()=>{};
+  const section=document.createElement('section');section.className='fb-clips fb-question-lecture';
+  section.innerHTML='<h3>독쌤 실사 판서 강의</h3>'+player(real);
+  host.prepend(section);
+  const video=section.querySelector('video');bindEndActions(video,section,()=>real);
+  let starting=false;
+  video.addEventListener('play',()=>{
+    starting=true;host.closest('#study')?.dispatchEvent(new Event('stop-lesson'));starting=false;
+  });
+  // Avoid competing board narration and video audio.
+  host.addEventListener('click',e=>{if(e.target.closest('.lesson-tabs,.lesson-controls,.lesson-writing-row'))video.pause()});
+  return ()=>{if(!starting)video.pause();};
+}
 function lecturePanel(chapters,title,meta){
   if(!chapters.length)return "";
   return '<section class="fb-clips fb-real-lecture" aria-label="'+title+'">'+
     '<h3>독쌤 실사 판서 강의 · '+title+'</h3>'+
     '<p class="fb-real-meta">'+meta+'</p>'+
-    '<div class="fb-player"><video playsinline preload="none" controls aria-label="'+chapters[0].title+' 판서 영상" src="'+chapters[0].src+'"></video></div>'+
+    player(chapters[0])+
     '<div class="fb-real-navigation"><button type="button" data-prev aria-label="이전 강의" disabled>‹ 이전</button>'+
     '<label><span class="fb-real-label">강의 선택</span><select aria-label="강의 선택">'+chapters.map(c=>'<option value="'+c.no+'">'+c.no+'. '+c.title+'</option>').join('')+'</select></label>'+
     '<button type="button" data-next aria-label="다음 강의" '+(chapters.length<2?'disabled':'')+'>다음 ›</button></div>'+
@@ -103,9 +147,10 @@ export function mountRealLecture(host,chapters=realChapters){
  const prev=section.querySelector('[data-prev]'),next=section.querySelector('[data-next]');
  if(!video||!select||!prev||!next||!chapters.length)return;
  let index=0;
+ const hideEnd=bindEndActions(video,section,()=>chapters[index]);
  const change=(n,play)=>{
    if(n<0||n>=chapters.length)return;
-   const chapter=chapters[n];index=n;
+   const chapter=chapters[n];index=n;hideEnd();
    video.pause();video.src=chapter.src;video.setAttribute('aria-label',chapter.title+' 판서 영상');video.load();select.value=String(chapter.no);
    prev.disabled=n===0;next.disabled=n===chapters.length-1;
    section.querySelector('[data-current]').textContent=chapter.no+' / '+chapters.length+' · '+chapter.title;
@@ -113,4 +158,13 @@ export function mountRealLecture(host,chapters=realChapters){
  };
  select.onchange=()=>change(Number(select.value)-1,true);
  prev.onclick=()=>change(index-1,true);next.onclick=()=>change(index+1,true);
+ // Plain clicks on row videos play in-page so the post-lecture choices are available.
+ // The original direct MP4 link remains accessible with modified clicks/context menu.
+ for(const link of host.querySelectorAll?.('[data-media-kind="avatar"][data-solution-video]')||[]){
+   link.addEventListener('click',e=>{
+     if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+     const i=chapters.findIndex(c=>c.code===link.dataset.solutionVideo);if(i<0)return;
+     e.preventDefault();change(i,true);section.scrollIntoView({block:'nearest',behavior:'instant'});
+   });
+ }
 }

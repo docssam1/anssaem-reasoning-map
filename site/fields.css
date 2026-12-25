@@ -453,3 +453,14 @@
 .fb-questions .fb-choice .fb-legacy-short:is(:hover,:focus-visible){background:#e5e9ef}
 .fb-lecture-pending{font-size:14px;line-height:1.55;color:#52636d;padding:10px 12px;border:1px solid #dce5e7;border-radius:10px;background:#f8faf9}
 .fb-legacy-lectures{margin:8px 0 14px}.fb-legacy-lectures>summary{cursor:pointer;font-size:14px;font-weight:650;color:#52636d;padding:8px 0}
+
+/* The finished frame stays visible beside the next learning choice. */
+.fb-post-lecture[hidden]{display:none!important}
+.fb-post-lecture{background:#ebf7f2;border:1px solid #acd6c8;border-radius:12px;padding:14px;display:grid;align-content:center;gap:8px;color:#07584b;margin-top:10px}
+.fb-post-lecture>strong{font-size:18px}.fb-post-lecture>p{font-size:13px;line-height:1.4;margin:0 0 4px;color:#345a54}
+.fb-clips .fb-post-lecture a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;border:1px solid #0d685a;border-radius:8px;padding:8px;font-size:14px;font-weight:700;line-height:1.25;background:white;color:#07584b;white-space:normal}
+.fb-clips .fb-post-lecture [data-lecture-practice]{background:#086758;color:white}.fb-clips .fb-post-lecture a:focus-visible{outline:3px solid #d18400;outline-offset:2px}
+.fb-question-lecture{margin-bottom:12px}
+@media(min-width:900px){.fb-real-lecture .fb-lesson-media:has(.fb-post-lecture:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,24%);gap:10px;align-items:stretch}.fb-real-lecture .fb-post-lecture{margin-top:0}}
+@media(max-width:899px){.fb-post-lecture{grid-template-columns:repeat(2,minmax(0,1fr))}.fb-post-lecture>strong,.fb-post-lecture>p{grid-column:1/-1}}
+@media print{.fb-post-lecture,.fb-question-lecture{display:none!important}}
