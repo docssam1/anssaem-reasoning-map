@@ -15,6 +15,6 @@ const host={querySelector:()=>section,querySelectorAll:()=>[]};
 mountRealLecture(host,additionalLectures);
 assert(actions.hidden);v.dispatchEvent(new Event('ended'));assert(!actions.hidden);assert.equal(practice.href,lectureActionsFor('u201').practice);assert.equal(next.href,lectureActionsFor('u201').next);
 await v.play();assert(actions.hidden);v.dispatchEvent(new Event('ended'));assert(!actions.hidden);
-s.value=String(additionalLectures.length);s.onchange();assert(actions.hidden&&n.disabled);v.dispatchEvent(new Event('ended'));assert.equal(practice.href,lectureActionsFor('u211').practice);assert.equal(next.href,lectureActionsFor('u211').next);
+s.value=String(additionalLectures.length);s.onchange();assert(actions.hidden&&n.disabled);v.dispatchEvent(new Event('ended'));assert.equal(practice.href,lectureActionsFor(additionalLectures.at(-1).code).practice);assert.equal(next.href,lectureActionsFor(additionalLectures.at(-1).code).next);
 v.currentTime=1;v.duration=20;v.ended=false;v.dispatchEvent(new Event('seeking'));assert(actions.hidden);
-console.log('31 routes and video completion/replay/selection events passed');
+console.log(realChapters.length+additionalLectures.length,'routes and video completion/replay/selection events passed');

@@ -74,6 +74,14 @@ export const additionalLectures=[
   {
     "code": "u211",
     "title": "27쪽 · 확인문제 4 · 숫자 자판을 누른 횟수"
+  },
+  {
+    "code": "u215",
+    "title": "30쪽 · 심화문제 1 · 관찰 시각에 쓰인 숫자"
+  },
+  {
+    "code": "u216",
+    "title": "30쪽 · 심화문제 2 · 숫자 2가 든 카드를 빼고 세기"
   }
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=natural1"}));
 export const additionalLecture=additionalLectures[0];
