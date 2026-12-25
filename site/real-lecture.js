@@ -153,6 +153,12 @@ export const expandedLectures=[
     "title": "36쪽 · 개념 연습 · 조건에 맞는 수의 개수",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u37a",
+    "title": "37쪽 · 예제 1 · 조건에 맞는 수 만들기",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
