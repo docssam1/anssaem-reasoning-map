@@ -50,6 +50,10 @@ export const additionalLectures=[
     "title": "24쪽 · 개념 연습 · 숫자 1을 쓴 횟수"
   },
   {
+    "code": "u206",
+    "title": "25쪽 · 예제 1 · 숫자 2가 나온 횟수"
+  },
+  {
     "code": "u207",
     "title": "25쪽 · 예제 2 · 숫자 4가 있는 칸"
   }
