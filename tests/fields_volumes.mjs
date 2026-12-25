@@ -27,7 +27,7 @@ assert.equal(lesson.inkSteps.at(-1).figure,parityData('/api/teacher-key').visual
 // Lesson counts must stay independent of the playable question count.
 import {unitVideos,videoLinks} from '../site/fields_videos.js';
 import {solutionCue,solutionLink,rowVideos} from '../site/fields-cues.js';
-import {hasRealLecture,realChapterFor,realChapters} from '../site/real-lecture.js';
+import {hasRealLecture,realChapterFor,realChapters,additionalLectures} from '../site/real-lecture.js';
 import {statSync} from 'node:fs';
 const videoIDs=new Set(),offsets=new Set();
 const counts=[[2,1,1,1,1,1,1,0],[1,3,1,1,1,1,1,0],[1,1,1,1,1,1,1,0]];
@@ -120,7 +120,10 @@ assert.match(rowVideos(byCode('u201')), /unit02\/u201-handwritten\.mp4/);
 const secondUnit={}; fieldsBook(secondUnit,volumes[0],fieldsRows.filter(r=>r.volume==='upper'),'2',String);
 assert.match(secondUnit.innerHTML,/수 하나에 쓰인 숫자 판서 영상/);
 assert.match(secondUnit.innerHTML,/unit02\/u201-handwritten\.mp4/);
-assert.equal((secondUnit.innerHTML.match(/<video /g)||[]).length,1);
+assert.equal((secondUnit.innerHTML.match(/<video /g)||[]).length,additionalLectures.length);
+assert.match(secondUnit.innerHTML,new RegExp("실사 강의 "+additionalLectures.length+"편"));
+for(const c of additionalLectures){assert.equal(realChapterFor(byCode(c.code)).src,c.src);assert(secondUnit.innerHTML.includes(c.src));assert(rowVideos(byCode(c.code)).includes(c.src));}
+assert.equal(realChapters.length,18);
 const pattern=fieldData('/api/lesson',byCode('u89b'));
 assert.match(pattern.answer,/사각형 4개.*삼각형 9개/);
 assert.match(pattern.inkSteps[2].text,/삼각형.*9개/);

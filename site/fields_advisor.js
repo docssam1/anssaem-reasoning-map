@@ -1,6 +1,6 @@
 import {addIntro,routeArt} from './map-intro.js?v=books1';
-import {solutionAction} from './fields-cues.js?v=real3';
-import {hasRealLecture,realChapters,realLecture,mountRealLecture,hasAdditionalLecture,additionalLecturePanel} from './real-lecture.js?v=3';
+import {solutionAction} from './fields-cues.js?v=real4';
+import {hasRealLecture,realChapters,additionalLectures,realLecture,mountRealLecture,hasAdditionalLecture,additionalLecturePanel} from './real-lecture.js?v=4';
 import {unitVideos,videoLinks} from './fields_videos.js';
 import {cover} from './covers.js';
 import {fieldsRows,fieldsById,volumes,concept} from './fields_lessons.js';
@@ -66,7 +66,8 @@ export function fieldsHome(host){
 export function fieldsBook(host,vol,rows,chapter,esc,collection){
   const intro=!!collection, base=intro?'fields-intro':'fields', name=intro?'필즈 입문':'필즈 베이직';
   const chapterRows=n=>rows.filter(r=>Number(r.chapter)===n);
-  const clips=n=>intro?0:hasRealLecture(vol.slug,n)?realChapters.length:unitVideos(vol.slug,n).length+(hasAdditionalLecture(vol.slug,n)?1:0);
+  const localClips=n=>intro?0:hasRealLecture(vol.slug,n)?realChapters.length:hasAdditionalLecture(vol.slug,n)?additionalLectures.length:0;
+  const clips=n=>intro?0:localClips(n)||unitVideos(vol.slug,n).length;
   const available=n=>chapterRows(n).length||clips(n);
   const selected=available(+chapter)?+chapter:Number(rows[0]?.chapter)||vol.units.findIndex((_,i)=>clips(i+1))+1;
   const group=chapterRows(selected);
@@ -74,7 +75,7 @@ export function fieldsBook(host,vol,rows,chapter,esc,collection){
     const count=chapterRows(i+1).length;
     const text=`<span>${i+1}단원</span><strong>${u}</strong><small>${intro?(i===7?91:6+i*12):i===7?93:8+i*12}쪽</small>`;
     const videos=clips(i+1);
-    const status=[count&&count+'문항',videos&&`<span class="fb-video-count" aria-label="강의 ${videos}편"><i aria-hidden="true">▶</i> ${videos}편</span>`].filter(Boolean).join(' ');
+    const status=[count&&count+'문항',videos&&`<span class="fb-video-count" aria-label="${localClips(i+1)?'실사 강의':'유튜브 강의'} ${videos}편"><i aria-hidden="true">▶</i> ${videos}편</span>`].filter(Boolean).join(' ');
     return status?`<a href="#${base}/${vol.slug}/${i+1}" ${selected===i+1?'aria-current="page"':''}>${text}<b>${status}</b></a>`:
       `<div>${text}<small>준비 중</small></div>`;
   });

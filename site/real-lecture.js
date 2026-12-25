@@ -18,13 +18,13 @@ const topics=[
 ['u116','18쪽 · 심화문제 1-(2) · 60씩 묶어 읽기'],
 ['u117','19쪽 · 경시 기출 유형 · 마야 수로 읽고 쓰기']
 ];
-export const realChapters=topics.map(([code,title],i)=>({code,title,no:i+1,src:'./videos/fields-basic/upper/unit01/ch'+String(i+1).padStart(2,'0')+'.mp4'}));
+export const realChapters=topics.map(([code,title],i)=>({code,title,no:i+1,src:'./videos/fields-basic/upper/unit01/ch'+String(i+1).padStart(2,'0')+'.mp4?v=young1'}));
 export const hasRealLecture=(volume,chapter)=>volume==='upper'&&Number(chapter)===1;
 export const additionalLectures=[
  {code:"u201",title:"21쪽 · 개념 · 수 하나에 쓰인 숫자"},
  {code:"u2",title:"22쪽 · 대표문제 1 · 수와 숫자의 개수"},
  {code:"u202",title:"22쪽 · 개념 연습 · 한 자리 수와 두 자리 수"}
-].map(c=>({...c,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4"}));
+].map(c=>({...c,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
 export const additionalLecture=additionalLectures[0];
 export const hasAdditionalLecture=(volume,chapter)=>volume==="upper"&&Number(chapter)===2;
 export function realChapterFor(row){
@@ -41,7 +41,7 @@ export function additionalLecturePanel(){
 export function realLecture(){
   return '<section class="fb-clips fb-real-lecture" aria-label="고대의 수 실사 강의">'+
     '<h3>독쌤 영상강의 · 고대의 수</h3>'+
-    '<p class="fb-real-meta">총 18편 · 8분 29초</p>'+
+    '<p class="fb-real-meta">총 18편 · 10분 47초</p>'+
     '<div class="fb-player"><video playsinline preload="none" controls aria-label="고대의 수 강의 영상" src="'+realChapters[0].src+'"></video></div>'+
     '<div class="fb-real-navigation"><button type="button" data-prev aria-label="이전 챕터" disabled>‹ 이전</button>'+
     '<label><span class="fb-real-label">챕터 선택</span><select aria-label="챕터 선택">'+realChapters.map(c=>'<option value="'+c.no+'">'+c.no+'. '+c.title+'</option>').join('')+'</select></label>'+
