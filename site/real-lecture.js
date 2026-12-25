@@ -131,6 +131,12 @@ export const expandedLectures=[
     "title": "35쪽 · 예제 1 · 순서에 맞는 큰 수·작은 수",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u35b",
+    "title": "35쪽 · 예제 2 · 순서에 맞는 작은 수",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
