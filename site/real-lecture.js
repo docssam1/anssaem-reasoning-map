@@ -20,7 +20,7 @@ const topics=[
 ['u116','18쪽 · 심화문제 1-(2) · 60씩 묶어 읽기'],
 ['u117','19쪽 · 경시 기출 유형 · 마야 수로 읽고 쓰기']
 ];
-export const realChapters=topics.map(([code,title],i)=>({code,title,no:i+1,src:'./videos/fields-basic/upper/unit01/ch'+String(i+1).padStart(2,'0')+'.mp4?v=young1'}));
+export const realChapters=topics.map(([code,title],i)=>({code,title,no:i+1,src:'./videos/fields-basic/upper/unit01/ch'+String(i+1).padStart(2,'0')+'.mp4?v=natural1'}));
 export const hasRealLecture=(volume,chapter)=>volume==='upper'&&Number(chapter)===1;
 export const additionalLectures=[
   {
@@ -75,7 +75,7 @@ export const additionalLectures=[
     "code": "u211",
     "title": "27쪽 · 확인문제 4 · 숫자 자판을 누른 횟수"
   }
-].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
+].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=natural1"}));
 export const additionalLecture=additionalLectures[0];
 export const hasAdditionalLecture=(volume,chapter)=>volume==="upper"&&Number(chapter)===2;
 export function realChapterFor(row){
@@ -98,8 +98,8 @@ function player(chapter){
 }
 function bindEndActions(video,section,current){
   // Previously published clips were slowed to 78% (unit 2) or 82% (unit 1).
-  // Restore natural cadence during playback while the original-speed files are rebuilt.
-  const normalRate=()=>{const c=current();return c.src.includes('unit02/')?1/.78:1/.82};
+  // Natural-speed files use 1×; legacy slowed clips use temporary compensation.
+  const normalRate=()=>{const c=current();return c.src.includes('v=natural1')?1:(c.src.includes('unit02/')?1/.78:1/.82)};
   const restoreRate=()=>{const rate=normalRate();video.defaultPlaybackRate=rate;video.playbackRate=rate;video.preservesPitch=true};
   restoreRate();video.addEventListener('loadedmetadata',restoreRate);
   const actions=section.querySelector('[data-lecture-end]');
@@ -144,7 +144,7 @@ export function additionalLecturePanel(){
   return lecturePanel(additionalLectures,"수와 숫자","완성 영상 "+additionalLectures.length+"편");
 }
 export function realLecture(){
-  return lecturePanel(realChapters,"고대의 수","총 "+realChapters.length+"편 · 10분 47초");
+  return lecturePanel(realChapters,"고대의 수","총 "+realChapters.length+"편 · 8분 29초");
 }
 export function mountRealLecture(host,chapters=realChapters){
  const section=host.querySelector?.('.fb-real-lecture'); if(!section)return;
