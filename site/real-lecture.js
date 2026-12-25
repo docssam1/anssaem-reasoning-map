@@ -113,6 +113,12 @@ export const expandedLectures=[
     "title": "33쪽 · 개념 · 큰 수·작은 수 만들기",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u3",
+    "title": "34쪽 · 대표문제 1 · 카드로 만든 수의 순서",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
