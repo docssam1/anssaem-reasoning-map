@@ -543,3 +543,14 @@
  #study.fb-advisor-view .fb-reader-actions{flex-wrap:wrap;justify-content:flex-end}
 }
 @media print{#study.fb-advisor-view .fb-question-lecture{display:none!important}}
+
+/* Deliberate thinking time occupies only a slim control strip; no duplicated problem. */
+.fb-think-bar[hidden]{display:none!important}
+.fb-think-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:none;gap:5px 10px;padding:5px 8px;margin:0 0 6px;background:#fff6d8;color:#59430b;border:1px solid #e4d191;border-radius:8px;font-size:14px}
+.fb-think-copy,.fb-think-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.fb-think-copy [data-think-clock]{font-variant-numeric:tabular-nums;font-weight:800;min-width:4ch;color:#07675b}
+.fb-think-bar button{font:inherit;border:1px solid #a1c9be;border-radius:7px;padding:5px 9px;color:#07675b;background:white;cursor:pointer;font-weight:700;white-space:nowrap}
+.fb-think-bar [data-think-start]{background:#07675b;color:white;border-color:#07675b}
+.fb-think-bar[data-state="thinking"]{background:#e8f7f0;border-color:#acd6c8;color:#07584b}
+@media screen and (orientation:landscape) and (max-height:600px){#study.fb-video-mode .fb-think-bar{padding:3px 6px;margin-bottom:3px;font-size:12px;gap:3px}#study.fb-video-mode .fb-think-actions{gap:4px}}
+@media print{.fb-think-bar{display:none!important}}

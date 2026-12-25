@@ -94,7 +94,25 @@ function endActions(){
   return '<aside class="fb-post-lecture" data-lecture-end hidden aria-label="강의 완료 후 학습 선택"><strong>강의 완료!</strong><p>이제 직접 풀어 볼까요?</p><a data-lecture-practice>유사문제 풀기</a><a data-lecture-next>다음 문제 →</a></aside>';
 }
 function player(chapter){
-  return '<div class="fb-lesson-media"><div class="fb-player"><video playsinline preload="none" controls aria-label="'+chapter.title+' 판서 영상" src="'+chapter.src+'"></video></div>'+endActions()+'</div>';
+  return '<div class="fb-think-bar" data-lecture-think><div class="fb-think-copy"><strong data-think-label>먼저 생각해 보세요!</strong><span role="timer" data-think-clock>20초</span></div><div class="fb-think-actions"><button type="button" data-think-start>생각 시간 시작</button><button type="button" data-think-skip>바로 풀이 보기</button></div></div><div class="fb-lesson-media"><div class="fb-player"><video playsinline preload="metadata" controls aria-label="'+chapter.title+' 판서 영상" src="'+chapter.src+'"></video></div>'+endActions()+'</div>';
+}
+// Give children a deliberate, skippable thinking pause, not slowed speech.
+function bindThinkingTime(video,section){
+  const bar=section.querySelector('[data-lecture-think]');if(!bar)return {cancel(){},reset(){}};
+  const label=bar.querySelector('[data-think-label]'),clock=bar.querySelector('[data-think-clock]'),start=bar.querySelector('[data-think-start]'),skip=bar.querySelector('[data-think-skip]');
+  const waitMs=20000;let state='ready',remaining=waitMs,interval=null,previous=0;
+  function clear(){if(interval!==null){clearInterval(interval);interval=null}}
+  function display(){clock.textContent=Math.ceil(remaining/1000)+'초';bar.dataset.state=state;}
+  function reset(){clear();state='ready';remaining=waitMs;bar.hidden=false;label.textContent='먼저 생각해 보세요!';start.textContent='생각 시간 시작';start.hidden=false;skip.textContent='바로 풀이 보기';video.controls=true;display()}
+  function release(){clear();state='done';bar.hidden=true;video.controls=true;video.play().catch(()=>{if(!section.isConnected||section.hidden)return;bar.hidden=false;label.textContent='이제 풀이를 볼까요?';clock.textContent='';start.hidden=true;skip.textContent='풀이 재생';})}
+  function tick(){if(!section.isConnected){clear();return}const now=performance.now();if(!document.hidden&&!section.hidden)remaining=Math.max(0,remaining-(now-previous));previous=now;display();if(remaining===0&&!document.hidden&&!section.hidden)release()}
+  function begin(){if(state==='done')return;video.pause();if(video.readyState&&video.currentTime>0)video.currentTime=0;video.controls=false;
+    state='thinking';remaining=waitMs;previous=performance.now();bar.hidden=false;label.textContent='스스로 풀어 보는 시간';start.textContent='+20초 더 생각';start.hidden=false;skip.textContent='바로 풀이 보기';display();clear();interval=setInterval(tick,200);
+  }
+  start.onclick=()=>{if(state==='thinking'){remaining+=waitMs;display()}else begin()};skip.onclick=release;
+  video.addEventListener('play',()=>{if(state==='ready')begin();else if(state==='thinking')video.pause()});
+  video.addEventListener('seeking',()=>{if(state!=='done'&&video.currentTime>.08)video.currentTime=0});
+  reset();return {reset,cancel(){if(state==='thinking')reset();video.pause()}};
 }
 function bindEndActions(video,section,current){
   // Previously published clips were slowed to 78% (unit 2) or 82% (unit 1).
@@ -120,14 +138,14 @@ export function mountQuestionLecture(host,row){
   const section=document.createElement('section');section.className='fb-clips fb-question-lecture';
   section.innerHTML='<h3>독쌤 실사 판서 강의</h3>'+player(real);
   host.prepend(section);
-  const video=section.querySelector('video');bindEndActions(video,section,()=>real);
+  const video=section.querySelector('video');bindEndActions(video,section,()=>real);const thinking=bindThinkingTime(video,section);
   let starting=false;
   video.addEventListener('play',()=>{
     starting=true;host.closest('#study')?.dispatchEvent(new Event('stop-lesson'));starting=false;
   });
   // Avoid competing board narration and video audio.
   host.addEventListener('click',e=>{if(e.target.closest('.lesson-tabs,.lesson-controls,.lesson-writing-row'))video.pause()});
-  return ()=>{if(!starting)video.pause();};
+  return ()=>{if(!starting)thinking.cancel();};
 }
 function lecturePanel(chapters,title,meta){
   if(!chapters.length)return "";
@@ -152,11 +170,11 @@ export function mountRealLecture(host,chapters=realChapters){
  const prev=section.querySelector('[data-prev]'),next=section.querySelector('[data-next]');
  if(!video||!select||!prev||!next||!chapters.length)return;
  let index=0;
- const hideEnd=bindEndActions(video,section,()=>chapters[index]);
+ const hideEnd=bindEndActions(video,section,()=>chapters[index]);const thinking=bindThinkingTime(video,section);
  const change=(n,play)=>{
    if(n<0||n>=chapters.length)return;
    const chapter=chapters[n];index=n;hideEnd();
-   video.pause();video.src=chapter.src;video.setAttribute('aria-label',chapter.title+' 판서 영상');video.load();select.value=String(chapter.no);
+   thinking.cancel();thinking.reset();video.pause();video.src=chapter.src;video.setAttribute('aria-label',chapter.title+' 판서 영상');video.load();select.value=String(chapter.no);
    prev.disabled=n===0;next.disabled=n===chapters.length-1;
    section.querySelector('[data-current]').textContent=chapter.no+' / '+chapters.length+' · '+chapter.title;
    if(play)video.play().catch(()=>{});
