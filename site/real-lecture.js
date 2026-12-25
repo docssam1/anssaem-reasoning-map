@@ -44,6 +44,10 @@ export const additionalLectures=[
   {
     "code": "u2b",
     "title": "24쪽 · 대표문제 2 · 숫자 3을 쓴 횟수"
+  },
+  {
+    "code": "u205",
+    "title": "24쪽 · 개념 연습 · 숫자 1을 쓴 횟수"
   }
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
 export const additionalLecture=additionalLectures[0];
