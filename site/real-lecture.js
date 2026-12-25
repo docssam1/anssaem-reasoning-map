@@ -23,42 +23,44 @@ export const hasRealLecture=(volume,chapter)=>volume==='upper'&&Number(chapter)=
 export const additionalLectures=[
  {code:"u201",title:"21쪽 · 개념 · 수 하나에 쓰인 숫자"},
  {code:"u2",title:"22쪽 · 대표문제 1 · 수와 숫자의 개수"},
- {code:"u202",title:"22쪽 · 개념 연습 · 한 자리 수와 두 자리 수"}
-].map(c=>({...c,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
+ {code:"u202",title:"22쪽 · 개념 연습 · 한 자리 수와 두 자리 수"},
+ {code:"u203",title:"23쪽 · 예제 1 · 여러 수에 쓰인 숫자"}
+].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=young1"}));
 export const additionalLecture=additionalLectures[0];
 export const hasAdditionalLecture=(volume,chapter)=>volume==="upper"&&Number(chapter)===2;
 export function realChapterFor(row){
   if(hasAdditionalLecture(row.volume,row.chapter))return additionalLectures.find(c=>c.code===row.code)||null;
   return hasRealLecture(row.volume,row.chapter)?realChapters.find(c=>c.code===row.code)||null:null;
 }
+function lecturePanel(chapters,title,meta){
+  if(!chapters.length)return "";
+  return '<section class="fb-clips fb-real-lecture" aria-label="'+title+'">'+
+    '<h3>독쌤 실사 판서 강의 · '+title+'</h3>'+
+    '<p class="fb-real-meta">'+meta+'</p>'+
+    '<div class="fb-player"><video playsinline preload="none" controls aria-label="'+chapters[0].title+' 판서 영상" src="'+chapters[0].src+'"></video></div>'+
+    '<div class="fb-real-navigation"><button type="button" data-prev aria-label="이전 강의" disabled>‹ 이전</button>'+
+    '<label><span class="fb-real-label">강의 선택</span><select aria-label="강의 선택">'+chapters.map(c=>'<option value="'+c.no+'">'+c.no+'. '+c.title+'</option>').join('')+'</select></label>'+
+    '<button type="button" data-next aria-label="다음 강의" '+(chapters.length<2?'disabled':'')+'>다음 ›</button></div>'+
+    '<p class="fb-real-meta" aria-live="polite" data-current>1 / '+chapters.length+' · '+chapters[0].title+'</p></section>';
+}
 export function additionalLecturePanel(){
-  return '<section class="fb-clips fb-real-lecture" aria-label="수와 숫자 판서 강의">'+
-    '<h3>독쌤 손글씨 판서 · 수와 숫자</h3>'+
-    '<p class="fb-real-meta">총 '+additionalLectures.length+'편</p>'+
-    additionalLectures.map(c=>'<p class="fb-real-meta">'+c.title+'</p><div class="fb-player"><video playsinline preload="none" controls aria-label="'+c.title+' 판서 영상" src="'+c.src+'"></video></div>').join("")+
-    '<p class="fb-real-meta">다른 문항은 기존 강의와 단계별 풀이를 이용할 수 있습니다.</p></section>';
+  return lecturePanel(additionalLectures,"수와 숫자","완성 영상 "+additionalLectures.length+"편");
 }
 export function realLecture(){
-  return '<section class="fb-clips fb-real-lecture" aria-label="고대의 수 실사 강의">'+
-    '<h3>독쌤 영상강의 · 고대의 수</h3>'+
-    '<p class="fb-real-meta">총 18편 · 10분 47초</p>'+
-    '<div class="fb-player"><video playsinline preload="none" controls aria-label="고대의 수 강의 영상" src="'+realChapters[0].src+'"></video></div>'+
-    '<div class="fb-real-navigation"><button type="button" data-prev aria-label="이전 챕터" disabled>‹ 이전</button>'+
-    '<label><span class="fb-real-label">챕터 선택</span><select aria-label="챕터 선택">'+realChapters.map(c=>'<option value="'+c.no+'">'+c.no+'. '+c.title+'</option>').join('')+'</select></label>'+
-    '<button type="button" data-next aria-label="다음 챕터">다음 ›</button></div>'+
-    '<p class="fb-real-meta" aria-live="polite" data-current>1 / 18 · '+realChapters[0].title+'</p></section>';
+  return lecturePanel(realChapters,"고대의 수","총 "+realChapters.length+"편 · 10분 47초");
 }
-export function mountRealLecture(host){
+export function mountRealLecture(host,chapters=realChapters){
  const section=host.querySelector?.('.fb-real-lecture'); if(!section)return;
  const video=section.querySelector('video'),select=section.querySelector('select');
  const prev=section.querySelector('[data-prev]'),next=section.querySelector('[data-next]');
+ if(!video||!select||!prev||!next||!chapters.length)return;
  let index=0;
  const change=(n,play)=>{
-   if(n<0||n>=realChapters.length)return;
-   const chapter=realChapters[n];index=n;
-   video.pause();video.src=chapter.src;video.load();select.value=String(chapter.no);
-   prev.disabled=n===0;next.disabled=n===realChapters.length-1;
-   section.querySelector('[data-current]').textContent=chapter.no+' / 18 · '+chapter.title;
+   if(n<0||n>=chapters.length)return;
+   const chapter=chapters[n];index=n;
+   video.pause();video.src=chapter.src;video.setAttribute('aria-label',chapter.title+' 판서 영상');video.load();select.value=String(chapter.no);
+   prev.disabled=n===0;next.disabled=n===chapters.length-1;
+   section.querySelector('[data-current]').textContent=chapter.no+' / '+chapters.length+' · '+chapter.title;
    if(play)video.play().catch(()=>{});
  };
  select.onchange=()=>change(Number(select.value)-1,true);

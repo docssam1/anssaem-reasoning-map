@@ -60,11 +60,13 @@ for(const [i,v] of volumes.entries()){
     const host={};
     fieldsBook(host,v,rows,String(chapter),String);
     assert.ok(host.innerHTML.includes('href="#fields/'+v.slug+'/'+chapter+'" aria-current="page"'));
-    assert.equal((host.innerHTML.match(/target="_blank"/g)||[]).length,n+links.length);
-    assert.equal((host.innerHTML.match(/data-solution-video=/g)||[]).length,links.length);
+    const actual=items.filter(r=>realChapterFor(r));
+    assert.equal((host.innerHTML.match(/target="_blank"/g)||[]).length,n+actual.length);
+    assert.equal((host.innerHTML.match(/data-solution-video=/g)||[]).length,actual.length);
     if(hasRealLecture(v.slug,chapter)){assert.equal(items.length,18);assert.equal(links.length,18);assert.equal((host.innerHTML.match(/<option /g)||[]).length,realChapters.length);assert(host.innerHTML.includes('기존 유튜브 강의'));}
-    for(const r of links)assert(host.innerHTML.includes(solutionLink(r,true)));
-    for(const r of items)assert.equal(host.innerHTML.includes('#q/'+r.id+'/play'),!solutionCue(r)&&!realChapterFor(r));
+    for(const r of actual)assert(host.innerHTML.includes(solutionLink(r,true)));
+    for(const r of links.filter(r=>!realChapterFor(r)))assert.match(rowVideos(r),/data-media-kind="youtube"/);
+    for(const r of items)assert.equal(host.innerHTML.includes('#q/'+r.id+'/play'),!realChapterFor(r));
     assert.equal(host.innerHTML.includes('class="glance"'),rows.some(r=>Number(r.chapter)===chapter));
     for(const [id,title] of clips){
       assert.match(id,/^[\w-]{11}$/);
@@ -120,7 +122,10 @@ assert.match(rowVideos(byCode('u201')), /unit02\/u201-handwritten\.mp4/);
 const secondUnit={}; fieldsBook(secondUnit,volumes[0],fieldsRows.filter(r=>r.volume==='upper'),'2',String);
 assert.match(secondUnit.innerHTML,/수 하나에 쓰인 숫자 판서 영상/);
 assert.match(secondUnit.innerHTML,/unit02\/u201-handwritten\.mp4/);
-assert.equal((secondUnit.innerHTML.match(/<video /g)||[]).length,additionalLectures.length);
+assert.equal((secondUnit.innerHTML.match(/<video /g)||[]).length,1);
+assert.equal((secondUnit.innerHTML.match(/<option /g)||[]).length,additionalLectures.length);
+assert.match(secondUnit.innerHTML,/독쌤 실사 판서 강의/);
+assert.match(secondUnit.innerHTML,/기존 유튜브 강의 \(참고\)/);
 assert.match(secondUnit.innerHTML,new RegExp("실사 강의 "+additionalLectures.length+"편"));
 for(const c of additionalLectures){assert.equal(realChapterFor(byCode(c.code)).src,c.src);assert(secondUnit.innerHTML.includes(c.src));assert(rowVideos(byCode(c.code)).includes(c.src));}
 assert.equal(realChapters.length,18);

@@ -1,6 +1,6 @@
 import {addIntro,routeArt} from './map-intro.js?v=books1';
-import {solutionAction} from './fields-cues.js?v=real4';
-import {hasRealLecture,realChapters,additionalLectures,realLecture,mountRealLecture,hasAdditionalLecture,additionalLecturePanel} from './real-lecture.js?v=4';
+import {solutionAction} from './fields-cues.js?v=real5';
+import {hasRealLecture,realChapters,additionalLectures,realLecture,mountRealLecture,hasAdditionalLecture,additionalLecturePanel} from './real-lecture.js?v=5';
 import {unitVideos,videoLinks} from './fields_videos.js';
 import {cover} from './covers.js';
 import {fieldsRows,fieldsById,volumes,concept} from './fields_lessons.js';
@@ -86,8 +86,8 @@ export function fieldsBook(host,vol,rows,chapter,esc,collection){
     <div class="fb-layout${group.length>6?' fb-long':''}"><div class="fb-toc">${vol.areas.map((area,i)=>`<h2>${area}</h2>${units.slice(i*4,i*4+4).join('')}`).join('')}</div>
     <div class="fb-questions"><h2>${selected}단원　${vol.units[selected-1]}</h2>
     ${group.length?`<div class="fb-idea"><b>${selected===8?'다시 생각해 보기':'개념 익히기'}</b><p>${esc(intro?group[0].idea:concept(group[0]))}</p></div>`:''}
-    ${intro?'':hasRealLecture(vol.slug,selected)?realLecture()+'<details><summary>기존 유튜브 강의</summary>'+videoLinks(vol.slug,selected)+'</details>':(hasAdditionalLecture(vol.slug,selected)?additionalLecturePanel():'')+videoLinks(vol.slug,selected)}
+    ${intro?'':(hasRealLecture(vol.slug,selected)?realLecture():hasAdditionalLecture(vol.slug,selected)?additionalLecturePanel():'<p class="fb-lecture-pending">독쌤 실사 판서 영상은 순차 제작 중입니다. 지금은 아래 단계별 판서를 이용하세요.</p>')+(videoLinks(vol.slug,selected)?'<details class="fb-legacy-lectures"><summary>기존 유튜브 강의 (참고)</summary>'+videoLinks(vol.slug,selected)+'</details>':'')}
     ${group.length?`<div class="rows">${group.map((r,i)=>`${group.length>6&&r.section!==group[i-1]?.section&&['확인문제','심화문제','경시'].includes(r.section)?'<h3>'+esc(r.section==='경시'?'경시 기출 유형':r.section)+'</h3>':''}<div class="fb-choice"><a href="#q/${r.id}" data-preview="${r.id}"><div><small>${esc(r.page)}쪽 · ${esc(r.number)}</small><strong>${esc(r.caption)}</strong></div><b aria-hidden="true">›</b></a>${solutionAction(r)}<button type="button" class="fb-pick" data-fb="${r.id}">유사문제 선택</button></div>`).join('')}</div>
     <aside class="glance"></aside>`:'<p class="fb-wait">이 단원은 문항을 준비하고 있어요.</p>'}</div></div></section>`;
-  if(hasRealLecture(vol.slug,selected))mountRealLecture(host);
+  if(hasRealLecture(vol.slug,selected)||hasAdditionalLecture(vol.slug,selected))mountRealLecture(host,hasRealLecture(vol.slug,selected)?realChapters:additionalLectures);
 }

@@ -1,5 +1,5 @@
 import {unitVideos} from './fields_videos.js';
-import {realChapterFor} from './real-lecture.js?v=4';
+import {realChapterFor} from './real-lecture.js?v=5';
 
 // Transcript cues are keyed by exercise, not by the repeated labels on a spread.
 // Keep the video ID with each group so reordering unit videos cannot retarget it.
@@ -110,16 +110,16 @@ export function solutionLink(row,compact=false){
   const real=realChapterFor(row);
   if(real){
     const place=real.title;
-    return '<a class="'+(compact?'fb-video-short':'fb-cue')+'" data-solution-video="'+row.code+'" target="_blank" rel="noopener noreferrer" aria-label="'+place+' 영상 새 탭" href="'+real.src+'"><span>▶ '+(compact?'':place+' ')+'풀이 영상</span><small> ↗</small></a>';
+    return '<a class="'+(compact?'fb-video-short fb-real-short':'fb-cue fb-real-short')+'" data-media-kind="avatar" data-solution-video="'+row.code+'" target="_blank" rel="noopener noreferrer" aria-label="'+place+' 독쌤 실사 판서 영상 새 탭" href="'+real.src+'"><span>▶ '+(compact?'':place+' ')+'독쌤 영상</span><small> ↗</small></a>';
   }
   const cue=solutionCue(row);
   if(!cue)return '';
   const place=`${row.page}쪽 ${row.number}`;
-  const label=`${place} 풀이 영상 ${cue.at}부터, YouTube 새 탭`;
-  return `<a class="${compact?'fb-video-short':'fb-cue'}" data-solution-video="${row.code}"
+  const label=`${place} 기존 유튜브 강의 ${cue.at}부터, YouTube 새 탭`;
+  return `<a class="${compact?'fb-video-short fb-legacy-short':'fb-cue fb-legacy-short'}" data-media-kind="youtube" data-solution-video="${row.code}"
     target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}"
     href="https://www.youtube.com/watch?v=${cue.id}&amp;t=${cue.seconds}s">
-    <span>▶ ${compact?'':place+' '}풀이 영상</span><small>${cue.at} ↗</small></a>`;
+    <span>▶ ${compact?'':place+' '}기존 유튜브</span><small>${cue.at} ↗</small></a>`;
 }
 export function rowVideos(row){
   // Unit lectures stay on the chapter page. The lesson already has a play control.
@@ -127,6 +127,6 @@ export function rowVideos(row){
 }
 
 export function solutionAction(row){
-  return solutionLink(row,true)||`<a class="fb-video-short fb-board-short" data-ink-play="${row.code}"
-    href="#q/${row.id}/play" aria-label="${row.page}쪽 ${row.number} 손필기 풀이">▶ 손필기 풀이</a>`;
+  return (realChapterFor(row)?solutionLink(row,true):'')||`<a class="fb-video-short fb-board-short" data-media-kind="board" data-ink-play="${row.code}"
+    href="#q/${row.id}/play" aria-label="${row.page}쪽 ${row.number} 단계별 판서">▶ 단계별 판서</a>`;
 }

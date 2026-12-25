@@ -445,3 +445,11 @@
 .fb-real-lecture{padding-bottom:12px}.fb-real-meta{font-size:13px;color:var(--fb-accent,#145752);margin:6px 0 12px}.fb-real-navigation{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}.fb-real-navigation label{min-width:0;display:grid;gap:4px}.fb-real-label{font-size:12px;font-weight:650}.fb-real-navigation select{font:inherit;font-size:14px;width:100%;min-width:0;height:42px;border:1px solid var(--line);border-radius:8px;background:white;padding:6px}.fb-real-navigation button{font:inherit;font-size:13px;background:var(--fb-bg,#dbf5ef);color:var(--fb-accent,#145752);border:1px solid var(--line);border-radius:8px;height:42px;padding:0 8px;white-space:nowrap}.fb-real-navigation button:disabled{opacity:.45}
 
 .fb-real-lecture .fb-player{box-shadow:none}.fb-real-navigation{margin-top:14px}
+
+/* Distinguish the finished format from legacy reference and the interactive board. */
+.fb-questions .fb-choice .fb-real-short,#study.fields-study .fb-real-short{background:#d7f2e8;color:#07584b}
+.fb-questions .fb-choice .fb-real-short:is(:hover,:focus-visible){background:#b9e5d7}
+.fb-questions .fb-choice .fb-legacy-short,#study.fields-study .fb-legacy-short{background:#f1f3f6;color:#4b5260}
+.fb-questions .fb-choice .fb-legacy-short:is(:hover,:focus-visible){background:#e5e9ef}
+.fb-lecture-pending{font-size:14px;line-height:1.55;color:#52636d;padding:10px 12px;border:1px solid #dce5e7;border-radius:10px;background:#f8faf9}
+.fb-legacy-lectures{margin:8px 0 14px}.fb-legacy-lectures>summary{cursor:pointer;font-size:14px;font-weight:650;color:#52636d;padding:8px 0}
