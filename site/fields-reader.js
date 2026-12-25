@@ -43,7 +43,21 @@ export function fieldsReader(root,group,row,{initialPractice=false}={}){
   };
   const moves=make('div','fb-rail-moves');moves.append(prev,next);
   rail.append(heading,strip,moves);
-  q('.lesson-next')?.remove();q('.lesson-columns').prepend(rail);
+  const columns=q('.lesson-columns'),lecture=q('.fb-question-lecture');
+  q('.lesson-next')?.remove();columns.prepend(rail);
+  // A rendered lecture already contains the original prompt and board. Give it the
+  // whole learning stage; interactive handwriting remains a separate, intact mode.
+  if(lecture)columns.append(lecture);
+  let watching=Boolean(lecture),practising=false;
+  const mode=lecture?make('button','fb-mode-switch',''):null;
+  function updateMode(){
+    const show=Boolean(lecture)&&watching&&!practising;
+    root.classList.toggle('fb-video-mode',show);
+    if(lecture)lecture.hidden=!show;
+    if(mode){mode.textContent=watching?'교재·손필기':'▶ 실사 강의';mode.setAttribute('aria-label',watching?'교재 문제와 손글씨 풀이 보기':'독쌤 실사 강의 보기')}
+  }
+  if(mode)mode.onclick=()=>{root.dispatchEvent(new Event('stop-lesson'));watching=!watching;updateMode()};
+  updateMode();
   const locate=()=>{
     const active=strip.children[current];if(!active||closed)return;
     const vertical=matchMedia('(min-width:700px) and (orientation:landscape)').matches;
@@ -53,6 +67,7 @@ export function fieldsReader(root,group,row,{initialPractice=false}={}){
   const resize=new ResizeObserver(locate);resize.observe(strip);
   const actions=make('div','fb-reader-actions'),open=make('button','fb-now',practiceKind(row));
   const pick=q('.fb-pick');pick.lastChild.textContent='여러 문제 선택';
+  if(mode)actions.append(mode);
   actions.append(q('.lesson-add'),pick,open);
   top.append(actions);
   const other=make('section','fb-new-problem'),solution=make('section','fb-new-solution');
@@ -100,8 +115,8 @@ export function fieldsReader(root,group,row,{initialPractice=false}={}){
     other.dataset.ref=data.ref;
   }
   function toggle(){
-    shown=!shown;
-    root.dispatchEvent(new Event('stop-lesson'));
+    shown=!shown;practising=shown;
+    root.dispatchEvent(new Event('stop-lesson'));updateMode();
     root.classList.toggle('fb-practising',shown);
     other.hidden=solution.hidden=!shown;
     open.textContent=shown?'교재 문제로':practiceKind(row);

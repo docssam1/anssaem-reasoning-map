@@ -97,6 +97,11 @@ function player(chapter){
   return '<div class="fb-lesson-media"><div class="fb-player"><video playsinline preload="none" controls aria-label="'+chapter.title+' 판서 영상" src="'+chapter.src+'"></video></div>'+endActions()+'</div>';
 }
 function bindEndActions(video,section,current){
+  // Previously published clips were slowed to 78% (unit 2) or 82% (unit 1).
+  // Restore natural cadence during playback while the original-speed files are rebuilt.
+  const normalRate=()=>{const c=current();return c.src.includes('unit02/')?1/.78:1/.82};
+  const restoreRate=()=>{const rate=normalRate();video.defaultPlaybackRate=rate;video.playbackRate=rate;video.preservesPitch=true};
+  restoreRate();video.addEventListener('loadedmetadata',restoreRate);
   const actions=section.querySelector('[data-lecture-end]');
   const hide=()=>{actions.hidden=true;};
   video.addEventListener('play',hide);
