@@ -83,6 +83,14 @@ export const additionalLectures=[
   {
     "code": "u216",
     "title": "30쪽 · 심화문제 2 · 숫자 2가 든 카드를 빼고 세기"
+  },
+  {
+    "code": "u217",
+    "title": "31쪽 · 경시 기출 유형 1 · 100을 지나며 쓴 숫자"
+  },
+  {
+    "code": "u218",
+    "title": "31쪽 · 경시 기출 유형 2 · 수 사이에 빈칸을 두고 쓰기"
   }
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=natural1"}));
 export const additionalLecture=additionalLectures[0];
