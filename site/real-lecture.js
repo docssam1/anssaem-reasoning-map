@@ -107,10 +107,21 @@ export const additionalLectures=[
 ].map((c,i)=>({...c,no:i+1,src:"./videos/fields-basic/upper/unit02/"+c.code+"-handwritten.mp4?v=natural1"}));
 export const additionalLecture=additionalLectures[0];
 export const hasAdditionalLecture=(volume,chapter)=>volume==="upper"&&Number(chapter)===2;
-export function realChapterFor(row){
-  if(hasAdditionalLecture(row.volume,row.chapter))return additionalLectures.find(c=>c.code===row.code)||null;
-  return hasRealLecture(row.volume,row.chapter)?realChapters.find(c=>c.code===row.code)||null:null;
+export const expandedLectures=[
+  {
+    "code": "u33a",
+    "title": "33쪽 · 개념 · 큰 수·작은 수 만들기",
+    "volume": "upper",
+    "chapter": 3
+  }
+]; // verified expanded lectures
+export function lectureCollectionFor(volume,chapter){
+  if(hasRealLecture(volume,chapter))return realChapters;
+  if(hasAdditionalLecture(volume,chapter))return additionalLectures;
+  return expandedLectures.filter(c=>c.volume===volume&&c.chapter===Number(chapter)).map((c,i)=>({...c,no:i+1,src:'./videos/fields-basic/'+c.volume+'/unit'+String(c.chapter).padStart(2,'0')+'/'+c.code+'-handwritten.mp4?v=natural1'}));
 }
+export function realChapterFor(row){return lectureCollectionFor(row.volume,row.chapter).find(c=>c.code===row.code)||null;}
+export function unitLecturePanel(volume,chapter,title){const clips=lectureCollectionFor(volume,chapter);if(!clips.length)return '';return hasRealLecture(volume,chapter)?realLecture():lecturePanel(clips,title,'완성 영상 '+clips.length+'편');}
 // After a real video, continue with the exact source exercise, not merely the next available clip.
 export function lectureActionsFor(code){
   const row=fieldsRows.find(r=>r.code===code);

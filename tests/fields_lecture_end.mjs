@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {lectureActionsFor,realChapters,additionalLectures,mountRealLecture} from '../site/real-lecture.js';
+import {lectureActionsFor,realChapters,additionalLectures,mountRealLecture,expandedLectures,lectureCollectionFor,realChapterFor} from '../site/real-lecture.js';
 import {fieldsRows} from '../site/fields_lessons.js';
-for(const chapter of [...realChapters,...additionalLectures]){
+for(const chapter of [...realChapters,...additionalLectures,...expandedLectures]){
  const r=fieldsRows.find(x=>x.code===chapter.code);assert(r);
  const rows=fieldsRows.filter(x=>x.volume===r.volume);const next=rows[rows.indexOf(r)+1];
  const a=lectureActionsFor(chapter.code);assert.equal(a.practice,`#q/${r.id}/practice`);
@@ -17,4 +17,6 @@ assert(actions.hidden);v.dispatchEvent(new Event('ended'));assert(!actions.hidde
 await v.play();assert(actions.hidden);v.dispatchEvent(new Event('ended'));assert(!actions.hidden);
 s.value=String(additionalLectures.length);s.onchange();assert(actions.hidden&&n.disabled);v.dispatchEvent(new Event('ended'));assert.equal(practice.href,lectureActionsFor(additionalLectures.at(-1).code).practice);assert.equal(next.href,lectureActionsFor(additionalLectures.at(-1).code).next);
 v.currentTime=1;v.duration=20;v.ended=false;v.dispatchEvent(new Event('seeking'));assert(actions.hidden);
-console.log(realChapters.length+additionalLectures.length,'routes and video completion/replay/selection events passed');
+console.log(realChapters.length+additionalLectures.length+expandedLectures.length,'routes and video completion/replay/selection events passed');
+
+for(const c of expandedLectures){const row=fieldsRows.find(r=>r.code===c.code);assert.deepEqual(realChapterFor(row),lectureCollectionFor(c.volume,c.chapter).find(x=>x.code===c.code));assert(realChapterFor(row).src.endsWith(c.code+'-handwritten.mp4?v=natural1'));}
