@@ -237,6 +237,30 @@ export const expandedLectures=[
     "title": "43쪽 · 경시 기출 유형 2 · 대칭수 날짜",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u45a",
+    "title": "45쪽 · 개념 · 수 잇기 퍼즐",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u4",
+    "title": "46쪽 · 대표문제 1 · 가로와 세로에 빠진 수",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u46b",
+    "title": "46쪽 · 개념 연습 · 스도쿠 4×4",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u47a",
+    "title": "47쪽 · 예제 1 · 4×4 스도쿠",
+    "volume": "upper",
+    "chapter": 4
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
