@@ -165,6 +165,12 @@ export const expandedLectures=[
     "title": "37쪽 · 예제 2 · 거꾸로 읽어도 같은 수 세기",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u38a",
+    "title": "38쪽 · 확인문제 1 · 가장 큰 수·작은 수",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
