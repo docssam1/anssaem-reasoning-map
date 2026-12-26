@@ -1293,6 +1293,114 @@ export const expandedLectures=[
     "title": "67쪽 · 경시 기출 유형 1 · 둘 다 싫어하는 수 구하기",
     "volume": "middle",
     "chapter": 5
+  },
+  {
+    "code": "m69a",
+    "title": "69쪽 · 개념 · 마지막 가져가면 승리(개념)",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m6",
+    "title": "70쪽 · 대표문제 1 · 마지막 쿠키를 가져가는 순서",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m71a",
+    "title": "71쪽 · 예제 1 · 님 게임 짝수 개",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m71b",
+    "title": "71쪽 · 예제 2 · 님 게임 이기는 전략",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m72a",
+    "title": "72쪽 · 대표문제 2 · 1개 또는 2개 님 게임",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m73a",
+    "title": "73쪽 · 예제 1 · 3장 남기기 전략",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m73b",
+    "title": "73쪽 · 예제 2 · 마지막 못 칠하면 지는 게임",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m74a",
+    "title": "74쪽 · 확인문제 1 · 1개씩 님 게임 짝수 개",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m74b",
+    "title": "74쪽 · 확인문제 2 · 3개 남기기 전략",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m75a",
+    "title": "75쪽 · 확인문제 3 · 2개씩 님 게임",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m75b",
+    "title": "75쪽 · 확인문제 4 · 1개 또는 3개 님 게임",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m76a",
+    "title": "76쪽 · 확인문제 5 · 3개 상자 찾기",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m76b",
+    "title": "76쪽 · 확인문제 6 · 구슬 4개 규칙 고르기",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m77a",
+    "title": "77쪽 · 확인문제 7 · 달력 날짜 지우기",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m77b",
+    "title": "77쪽 · 확인문제 8 · 마지막 수 부르면 지는 게임",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m78b",
+    "title": "78쪽 · 심화문제 2 · 1개~3개 쿠키 꺼내기",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m79a",
+    "title": "79쪽 · 경시 기출 유형 1 · 바둑돌 옮기기 님 게임",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
+    "code": "m79b",
+    "title": "79쪽 · 경시 기출 유형 2 · 6번 칸에 놓기",
+    "volume": "middle",
+    "chapter": 6
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
