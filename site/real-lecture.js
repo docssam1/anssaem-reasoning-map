@@ -537,6 +537,36 @@ export const expandedLectures=[
     "title": "79쪽 · 경시 기출 유형 2 · 회전·색칠 규칙",
     "volume": "upper",
     "chapter": 6
+  },
+  {
+    "code": "u81a",
+    "title": "81쪽 · 개념 · 분류 규칙 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u82a",
+    "title": "82쪽 · 대표문제 1 · 관계가 같은 것끼리 잇기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u83a",
+    "title": "83쪽 · 예제 1 · 단어 관계 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u7",
+    "title": "83쪽 · 예제 2 · 두 숫자의 차",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u84a",
+    "title": "84쪽 · 대표문제 2 · 칸 속 모양 그리기",
+    "volume": "upper",
+    "chapter": 7
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
