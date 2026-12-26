@@ -651,6 +651,36 @@ export const expandedLectures=[
     "title": "91쪽 · 경시 기출 유형 2 · 규칙 찾아 그림 그리기",
     "volume": "upper",
     "chapter": 7
+  },
+  {
+    "code": "u801",
+    "title": "94쪽 · 리뷰 1-1 · 이집트 수 읽고 쓰기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u802",
+    "title": "94쪽 · 리뷰 1-2 · 이집트 수로 뺄셈 완성하기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u803",
+    "title": "95쪽 · 리뷰 1-1 · 40보다 큰 수를 로마 수로 쓰기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u804",
+    "title": "95쪽 · 리뷰 1-2 · 로마 수로 나타낸 나이",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u805",
+    "title": "96쪽 · 리뷰 2-1 · 수 카드와 숫자의 개수",
+    "volume": "upper",
+    "chapter": 8
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
