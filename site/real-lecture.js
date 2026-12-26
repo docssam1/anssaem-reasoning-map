@@ -309,6 +309,30 @@ export const expandedLectures=[
     "title": "52쪽 · 확인문제 5 · 점 잇기 노노그램",
     "volume": "upper",
     "chapter": 4
+  },
+  {
+    "code": "u52b",
+    "title": "52쪽 · 확인문제 6 · 5×5 스도쿠",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u53a",
+    "title": "53쪽 · 확인문제 7 · 4×4 스도쿠 두 가지",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u54a",
+    "title": "54쪽 · 심화문제 1 · 스도쿠 굵은 선 긋기",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u55a",
+    "title": "55쪽 · 경시 기출 유형 1 · 9×9 스도쿠",
+    "volume": "upper",
+    "chapter": 4
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
