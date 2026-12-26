@@ -1701,6 +1701,114 @@ export const expandedLectures=[
     "title": "19쪽 · 경시 기출 유형 1 · 칸 속 합 같게",
     "volume": "lower",
     "chapter": 1
+  },
+  {
+    "code": "l21a",
+    "title": "21쪽 · 개념 · 홀짝 땅따먹기",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l22a",
+    "title": "22쪽 · 대표문제 1 · □에 들어갈 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l23a",
+    "title": "23쪽 · 예제 1 · 양손 사탕 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l2",
+    "title": "23쪽 · 예제 2 · 홀수와 짝수로 식 완성하기",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l24a",
+    "title": "24쪽 · 대표문제 2 · 카드 뒤집기 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l25a",
+    "title": "25쪽 · 예제 1 · 뒤집은 뒤 그림면",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l25b",
+    "title": "25쪽 · 예제 2 · 버튼 누르기 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l26b",
+    "title": "26쪽 · 확인문제 2 · 목걸이 구슬 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l27a",
+    "title": "27쪽 · 확인문제 3 · 6월 놀이터 날수",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l27b",
+    "title": "27쪽 · 확인문제 4 · 같은 수 더하기",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l28a",
+    "title": "28쪽 · 확인문제 5 · 컵 뒤집기 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l28b",
+    "title": "28쪽 · 확인문제 6 · 나이 합 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l29a",
+    "title": "29쪽 · 확인문제 7 · 축구 점수 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l29b",
+    "title": "29쪽 · 확인문제 8 · 사과 상자 홀짝",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l30a",
+    "title": "30쪽 · 심화문제 1 · 앉았다 일어나기",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l30b",
+    "title": "30쪽 · 심화문제 2 · 둥근 테이블 학생 수",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l31a",
+    "title": "31쪽 · 경시 기출 유형 1 · 카드 두 장 뒤집기",
+    "volume": "lower",
+    "chapter": 2
+  },
+  {
+    "code": "l31b",
+    "title": "31쪽 · 경시 기출 유형 2 · 컵 세 개 뒤집기",
+    "volume": "lower",
+    "chapter": 2
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
