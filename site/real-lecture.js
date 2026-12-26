@@ -1911,6 +1911,102 @@ export const expandedLectures=[
     "title": "43쪽 · 경시 기출 유형 1 · 0부터 9까지 가쿠로 퍼즐",
     "volume": "lower",
     "chapter": 3
+  },
+  {
+    "code": "l46a",
+    "title": "46쪽 · 대표문제 1 · 암호 열쇠 모양의 수",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l47a",
+    "title": "47쪽 · 예제 1 · 약속 기호 찾기",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l4",
+    "title": "47쪽 · 예제 2 · 모양으로 나타낸 두 자리 수",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l48a",
+    "title": "48쪽 · 대표문제 2 · 연산 약속 규칙 찾기",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l49a",
+    "title": "49쪽 · 예제 1 · 약속에 따른 계산",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l49b",
+    "title": "49쪽 · 예제 2 · 약속 기호 찾기",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l50b",
+    "title": "50쪽 · 확인문제 2 · 비밀번호 규칙",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l51b",
+    "title": "51쪽 · 확인문제 4 · 더하기 모으는 약속",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l52a",
+    "title": "52쪽 · 확인문제 5 · 두 자리 수와 합 규칙",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l52b",
+    "title": "52쪽 · 확인문제 6 · 일의 자리 연산 약속",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l53a",
+    "title": "53쪽 · 확인문제 7 · 도형 모양이 나타내는 수",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l53b",
+    "title": "53쪽 · 확인문제 8 · 같은 수 여러 번 더하기",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l54a",
+    "title": "54쪽 · 심화문제 1 · 도형 칸 수로 수 읽기",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l54b",
+    "title": "54쪽 · 심화문제 2 · 원과 네모 칸 수 규칙",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l55a",
+    "title": "55쪽 · 경시 기출 유형 1 · 시곗바늘 규칙",
+    "volume": "lower",
+    "chapter": 4
+  },
+  {
+    "code": "l55b",
+    "title": "55쪽 · 경시 기출 유형 2 · 더하기 빼기 약속 차",
+    "volume": "lower",
+    "chapter": 4
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
