@@ -1497,6 +1497,120 @@ export const expandedLectures=[
     "title": "91쪽 · 경시 기출 유형 2 · 금화 옮겨 4개씩 세 줄 만들기",
     "volume": "middle",
     "chapter": 7
+  },
+  {
+    "code": "m94a",
+    "title": "94쪽 · 리뷰 1-1 · 선대칭 그리기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m95a",
+    "title": "95쪽 · 리뷰 1-1 · 접어 자른 조각 수",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m95b",
+    "title": "95쪽 · 리뷰 1-2 · 접어 자른 도형 세기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m97a",
+    "title": "97쪽 · 리뷰 2-1 · 홀수점·짝수점 세기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m97b",
+    "title": "97쪽 · 리뷰 2-2 · 한붓그리기 불가능한 모양",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m99a",
+    "title": "99쪽 · 리뷰 3-1 · 단위길이 바꾸기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m100a",
+    "title": "100쪽 · 리뷰 4-1 · 시소 무게 순서",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m101a",
+    "title": "101쪽 · 리뷰 4-1 · 양팔 저울 바꾸기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m101b",
+    "title": "101쪽 · 리뷰 4-2 · 저울 식 바꾸기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m102a",
+    "title": "102쪽 · 리뷰 5-1 · 분류하기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m103a",
+    "title": "103쪽 · 리뷰 5-1 · 벤다이어그램 수 구하기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m104a",
+    "title": "104쪽 · 리뷰 6-1 · 1개씩 가져가기 전략",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m104b",
+    "title": "104쪽 · 리뷰 6-2 · 2개씩 가져가기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m8",
+    "title": "105쪽 · 리뷰 6-1 · 마지막 구슬 가져가기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m105b",
+    "title": "105쪽 · 리뷰 6-2 · 1개 또는 3개 인형",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m106a",
+    "title": "106쪽 · 리뷰 7-1 · 동전 칸 속",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m106b",
+    "title": "106쪽 · 리뷰 7-2 · 금화 옮겨 사각형 만들기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m107a",
+    "title": "107쪽 · 리뷰 7-1 · 성냥개비 옮겨 삼각형 만들기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m107b",
+    "title": "107쪽 · 리뷰 7-2 · 성냥개비 옮겨 사각형 만들기",
+    "volume": "middle",
+    "chapter": 8
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
