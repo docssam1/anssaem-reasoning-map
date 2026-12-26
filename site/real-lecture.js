@@ -423,6 +423,30 @@ export const expandedLectures=[
     "title": "65쪽 · 확인문제 8 · 반전 패턴 완성",
     "volume": "upper",
     "chapter": 5
+  },
+  {
+    "code": "u66a",
+    "title": "66쪽 · 심화문제 1 · 증감 패턴 사탕",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u66b",
+    "title": "66쪽 · 심화문제 2 · 바둑돌 회전 패턴",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u67a",
+    "title": "67쪽 · 경시 기출 유형 1 · 마디로 카드 세기",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u67b",
+    "title": "67쪽 · 경시 기출 유형 2 · 점 회전 처음 나오는 번째",
+    "volume": "upper",
+    "chapter": 5
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
