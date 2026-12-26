@@ -903,6 +903,102 @@ export const expandedLectures=[
     "title": "19쪽 · 경시 기출 유형 2 · 접힌 선 그리기",
     "volume": "middle",
     "chapter": 1
+  },
+  {
+    "code": "m21a",
+    "title": "21쪽 · 개념 · 한붓그리기 가능한 모양",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m22a",
+    "title": "22쪽 · 대표문제 1 · 연결 상태가 같은 글자 찾기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m2",
+    "title": "23쪽 · 예제 1 · 나사로 연결한 막대",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m23b",
+    "title": "23쪽 · 예제 2 · 연결 상태가 같은 카드 잇기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m24a",
+    "title": "24쪽 · 대표문제 2 · 홀수점·짝수점 세기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m25b",
+    "title": "25쪽 · 예제 2 · 한붓그리기 불가능한 모양",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m26a",
+    "title": "26쪽 · 확인문제 1 · 같은 연결 상태 모양 찾기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m26b",
+    "title": "26쪽 · 확인문제 2 · 한붓그리기 가능한 도형",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m27a",
+    "title": "27쪽 · 확인문제 3 · 시작점과 끝점이 같은 모양",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m27b",
+    "title": "27쪽 · 확인문제 4 · 시작점이 될 수 있는 점",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m28a",
+    "title": "28쪽 · 확인문제 5 · 연결 상태가 다른 알파벳",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m28b",
+    "title": "28쪽 · 확인문제 6 · 시작·끝점 다르게 만들기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m29a",
+    "title": "29쪽 · 확인문제 7 · 한붓그리기 되게 선 긋기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m29b",
+    "title": "29쪽 · 확인문제 8 · 놀이동산 입구 찾기",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m30a",
+    "title": "30쪽 · 심화문제 1 · 집 구조에서 출발할 방",
+    "volume": "middle",
+    "chapter": 2
+  },
+  {
+    "code": "m31b",
+    "title": "31쪽 · 경시 기출 유형 2 · 점 9개 선 4개로 한붓그리기",
+    "volume": "middle",
+    "chapter": 2
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
