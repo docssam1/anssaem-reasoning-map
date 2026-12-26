@@ -5,7 +5,7 @@ for(const chapter of [...realChapters,...additionalLectures,...expandedLectures]
  const r=fieldsRows.find(x=>x.code===chapter.code);assert(r);
  const rows=fieldsRows.filter(x=>x.volume===r.volume);const next=rows[rows.indexOf(r)+1];
  const a=lectureActionsFor(chapter.code);assert.equal(a.practice,`#q/${r.id}/practice`);
- assert.equal(a.next,`#q/${next.id}/solve`);assert.match(a.practiceLabel,/풀기$/);
+ assert.equal(a.next,next?`#q/${next.id}/solve`:`#fields/${r.volume}/${r.chapter}/list`);assert.equal(a.nextLabel,next?"다음 문제 →":"단원으로 돌아가기");assert.match(a.practiceLabel,/풀기$/);
 }
 class Node extends EventTarget {hidden=true;disabled=false;value='1';attrs={};setAttribute(k,v){this.attrs[k]=v;}pause(){}load(){this.dispatchEvent(new Event('loadstart'));}play(){this.dispatchEvent(new Event('play'));return Promise.resolve();}}
 const v=new Node(),s=new Node(),p=new Node(),n=new Node(),meta=new Node(),actions=new Node(),practice=new Node(),next=new Node();

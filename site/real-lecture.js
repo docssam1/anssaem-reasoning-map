@@ -711,6 +711,90 @@ export const expandedLectures=[
     "title": "98쪽 · 리뷰 3-2 · 순서에 맞는 큰 수·작은 수",
     "volume": "upper",
     "chapter": 8
+  },
+  {
+    "code": "u99a",
+    "title": "99쪽 · 리뷰 3-1 · 범위에 맞는 수의 개수",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u99b",
+    "title": "99쪽 · 리뷰 3-2 · 짝수 중 가장 큰 수",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u100a",
+    "title": "100쪽 · 리뷰 4-1 · 4×4 스도쿠",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u101a",
+    "title": "101쪽 · 리뷰 4-1 · 노노그램",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u102a",
+    "title": "102쪽 · 리뷰 5-1 · 마디 묶기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u102b",
+    "title": "102쪽 · 리뷰 5-2 · 증감 패턴 마지막 모양",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u103a",
+    "title": "103쪽 · 리뷰 5-1 · 점 회전 패턴",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u104b",
+    "title": "104쪽 · 리뷰 6-2 · 맛·개수 규칙",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u105a",
+    "title": "105쪽 · 리뷰 6-1 · 화살표 반복 규칙",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u105b",
+    "title": "105쪽 · 리뷰 6-2 · 모양·개수 규칙",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u106a",
+    "title": "106쪽 · 리뷰 7-1 · 관계가 다른 하나 고르기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u106b",
+    "title": "106쪽 · 리뷰 7-2 · 모양 관계 그리기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u107a",
+    "title": "107쪽 · 리뷰 7-1 · 단어 관계 찾기",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u107b",
+    "title": "107쪽 · 리뷰 7-2 · 칸 속 모양 그리기",
+    "volume": "upper",
+    "chapter": 8
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
