@@ -791,6 +791,12 @@ export const expandedLectures=[
     "chapter": 8
   },
   {
+    "code": "u104a",
+    "title": "104쪽 · 리뷰 6-1 · 회전·개수 증가 규칙",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
     "code": "u104b",
     "title": "104쪽 · 리뷰 6-2 · 맛·개수 규칙",
     "volume": "upper",
