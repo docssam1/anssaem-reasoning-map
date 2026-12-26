@@ -2313,6 +2313,120 @@ export const expandedLectures=[
     "title": "91쪽 · 경시 기출 유형 1 · 두 자리 수 나뭇가지",
     "volume": "lower",
     "chapter": 7
+  },
+  {
+    "code": "l94a",
+    "title": "94쪽 · 리뷰 1-1 · 옮기기와 더하기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l95a",
+    "title": "95쪽 · 리뷰 1-1 · 식 만들기(빼기)",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l95b",
+    "title": "95쪽 · 리뷰 1-2 · 식 만들기(옮기기)",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l96a",
+    "title": "96쪽 · 리뷰 2-1 · □ 홀짝 복습",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l96b",
+    "title": "96쪽 · 리뷰 2-2 · 반 번호 홀짝",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l97a",
+    "title": "97쪽 · 리뷰 2-1 · 카드 뒤집은 모양",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l98a",
+    "title": "98쪽 · 리뷰 3-1 · 주어진 수로 가쿠로 퍼즐",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l99a",
+    "title": "99쪽 · 리뷰 3-1 · 합이 같은 세 수 묶기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l99b",
+    "title": "99쪽 · 리뷰 3-2 · 이웃한 세 수 뺄셈식",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l100a",
+    "title": "100쪽 · 리뷰 4-1 · 암호 열쇠와 도형 넣기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l101a",
+    "title": "101쪽 · 리뷰 4-1 · 빼는 약속 계산",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l101b",
+    "title": "101쪽 · 리뷰 4-2 · 약속에 따른 계산",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l103a",
+    "title": "103쪽 · 리뷰 5-1 · 표와 그래프 완성",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l104a",
+    "title": "104쪽 · 리뷰 6-1 · 파란 구슬 가능성 순서",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l104b",
+    "title": "104쪽 · 리뷰 6-2 · 회전판 물건 이름 쓰기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l105a",
+    "title": "105쪽 · 리뷰 6-1 · 공정한 쿠키 상자",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l106a",
+    "title": "106쪽 · 리뷰 7-1 · 두 명 줄 서기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l106b",
+    "title": "106쪽 · 리뷰 7-2 · 마지막 간식 고정하기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l107a",
+    "title": "107쪽 · 리뷰 7-1 · 세 자리 수 나뭇가지",
+    "volume": "lower",
+    "chapter": 8
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
