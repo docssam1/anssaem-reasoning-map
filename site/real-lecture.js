@@ -333,6 +333,36 @@ export const expandedLectures=[
     "title": "55쪽 · 경시 기출 유형 1 · 9×9 스도쿠",
     "volume": "upper",
     "chapter": 4
+  },
+  {
+    "code": "u57a",
+    "title": "57쪽 · 개념 · 증감 패턴 규칙",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u5",
+    "title": "58쪽 · 대표문제 1 · 반복되는 쌓기나무",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u59a",
+    "title": "59쪽 · 예제 1 · 패턴의 마디 잇기",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u59b",
+    "title": "59쪽 · 예제 2 · 색 반복 패턴",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u60a",
+    "title": "60쪽 · 대표문제 2 · 회전 패턴 6번째",
+    "volume": "upper",
+    "chapter": 5
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
