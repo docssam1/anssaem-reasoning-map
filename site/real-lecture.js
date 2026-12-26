@@ -195,6 +195,48 @@ export const expandedLectures=[
     "title": "40쪽 · 확인문제 5 · 범위 안의 큰 수·작은 수",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u40b",
+    "title": "40쪽 · 확인문제 6 · 짝수·홀수 순서 찾기",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u41a",
+    "title": "41쪽 · 확인문제 7 · 순서에 맞는 큰 수·작은 수",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u41b",
+    "title": "41쪽 · 확인문제 8 · 조건에 맞는 수의 개수",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u42a",
+    "title": "42쪽 · 심화문제 1 · 합이 정해진 수",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u42b",
+    "title": "42쪽 · 심화문제 2 · 순서에 맞는 작은 세 자리 수",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u43a",
+    "title": "43쪽 · 경시 기출 유형 1 · 10번째 작은 수",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u43b",
+    "title": "43쪽 · 경시 기출 유형 2 · 대칭수 날짜",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
