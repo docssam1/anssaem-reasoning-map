@@ -117,7 +117,9 @@ for(const [code,id,seconds] of [['m21a','08HejEEBAIg',396],['u87b','gEAA-02zVI8'
 }
 assert.match(rowVideos(byCode('u42a')), /unit03\/u42a-handwritten\.mp4/);
 assert.match(rowVideos(byCode('l53a')), /unit04\/l53a-handwritten\.mp4/);
-for(const code of ['l57a','l62a','u71a']){
+assert.match(rowVideos(byCode('l57a')), /unit05\/l57a-handwritten\.mp4/);
+assert.match(rowVideos(byCode('l62a')), /unit05\/l62a-handwritten\.mp4/);
+for(const code of ['u71a']){
   assert.equal(rowVideos(byCode(code)),'',code);
 }
 assert.match(rowVideos(byCode('u201')), /unit02\/u201-handwritten\.mp4/);

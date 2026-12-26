@@ -2007,6 +2007,96 @@ export const expandedLectures=[
     "title": "55쪽 · 경시 기출 유형 2 · 더하기 빼기 약속 차",
     "volume": "lower",
     "chapter": 4
+  },
+  {
+    "code": "l57a",
+    "title": "57쪽 · 개념 · 수 세기 표",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l58a",
+    "title": "58쪽 · 대표문제 1 · 분류하여 표 완성",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l58b",
+    "title": "58쪽 · 개념 연습 · 분류하여 표 만들기",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l5",
+    "title": "59쪽 · 예제 1 · 좋아하는 음식 조사하기",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l60a",
+    "title": "60쪽 · 대표문제 2 · 표와 그래프 나타내기",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l60b",
+    "title": "60쪽 · 개념 연습 · 표를 보고 그래프 그리기",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l61a",
+    "title": "61쪽 · 예제 1 · 표와 그래프 완성",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l62a",
+    "title": "62쪽 · 확인문제 1 · 날씨 표 완성",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l63a",
+    "title": "63쪽 · 확인문제 3 · 그래프 합계",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l63b",
+    "title": "63쪽 · 확인문제 4 · 그래프 보고 판단",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l64a",
+    "title": "64쪽 · 확인문제 5 · 그래프 완성",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l65a",
+    "title": "65쪽 · 확인문제 7 · 조건으로 표 완성",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l65b",
+    "title": "65쪽 · 확인문제 8 · 그래프에서 가장 많은 것",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l66a",
+    "title": "66쪽 · 심화문제 1 · 조건으로 표와 그래프",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l67a",
+    "title": "67쪽 · 경시 기출 유형 1 · 막대그래프 경우 따지기",
+    "volume": "lower",
+    "chapter": 5
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
