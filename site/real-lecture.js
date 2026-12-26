@@ -261,6 +261,30 @@ export const expandedLectures=[
     "title": "47쪽 · 예제 1 · 4×4 스도쿠",
     "volume": "upper",
     "chapter": 4
+  },
+  {
+    "code": "u47b",
+    "title": "47쪽 · 예제 2 · 5×5 스도쿠",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u48a",
+    "title": "48쪽 · 대표문제 2 · 노노그램",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u49a",
+    "title": "49쪽 · 예제 1 · 노노그램",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u50a",
+    "title": "50쪽 · 확인문제 1 · 노노그램 수 쓰기",
+    "volume": "upper",
+    "chapter": 4
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
