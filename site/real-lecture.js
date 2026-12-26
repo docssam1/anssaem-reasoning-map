@@ -447,6 +447,36 @@ export const expandedLectures=[
     "title": "67쪽 · 경시 기출 유형 2 · 점 회전 처음 나오는 번째",
     "volume": "upper",
     "chapter": 5
+  },
+  {
+    "code": "u69a",
+    "title": "69쪽 · 개념 · 회전·증감 패턴",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u6",
+    "title": "70쪽 · 대표문제 1 · 별의 색과 개수",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u71b",
+    "title": "71쪽 · 예제 2 · 모양·크기 규칙 찾기",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u72b",
+    "title": "72쪽 · 개념 연습 · 규칙 찾기(모양·색)",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u73a",
+    "title": "73쪽 · 예제 1 · 개수 반복 규칙",
+    "volume": "upper",
+    "chapter": 6
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
