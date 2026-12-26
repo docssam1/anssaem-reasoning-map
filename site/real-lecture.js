@@ -1203,6 +1203,96 @@ export const expandedLectures=[
     "title": "55쪽 · 경시 기출 유형 1 · 대저울 무게 구하기",
     "volume": "middle",
     "chapter": 4
+  },
+  {
+    "code": "m57a",
+    "title": "57쪽 · 개념 · 벤다이어그램 읽기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m58a",
+    "title": "58쪽 · 대표문제 1 · 벤다이어그램 색칠 부분 고르기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m59a",
+    "title": "59쪽 · 예제 1 · 벤다이어그램에 놓을 곳 찾기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m5",
+    "title": "59쪽 · 예제 2 · 색과 모양으로 분류하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m60a",
+    "title": "60쪽 · 대표문제 2 · 두 집합의 합 구하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m61b",
+    "title": "61쪽 · 예제 2 · 두 집합의 합 구하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m62a",
+    "title": "62쪽 · 확인문제 1 · 도형 분류 벤다이어그램",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m63a",
+    "title": "63쪽 · 확인문제 2 · 벤다이어그램 색칠 부분 찾기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m63b",
+    "title": "63쪽 · 확인문제 3 · 두 집합의 부분 구하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m64a",
+    "title": "64쪽 · 확인문제 4 · 겹친 칸 구하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m64b",
+    "title": "64쪽 · 확인문제 5 · 수 분류하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m65a",
+    "title": "65쪽 · 확인문제 6 · 두 집합의 합 구하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m65b",
+    "title": "65쪽 · 확인문제 7 · 겹친 칸 구하기",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m66a",
+    "title": "66쪽 · 심화문제 1 · 세 집합 벤다이어그램",
+    "volume": "middle",
+    "chapter": 5
+  },
+  {
+    "code": "m67a",
+    "title": "67쪽 · 경시 기출 유형 1 · 둘 다 싫어하는 수 구하기",
+    "volume": "middle",
+    "chapter": 5
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
