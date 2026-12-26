@@ -1611,6 +1611,96 @@ export const expandedLectures=[
     "title": "107쪽 · 리뷰 7-2 · 성냥개비 옮겨 사각형 만들기",
     "volume": "middle",
     "chapter": 8
+  },
+  {
+    "code": "l9a",
+    "title": "9쪽 · 개념 · 숫자별 성냥개비 수",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l10a",
+    "title": "10쪽 · 대표문제 1 · 성냥개비 더하기",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l11a",
+    "title": "11쪽 · 예제 1 · 성냥개비 옮기기",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l1",
+    "title": "11쪽 · 예제 2 · 성냥개비 하나로 수 바꾸기",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l12a",
+    "title": "12쪽 · 대표문제 2 · 식 만들기(빼기)",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l13a",
+    "title": "13쪽 · 예제 1 · 식 만들기(더하기)",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l13b",
+    "title": "13쪽 · 예제 2 · 식 만들기(빼기)",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l14a",
+    "title": "14쪽 · 확인문제 1 · 성냥개비 5개 숫자",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l14b",
+    "title": "14쪽 · 확인문제 2 · 옮기기와 더하기",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l15a",
+    "title": "15쪽 · 확인문제 3 · 수의 크기 맞추기",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l15b",
+    "title": "15쪽 · 확인문제 4 · 합 맞추기",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l16a",
+    "title": "16쪽 · 확인문제 5 · 식 만들기(빼기)",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l16b",
+    "title": "16쪽 · 확인문제 6 · 칸 색칠하기 식",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l18b",
+    "title": "18쪽 · 심화문제 2 · 성냥개비 개수와 합",
+    "volume": "lower",
+    "chapter": 1
+  },
+  {
+    "code": "l19a",
+    "title": "19쪽 · 경시 기출 유형 1 · 칸 속 합 같게",
+    "volume": "lower",
+    "chapter": 1
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
