@@ -681,6 +681,36 @@ export const expandedLectures=[
     "title": "96쪽 · 리뷰 2-1 · 수 카드와 숫자의 개수",
     "volume": "upper",
     "chapter": 8
+  },
+  {
+    "code": "u806",
+    "title": "96쪽 · 리뷰 2-2 · 마지막으로 쓴 수",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u807",
+    "title": "97쪽 · 리뷰 2-1 · 숫자 3을 쓴 횟수",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u8",
+    "title": "97쪽 · 리뷰 2-2 · 숫자 5가 들어 있는 수",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u98a",
+    "title": "98쪽 · 리뷰 3-1 · 가장 큰 수·작은 수",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
+    "code": "u98b",
+    "title": "98쪽 · 리뷰 3-2 · 순서에 맞는 큰 수·작은 수",
+    "volume": "upper",
+    "chapter": 8
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
