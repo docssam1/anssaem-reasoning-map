@@ -60,7 +60,7 @@ async function navigate(){
   document.body.classList.remove('portal');
   if(!advisor){
     document.querySelector('#app').innerHTML='<div class="route-progress" role="status" aria-label="교재를 불러오는 중"></div>';
-    try{advisor=await import('./app.js?v=real31')}
+    try{advisor=await import('./app.js?v=real32')}
     catch{
       if(current===revision&&hash===location.hash)document.querySelector('#app').innerHTML='<p class="notice">교재를 불러오지 못했어요. <a href="#home">전체 교재로 돌아가기</a></p>';
       return;

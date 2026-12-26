@@ -171,6 +171,12 @@ export const expandedLectures=[
     "title": "38쪽 · 확인문제 1 · 가장 큰 수·작은 수",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u38b",
+    "title": "38쪽 · 확인문제 2 · 순서에 맞는 작은 수 비교",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
