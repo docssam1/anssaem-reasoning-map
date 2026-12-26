@@ -2097,6 +2097,108 @@ export const expandedLectures=[
     "title": "67쪽 · 경시 기출 유형 1 · 막대그래프 경우 따지기",
     "volume": "lower",
     "chapter": 5
+  },
+  {
+    "code": "l69a",
+    "title": "69쪽 · 개념 · 가능성 점수 구하기",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l70a",
+    "title": "70쪽 · 대표문제 1 · 파란색 가능성 비교",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l71a",
+    "title": "71쪽 · 예제 1 · 회전판 가능성 비교",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l6",
+    "title": "71쪽 · 예제 2 · 구슬을 뽑을 가능성",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l72a",
+    "title": "72쪽 · 대표문제 2 · 공정한 게임 상자 고르기",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l73a",
+    "title": "73쪽 · 예제 1 · 공정한 회전판 찾기",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l73b",
+    "title": "73쪽 · 예제 2 · 공정한 주사위 규칙",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l74a",
+    "title": "74쪽 · 확인문제 1 · 가능성 있다·없다",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l74b",
+    "title": "74쪽 · 확인문제 2 · 홀수 짝수 가능성",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l75a",
+    "title": "75쪽 · 확인문제 3 · 회전판 경품 가능성",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l75b",
+    "title": "75쪽 · 확인문제 4 · 가능성 없는 일 찾기",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l76a",
+    "title": "76쪽 · 확인문제 5 · 카드 뽑기 가능성 설명",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l76b",
+    "title": "76쪽 · 확인문제 6 · 공정한 게임 말한 친구",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l77a",
+    "title": "77쪽 · 확인문제 7 · 회전판 사탕 게임",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l77b",
+    "title": "77쪽 · 확인문제 8 · 회전판 이름 쓰기",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l78a",
+    "title": "78쪽 · 심화문제 1 · 구슬 가능성과 색칠",
+    "volume": "lower",
+    "chapter": 6
+  },
+  {
+    "code": "l79a",
+    "title": "79쪽 · 경시 기출 유형 1 · 가능성을 수로 나타내기",
+    "volume": "lower",
+    "chapter": 6
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
