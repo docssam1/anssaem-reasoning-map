@@ -567,6 +567,36 @@ export const expandedLectures=[
     "title": "84쪽 · 대표문제 2 · 칸 속 모양 그리기",
     "volume": "upper",
     "chapter": 7
+  },
+  {
+    "code": "u85a",
+    "title": "85쪽 · 예제 1 · 칸 속 관계 기호",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u85b",
+    "title": "85쪽 · 예제 2 · 칸 속 단어 쓰기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u86a",
+    "title": "86쪽 · 확인문제 1 · 관계없는 카드 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u86b",
+    "title": "86쪽 · 확인문제 2 · 단어 관계 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u87a",
+    "title": "87쪽 · 확인문제 3 · 수의 관계 찾기",
+    "volume": "upper",
+    "chapter": 7
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
