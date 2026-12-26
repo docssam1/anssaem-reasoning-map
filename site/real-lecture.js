@@ -189,6 +189,12 @@ export const expandedLectures=[
     "title": "39쪽 · 확인문제 4 · 계단 수 순서 찾기",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u40a",
+    "title": "40쪽 · 확인문제 5 · 범위 안의 큰 수·작은 수",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
