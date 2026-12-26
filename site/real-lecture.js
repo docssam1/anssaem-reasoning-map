@@ -159,6 +159,12 @@ export const expandedLectures=[
     "title": "37쪽 · 예제 1 · 조건에 맞는 수 만들기",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u37b",
+    "title": "37쪽 · 예제 2 · 거꾸로 읽어도 같은 수 세기",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
