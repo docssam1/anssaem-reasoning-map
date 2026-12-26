@@ -329,6 +329,12 @@ export const expandedLectures=[
     "chapter": 4
   },
   {
+    "code": "u54b",
+    "title": "54쪽 · 심화문제 2 · 노노그램",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
     "code": "u55a",
     "title": "55쪽 · 경시 기출 유형 1 · 9×9 스도쿠",
     "volume": "upper",
@@ -461,8 +467,20 @@ export const expandedLectures=[
     "chapter": 6
   },
   {
+    "code": "u71a",
+    "title": "71쪽 · 예제 1 · 모양·색깔 규칙 찾기",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
     "code": "u71b",
     "title": "71쪽 · 예제 2 · 모양·크기 규칙 찾기",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u72a",
+    "title": "72쪽 · 대표문제 2 · 위치 이동 규칙",
     "volume": "upper",
     "chapter": 6
   },
@@ -515,6 +533,12 @@ export const expandedLectures=[
     "chapter": 6
   },
   {
+    "code": "u77a",
+    "title": "77쪽 · 확인문제 7 · 회전·모양 있다 없다",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
     "code": "u77b",
     "title": "77쪽 · 확인문제 8 · 모양·색깔 규칙 그리기",
     "volume": "upper",
@@ -523,6 +547,12 @@ export const expandedLectures=[
   {
     "code": "u78a",
     "title": "78쪽 · 심화문제 1 · 개수·색깔 규칙",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u78b",
+    "title": "78쪽 · 심화문제 2 · 두 공 회전 규칙",
     "volume": "upper",
     "chapter": 6
   },
@@ -731,6 +761,12 @@ export const expandedLectures=[
     "chapter": 8
   },
   {
+    "code": "u100b",
+    "title": "100쪽 · 리뷰 4-2 · 4×4 스도쿠",
+    "volume": "upper",
+    "chapter": 8
+  },
+  {
     "code": "u101a",
     "title": "101쪽 · 리뷰 4-1 · 노노그램",
     "volume": "upper",
@@ -853,6 +889,12 @@ export const expandedLectures=[
   {
     "code": "m15a",
     "title": "15쪽 · 확인문제 3 · 접어 자른 조각 수",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m15b",
+    "title": "15쪽 · 확인문제 4 · 투명 종이 펼치기",
     "volume": "middle",
     "chapter": 1
   },
@@ -999,6 +1041,12 @@ export const expandedLectures=[
     "title": "31쪽 · 경시 기출 유형 2 · 점 9개 선 4개로 한붓그리기",
     "volume": "middle",
     "chapter": 2
+  },
+  {
+    "code": "m33a",
+    "title": "33쪽 · 개념 · 키 비교",
+    "volume": "middle",
+    "chapter": 3
   },
   {
     "code": "m34a",
@@ -1385,6 +1433,12 @@ export const expandedLectures=[
     "chapter": 6
   },
   {
+    "code": "m78a",
+    "title": "78쪽 · 심화문제 1 · 1개~5개 가져가기",
+    "volume": "middle",
+    "chapter": 6
+  },
+  {
     "code": "m78b",
     "title": "78쪽 · 심화문제 2 · 1개~3개 쿠키 꺼내기",
     "volume": "middle",
@@ -1451,6 +1505,18 @@ export const expandedLectures=[
     "chapter": 7
   },
   {
+    "code": "m87a",
+    "title": "87쪽 · 확인문제 3 · 성냥개비 옮겨 물고기 방향 바꾸기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m87b",
+    "title": "87쪽 · 확인문제 4 · 빼빼로 먹어 삼각형 남기기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
     "code": "m88a",
     "title": "88쪽 · 확인문제 5 · 성냥개비 옮겨 의자 세우기",
     "volume": "middle",
@@ -1513,6 +1579,12 @@ export const expandedLectures=[
   {
     "code": "m95b",
     "title": "95쪽 · 리뷰 1-2 · 접어 자른 도형 세기",
+    "volume": "middle",
+    "chapter": 8
+  },
+  {
+    "code": "m96a",
+    "title": "96쪽 · 리뷰 2-1 · 연결 상태가 같은 카드 잇기",
     "volume": "middle",
     "chapter": 8
   },
@@ -1847,6 +1919,12 @@ export const expandedLectures=[
     "chapter": 3
   },
   {
+    "code": "l37b",
+    "title": "37쪽 · 예제 2 · +, -, = 넣어 식 만들기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
     "code": "l38a",
     "title": "38쪽 · 확인문제 1 · 합이 17인 미로 길",
     "volume": "lower",
@@ -2053,6 +2131,12 @@ export const expandedLectures=[
   {
     "code": "l62a",
     "title": "62쪽 · 확인문제 1 · 날씨 표 완성",
+    "volume": "lower",
+    "chapter": 5
+  },
+  {
+    "code": "l62b",
+    "title": "62쪽 · 확인문제 2 · 표에서 차 구하기",
     "volume": "lower",
     "chapter": 5
   },
@@ -2321,6 +2405,12 @@ export const expandedLectures=[
     "chapter": 8
   },
   {
+    "code": "l94b",
+    "title": "94쪽 · 리뷰 1-2 · 수의 크기 맞추기",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
     "code": "l95a",
     "title": "95쪽 · 리뷰 1-1 · 식 만들기(빼기)",
     "volume": "lower",
@@ -2347,6 +2437,12 @@ export const expandedLectures=[
   {
     "code": "l97a",
     "title": "97쪽 · 리뷰 2-1 · 카드 뒤집은 모양",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l8",
+    "title": "97쪽 · 리뷰 2-2 · 앉기와 일어서기",
     "volume": "lower",
     "chapter": 8
   },
@@ -2383,6 +2479,12 @@ export const expandedLectures=[
   {
     "code": "l101b",
     "title": "101쪽 · 리뷰 4-2 · 약속에 따른 계산",
+    "volume": "lower",
+    "chapter": 8
+  },
+  {
+    "code": "l102a",
+    "title": "102쪽 · 리뷰 5-1 · 조사 내용 표 정리",
     "volume": "lower",
     "chapter": 8
   },
