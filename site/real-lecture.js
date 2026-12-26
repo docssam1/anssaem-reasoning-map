@@ -285,6 +285,30 @@ export const expandedLectures=[
     "title": "50쪽 · 확인문제 1 · 노노그램 수 쓰기",
     "volume": "upper",
     "chapter": 4
+  },
+  {
+    "code": "u50b",
+    "title": "50쪽 · 확인문제 2 · 합이 15인 수 잇기",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u51a",
+    "title": "51쪽 · 확인문제 3 · 4×4 스도쿠",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u51b",
+    "title": "51쪽 · 확인문제 4 · 노노그램",
+    "volume": "upper",
+    "chapter": 4
+  },
+  {
+    "code": "u52a",
+    "title": "52쪽 · 확인문제 5 · 점 잇기 노노그램",
+    "volume": "upper",
+    "chapter": 4
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
