@@ -627,6 +627,30 @@ export const expandedLectures=[
     "title": "89쪽 · 확인문제 8 · 칸 속 모양 그리기",
     "volume": "upper",
     "chapter": 7
+  },
+  {
+    "code": "u90a",
+    "title": "90쪽 · 심화문제 1 · 다른 하나 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u90b",
+    "title": "90쪽 · 심화문제 2 · 칸 속 모양 그리기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u91a",
+    "title": "91쪽 · 경시 기출 유형 1 · 공통점 찾아 잇기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u91b",
+    "title": "91쪽 · 경시 기출 유형 2 · 규칙 찾아 그림 그리기",
+    "volume": "upper",
+    "chapter": 7
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
