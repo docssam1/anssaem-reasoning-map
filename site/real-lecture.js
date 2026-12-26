@@ -2199,6 +2199,120 @@ export const expandedLectures=[
     "title": "79쪽 · 경시 기출 유형 1 · 가능성을 수로 나타내기",
     "volume": "lower",
     "chapter": 6
+  },
+  {
+    "code": "l81a",
+    "title": "81쪽 · 개념 · 두 개 한 줄 세우기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l7",
+    "title": "82쪽 · 대표문제 1 · 맨 앞을 정하고 줄 서기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l83a",
+    "title": "83쪽 · 예제 1 · 마을 순서 나타내기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l83b",
+    "title": "83쪽 · 예제 2 · 마지막 고정 순서 정하기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l84a",
+    "title": "84쪽 · 대표문제 2 · 세 자리 수 만들기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l84b",
+    "title": "84쪽 · 개념 연습 · 나뭇가지 그림, 경우의 수",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l85a",
+    "title": "85쪽 · 예제 1 · 모양 카드 나란히 놓기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l85b",
+    "title": "85쪽 · 예제 2 · 세 명 의자에 앉기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l86a",
+    "title": "86쪽 · 확인문제 1 · 두 개 한 줄 세우기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l86b",
+    "title": "86쪽 · 확인문제 2 · 두 칸 색칠하기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l87a",
+    "title": "87쪽 · 확인문제 3 · 마지막 선수 고정하기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l87b",
+    "title": "87쪽 · 확인문제 4 · 맨 앞 고정하기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l88a",
+    "title": "88쪽 · 확인문제 5 · 신호등 색칠하기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l88b",
+    "title": "88쪽 · 확인문제 6 · 여행 순서 나뭇가지",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l89a",
+    "title": "89쪽 · 확인문제 7 · 가위바위보 순서",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l89b",
+    "title": "89쪽 · 확인문제 8 · 같은 숫자 카드 두 자리 수",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l90a",
+    "title": "90쪽 · 심화문제 1 · 넷째 자리 고정하기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l90b",
+    "title": "90쪽 · 심화문제 2 · 동전 칸에 넣기",
+    "volume": "lower",
+    "chapter": 7
+  },
+  {
+    "code": "l91a",
+    "title": "91쪽 · 경시 기출 유형 1 · 두 자리 수 나뭇가지",
+    "volume": "lower",
+    "chapter": 7
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
