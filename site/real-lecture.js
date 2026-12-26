@@ -1095,6 +1095,114 @@ export const expandedLectures=[
     "title": "43쪽 · 경시 기출 유형 1 · 접은 테이프 길이",
     "volume": "middle",
     "chapter": 3
+  },
+  {
+    "code": "m45a",
+    "title": "45쪽 · 개념 · 무게 비교 개념",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m46a",
+    "title": "46쪽 · 대표문제 1 · 시소 무게 순서",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m47a",
+    "title": "47쪽 · 예제 1 · 시소 가벼운 것 찾기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m4",
+    "title": "47쪽 · 예제 2 · 시소로 무게 비교하기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m48a",
+    "title": "48쪽 · 대표문제 2 · 양팔 저울 바꾸기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m49a",
+    "title": "49쪽 · 예제 1 · 양팔 저울 바꾸기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m49b",
+    "title": "49쪽 · 예제 2 · 저울 식 줄이기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m50a",
+    "title": "50쪽 · 확인문제 1 · 시소 무게 순서",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m50b",
+    "title": "50쪽 · 확인문제 2 · 양팔 저울 바꾸기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m51a",
+    "title": "51쪽 · 확인문제 3 · 모빌 무게 순서",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m51b",
+    "title": "51쪽 · 확인문제 4 · 저울 무게 더하기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m52a",
+    "title": "52쪽 · 확인문제 5 · 구슬 무게 순서",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m52b",
+    "title": "52쪽 · 확인문제 6 · 저울 식 바꾸기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m53a",
+    "title": "53쪽 · 확인문제 7 · 추로 무게 비교",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m53b",
+    "title": "53쪽 · 확인문제 8 · 저울 식 바꾸기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m54a",
+    "title": "54쪽 · 심화문제 1 · 도형 무게 구하기",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m54b",
+    "title": "54쪽 · 심화문제 2 · 구슬 무게 순서",
+    "volume": "middle",
+    "chapter": 4
+  },
+  {
+    "code": "m55a",
+    "title": "55쪽 · 경시 기출 유형 1 · 대저울 무게 구하기",
+    "volume": "middle",
+    "chapter": 4
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
