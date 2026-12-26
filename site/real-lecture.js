@@ -507,6 +507,36 @@ export const expandedLectures=[
     "title": "76쪽 · 확인문제 5 · 회전·모양 규칙",
     "volume": "upper",
     "chapter": 6
+  },
+  {
+    "code": "u76b",
+    "title": "76쪽 · 확인문제 6 · 회전·색깔 규칙",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u77b",
+    "title": "77쪽 · 확인문제 8 · 모양·색깔 규칙 그리기",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u78a",
+    "title": "78쪽 · 심화문제 1 · 개수·색깔 규칙",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u79a",
+    "title": "79쪽 · 경시 기출 유형 1 · 수 변화 회전 규칙",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u79b",
+    "title": "79쪽 · 경시 기출 유형 2 · 회전·색칠 규칙",
+    "volume": "upper",
+    "chapter": 6
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
