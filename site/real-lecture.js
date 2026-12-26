@@ -363,6 +363,36 @@ export const expandedLectures=[
     "title": "60쪽 · 대표문제 2 · 회전 패턴 6번째",
     "volume": "upper",
     "chapter": 5
+  },
+  {
+    "code": "u61a",
+    "title": "61쪽 · 예제 1 · 반전 패턴 완성",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u61b",
+    "title": "61쪽 · 예제 2 · 회전 패턴 그리기",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u62a",
+    "title": "62쪽 · 확인문제 1 · 증감 패턴 쿠키",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u62b",
+    "title": "62쪽 · 확인문제 2 · 마디 찾아 그리기",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u63a",
+    "title": "63쪽 · 확인문제 3 · 패턴 규칙 짝짓기",
+    "volume": "upper",
+    "chapter": 5
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
