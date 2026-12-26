@@ -1401,6 +1401,102 @@ export const expandedLectures=[
     "title": "79쪽 · 경시 기출 유형 2 · 6번 칸에 놓기",
     "volume": "middle",
     "chapter": 6
+  },
+  {
+    "code": "m81a",
+    "title": "81쪽 · 개념 · 성냥개비 삼각형 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m7",
+    "title": "82쪽 · 대표문제 1 · 세 동전의 금액",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m83a",
+    "title": "83쪽 · 예제 1 · 동전 칸 속",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m83b",
+    "title": "83쪽 · 예제 2 · 동전 옮겨 삼각형 뒤집기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m84a",
+    "title": "84쪽 · 대표문제 2 · 성냥개비 옮겨 집 방향 바꾸기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m85a",
+    "title": "85쪽 · 예제 1 · 성냥개비 옮겨 삼각형 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m85b",
+    "title": "85쪽 · 예제 2 · 성냥개비 더해 사각형 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m86a",
+    "title": "86쪽 · 확인문제 1 · 동전 합과 조건",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m88a",
+    "title": "88쪽 · 확인문제 5 · 성냥개비 옮겨 의자 세우기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m88b",
+    "title": "88쪽 · 확인문제 6 · 성냥개비 없애 사각형 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m89a",
+    "title": "89쪽 · 확인문제 7 · 동전 옮겨 사각형 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m89b",
+    "title": "89쪽 · 확인문제 8 · 성냥개비로 삼각형 5개 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m90a",
+    "title": "90쪽 · 심화문제 1 · 동전 조건 퍼즐",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m90b",
+    "title": "90쪽 · 심화문제 2 · 성냥개비 옮겨 탁자 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m91a",
+    "title": "91쪽 · 경시 기출 유형 1 · 성냥개비로 삼각형 8개 만들기",
+    "volume": "middle",
+    "chapter": 7
+  },
+  {
+    "code": "m91b",
+    "title": "91쪽 · 경시 기출 유형 2 · 금화 옮겨 4개씩 세 줄 만들기",
+    "volume": "middle",
+    "chapter": 7
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
