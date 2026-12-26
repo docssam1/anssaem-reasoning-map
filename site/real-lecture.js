@@ -795,6 +795,114 @@ export const expandedLectures=[
     "title": "107쪽 · 리뷰 7-2 · 칸 속 모양 그리기",
     "volume": "upper",
     "chapter": 8
+  },
+  {
+    "code": "m9a",
+    "title": "9쪽 · 개념 · 선대칭 그리기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m10a",
+    "title": "10쪽 · 대표문제 1 · 선대칭 그리기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m1",
+    "title": "11쪽 · 예제 1 · 펼쳤을 때의 접힌 선",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m11b",
+    "title": "11쪽 · 예제 2 · 접어 자르고 펼치기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m12a",
+    "title": "12쪽 · 대표문제 2 · 접어 자른 조각 수",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m13a",
+    "title": "13쪽 · 예제 1 · 접어 자른 선 그리기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m13b",
+    "title": "13쪽 · 예제 2 · 접어 자른 도형 세기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m14a",
+    "title": "14쪽 · 확인문제 1 · 한 번 접어 만드는 모양",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m14b",
+    "title": "14쪽 · 확인문제 2 · 접어 자르고 펼치기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m15a",
+    "title": "15쪽 · 확인문제 3 · 접어 자른 조각 수",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m16a",
+    "title": "16쪽 · 확인문제 5 · 두 번 접어 자르고 펼치기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m16b",
+    "title": "16쪽 · 확인문제 6 · 두 번 접어 구멍 뚫기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m17a",
+    "title": "17쪽 · 확인문제 7 · 접어 자른 모양 짝짓기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m17b",
+    "title": "17쪽 · 확인문제 8 · 접어 자른 도형 세기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m18a",
+    "title": "18쪽 · 심화문제 1 · 접어 자른 삼각형 수",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m18b",
+    "title": "18쪽 · 심화문제 2 · 세 번 접어 구멍 뚫기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m19a",
+    "title": "19쪽 · 경시 기출 유형 1 · 띠 종이 접기",
+    "volume": "middle",
+    "chapter": 1
+  },
+  {
+    "code": "m19b",
+    "title": "19쪽 · 경시 기출 유형 2 · 접힌 선 그리기",
+    "volume": "middle",
+    "chapter": 1
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
