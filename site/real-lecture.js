@@ -477,6 +477,36 @@ export const expandedLectures=[
     "title": "73쪽 · 예제 1 · 개수 반복 규칙",
     "volume": "upper",
     "chapter": 6
+  },
+  {
+    "code": "u73b",
+    "title": "73쪽 · 예제 2 · 모양·개수 규칙",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u74a",
+    "title": "74쪽 · 확인문제 1 · 모양·개수 규칙 찾기",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u74b",
+    "title": "74쪽 · 확인문제 2 · 색깔 반복 규칙",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u75a",
+    "title": "75쪽 · 확인문제 3 · 카드 규칙 반복",
+    "volume": "upper",
+    "chapter": 6
+  },
+  {
+    "code": "u76a",
+    "title": "76쪽 · 확인문제 5 · 회전·모양 규칙",
+    "volume": "upper",
+    "chapter": 6
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
