@@ -393,6 +393,36 @@ export const expandedLectures=[
     "title": "63쪽 · 확인문제 3 · 패턴 규칙 짝짓기",
     "volume": "upper",
     "chapter": 5
+  },
+  {
+    "code": "u63b",
+    "title": "63쪽 · 확인문제 4 · 마디와 반전 패턴",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u64a",
+    "title": "64쪽 · 확인문제 5 · 시계 회전 패턴",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u64b",
+    "title": "64쪽 · 확인문제 6 · 회전 색칠 패턴",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u65a",
+    "title": "65쪽 · 확인문제 7 · 시계 방향 회전",
+    "volume": "upper",
+    "chapter": 5
+  },
+  {
+    "code": "u65b",
+    "title": "65쪽 · 확인문제 8 · 반전 패턴 완성",
+    "volume": "upper",
+    "chapter": 5
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
