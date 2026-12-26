@@ -999,6 +999,102 @@ export const expandedLectures=[
     "title": "31쪽 · 경시 기출 유형 2 · 점 9개 선 4개로 한붓그리기",
     "volume": "middle",
     "chapter": 2
+  },
+  {
+    "code": "m34a",
+    "title": "34쪽 · 대표문제 1 · 가까운 길 찾기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m3",
+    "title": "35쪽 · 예제 1 · 꺾인 길의 길이",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m35b",
+    "title": "35쪽 · 예제 2 · 대각선 길이 비교",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m36a",
+    "title": "36쪽 · 대표문제 2 · 단위길이 바꾸기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m37a",
+    "title": "37쪽 · 예제 1 · 단위길이로 재기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m37b",
+    "title": "37쪽 · 예제 2 · 길이 바꿔 재기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m38a",
+    "title": "38쪽 · 확인문제 1 · 키 순서 정하기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m38b",
+    "title": "38쪽 · 확인문제 2 · 선의 길이 재기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m39a",
+    "title": "39쪽 · 확인문제 3 · 길이 비교하기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m39b",
+    "title": "39쪽 · 확인문제 4 · 단위길이와 횟수",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m40b",
+    "title": "40쪽 · 확인문제 6 · 대각선 개수 비교",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m41a",
+    "title": "41쪽 · 확인문제 7 · 보폭 비교",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m41b",
+    "title": "41쪽 · 확인문제 8 · 뼘 길이 비교",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m42a",
+    "title": "42쪽 · 심화문제 1 · 가까운 곳 순서",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m42b",
+    "title": "42쪽 · 심화문제 2 · 같은 길이 찾기",
+    "volume": "middle",
+    "chapter": 3
+  },
+  {
+    "code": "m43a",
+    "title": "43쪽 · 경시 기출 유형 1 · 접은 테이프 길이",
+    "volume": "middle",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
