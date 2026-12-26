@@ -177,6 +177,18 @@ export const expandedLectures=[
     "title": "38쪽 · 확인문제 2 · 순서에 맞는 작은 수 비교",
     "volume": "upper",
     "chapter": 3
+  },
+  {
+    "code": "u39a",
+    "title": "39쪽 · 확인문제 3 · 범위에 맞는 수의 개수",
+    "volume": "upper",
+    "chapter": 3
+  },
+  {
+    "code": "u39b",
+    "title": "39쪽 · 확인문제 4 · 계단 수 순서 찾기",
+    "volume": "upper",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
