@@ -597,6 +597,36 @@ export const expandedLectures=[
     "title": "87쪽 · 확인문제 3 · 수의 관계 찾기",
     "volume": "upper",
     "chapter": 7
+  },
+  {
+    "code": "u87b",
+    "title": "87쪽 · 확인문제 4 · 다른 하나 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u88a",
+    "title": "88쪽 · 확인문제 5 · 수의 관계 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u88b",
+    "title": "88쪽 · 확인문제 6 · 모양 관계 그리기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u89a",
+    "title": "89쪽 · 확인문제 7 · 분류 규칙 찾기",
+    "volume": "upper",
+    "chapter": 7
+  },
+  {
+    "code": "u89b",
+    "title": "89쪽 · 확인문제 8 · 칸 속 모양 그리기",
+    "volume": "upper",
+    "chapter": 7
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
