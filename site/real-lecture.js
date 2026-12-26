@@ -1809,6 +1809,108 @@ export const expandedLectures=[
     "title": "31쪽 · 경시 기출 유형 2 · 컵 세 개 뒤집기",
     "volume": "lower",
     "chapter": 2
+  },
+  {
+    "code": "l3",
+    "title": "33쪽 · 개념 · 합이 15가 되는 길",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l34a",
+    "title": "34쪽 · 대표문제 1 · 가쿠로 퍼즐 만들기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l35a",
+    "title": "35쪽 · 예제 1 · 가쿠로 삼각형 수 쓰기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l35b",
+    "title": "35쪽 · 예제 2 · 가쿠로 퍼즐 완성하기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l36a",
+    "title": "36쪽 · 대표문제 2 · 이웃한 세 수 덧셈식",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l37a",
+    "title": "37쪽 · 예제 1 · 합이 되는 세 수 묶기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l38a",
+    "title": "38쪽 · 확인문제 1 · 합이 17인 미로 길",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l38b",
+    "title": "38쪽 · 확인문제 2 · 합이 같게 둘로 나누기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l39a",
+    "title": "39쪽 · 확인문제 3 · 가쿠로 퍼즐 완성하기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l39b",
+    "title": "39쪽 · 확인문제 4 · 이웃한 세 수 뺄셈식",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l40a",
+    "title": "40쪽 · 확인문제 5 · 합으로 칸 속 채우기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l40b",
+    "title": "40쪽 · 확인문제 6 · 연산 퍼즐 빈칸 채우기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l41a",
+    "title": "41쪽 · 확인문제 7 · 벌집 이웃한 세 수 덧셈식",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l41b",
+    "title": "41쪽 · 확인문제 8 · 잘못 들어간 두 수 찾기",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l42a",
+    "title": "42쪽 · 심화문제 1 · 1부터 9까지 가쿠로 퍼즐",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l42b",
+    "title": "42쪽 · 심화문제 2 · 카드 두 장의 합 추리",
+    "volume": "lower",
+    "chapter": 3
+  },
+  {
+    "code": "l43a",
+    "title": "43쪽 · 경시 기출 유형 1 · 0부터 9까지 가쿠로 퍼즐",
+    "volume": "lower",
+    "chapter": 3
   }
 ]; // verified expanded lectures
 export function lectureCollectionFor(volume,chapter){
